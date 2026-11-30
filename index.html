@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ethan Joule — Machine Learning Engineer</title>
+  <meta name="description" content="Ethan Joule is a Machine Learning Engineer building production LLM and RAG systems, with work in reinforcement learning and recommender systems.">
+  <meta property="og:title" content="Ethan Joule — Machine Learning Engineer">
+  <meta property="og:description" content="Production LLM and RAG systems, reinforcement learning, recommender systems.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23004680'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'>EJ</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">Ethan Joule</a>
+      <nav class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <p class="eyebrow">Machine Learning Engineer · Johannesburg / Cape Town</p>
+      <h1>I build ML systems that work in production, not just in notebooks.</h1>
+      <p class="lead">
+        I'm Ethan, a Machine Learning Engineer with a BEng in Data Engineering from Stellenbosch University.
+        I currently build retrieval-augmented generation (RAG) systems that power AI tools for South African teachers and students.
+        I also work in reinforcement learning and recommender systems.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="EthanJoule_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        <a class="btn" href="https://github.com/doodoobird189" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ethan-joule-ab2b71194/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:ethanjohnjoule@gmail.com">Email</a>
+      </div>
+
+      <dl class="stats">
+        <div><dt>Top-5</dt><dd>correct textbook page retrieved for every test query</dd></div>
+        <div><dt>8–15%</dt><dd>faster laps than classical control with deep RL</dd></div>
+        <div><dt>+11%</dt><dd>NDCG from a hybrid recommender on 32M ratings</dd></div>
+      </dl>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="wrap section">
+      <h2>Experience</h2>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>Junior Machine Learning Engineer</h3>
+            <p class="org">Diamond Information Systems · Remote</p>
+          </div>
+          <span class="date">Jul 2026 – Present</span>
+        </div>
+        <ul>
+          <li>Designed and built the RAG service behind <strong>Muzi</strong>, a multi-tenant education platform that generates lesson plans, worksheets and exam practice for South African schools.</li>
+          <li>Built ingestion pipelines that turn curriculum documents, textbooks and national exam papers into searchable knowledge bases, using LLM-based PDF parsing and image captioning.</li>
+          <li>Improved answer quality with hybrid keyword and vector search plus reranking. The correct textbook page now appears in the top five results for every test query. Also added a filter that rejects off-syllabus requests.</li>
+          <li>Introduced automated LLM evaluation in CI, role-based access control for exam answers, and LLM cost tracking across services.</li>
+        </ul>
+        <ul class="tags">
+          <li>Python</li><li>FastAPI</li><li>OpenAI</li><li>Qdrant</li><li>LlamaParse</li><li>Docker</li><li>GitHub Actions</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>Software Developer Intern</h3>
+            <p class="org">Diamond Information Systems · Johannesburg</p>
+          </div>
+          <span class="date">Dec 2025 – Feb 2026</span>
+        </div>
+        <ul>
+          <li>Developed and maintained REST API endpoints in .NET (C#) backed by Microsoft SQL Server.</li>
+          <li>Debugged and tested APIs and collaborated through Git across backend and frontend codebases.</li>
+        </ul>
+        <ul class="tags"><li>C#</li><li>.NET</li><li>SQL Server</li><li>Git</li></ul>
+      </article>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="wrap section">
+      <h2>Projects</h2>
+      <div class="cards">
+        <article class="card">
+          <p class="card-kicker">Final-year engineering project</p>
+          <h3>Autonomous Racing with Deep RL</h3>
+          <p>Trained TD3 and SAC agents to race an autonomous F1TENTH car from LiDAR data, then benchmarked them against classical control methods.</p>
+          <p class="metric"><strong>8–15% faster laps</strong> than classical baselines, with up to a <strong>98% success rate</strong>, running in real time on ROS2.</p>
+          <ul class="tags"><li>PyTorch</li><li>ROS2</li><li>Gymnasium</li><li>Docker</li></ul>
+          <div class="links"><a href="https://github.com/doodoobird189/F1Tenth" target="_blank" rel="noopener">Code →</a></div>
+        </article>
+
+        <article class="card">
+          <p class="card-kicker">Recommender systems</p>
+          <h3>Hybrid Movie Recommender</h3>
+          <p>Combines collaborative filtering (matrix factorisation) with content-based similarity, so new users get instant, explained recommendations. Trained on 32 million MovieLens ratings.</p>
+          <p class="metric"><strong>+11% NDCG</strong> over collaborative filtering alone, evaluated on a time-based split against popularity and content baselines.</p>
+          <ul class="tags"><li>NumPy</li><li>SciPy</li><li>Flask</li><li>Docker</li><li>CI</li></ul>
+          <div class="links">
+            <a href="https://doodoobird189-movie-recommender.hf.space" target="_blank" rel="noopener">Live demo →</a>
+            <a href="https://github.com/doodoobird189/recommender" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="card-kicker">LLM agents</p>
+          <h3>Multi-Agent AI Research Assistant</h3>
+          <p>A multi-agent LLM system that plans a research question, searches the web in parallel, fact-checks every claim and writes a cited report.</p>
+          <p class="metric">Reduces hallucinations with <strong>structured outputs</strong> between agents and <strong>automatic validation</strong> of every source.</p>
+          <ul class="tags"><li>CrewAI</li><li>OpenAI</li><li>Pydantic</li></ul>
+          <div class="links"><a href="https://github.com/doodoobird189/research-agent" target="_blank" rel="noopener">Code →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="wrap section">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div><h3>Machine Learning</h3><p>PyTorch, TensorFlow, Scikit-learn, deep learning, reinforcement learning, recommender systems</p></div>
+        <div><h3>LLMs &amp; GenAI</h3><p>RAG, vector search, LLM evaluation, AI agents (CrewAI), prompt engineering, OpenAI API</p></div>
+        <div><h3>Backend &amp; Data</h3><p>Python, SQL, FastAPI, Flask, Pydantic, Pandas, NumPy, REST APIs</p></div>
+        <div><h3>MLOps &amp; Cloud</h3><p>Docker, GitHub Actions (CI/CD), pytest, Linux, GCP, Hugging Face</p></div>
+        <div><h3>Databases</h3><p>PostgreSQL, MongoDB, Microsoft SQL Server, Qdrant</p></div>
+        <div><h3>Languages</h3><p>Python, SQL, R, C/C++, C#, JavaScript</p></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="wrap section">
+      <h2>Education</h2>
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>BEng in Data Engineering</h3>
+            <p class="org">Stellenbosch University</p>
+          </div>
+          <span class="date">Completed Nov 2026</span>
+        </div>
+        <p class="muted">Deep Learning, Probabilistic Graphical Models, Bayesian Inference, Time Series Analysis, Multivariate Statistics, Big Data Platforms, Distributed Systems, Databases &amp; Cloud Computing, Optimisation.</p>
+      </article>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="wrap section contact">
+      <h2>Let's talk</h2>
+      <p>I'm open to Machine Learning Engineer roles, especially work on LLM systems, search and applied ML. The fastest way to reach me is email.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:ethanjohnjoule@gmail.com">ethanjohnjoule@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/ethan-joule-ab2b71194/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/doodoobird189" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© <span id="year">2026</span> Ethan Joule · Hosted on Hugging Face Spaces</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
