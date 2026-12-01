@@ -42,6 +42,8 @@ Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé
     ├── f1tenth_sim_run.py # runs the Pure Pursuit baseline headless in the F1TENTH simulator
     ├── f1tenth_sim_gif.py # renders that lap as the Rosé Pine simulation GIF
     ├── f1tenth_card.py    # (older) Rosé Pine redraw of the TD3 trajectory plot
+    ├── f1tenth_digitize.py # recovers training curves from the F1Tenth TensorBoard exports
+    ├── f1tenth_training_chart.py # TD3 vs SAC training chart from those curves
     ├── wumpus_chart.py    # renders the wumpus accuracy charts
     └── wumpus_gif.py      # animates the tracker from the wumpus-tracker repo's outputs
 ```

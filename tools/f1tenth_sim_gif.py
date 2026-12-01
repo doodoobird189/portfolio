@@ -1,7 +1,6 @@
 """Render a recorded F1TENTH lap as an 800x500 Rosé Pine GIF (whole-track view, LiDAR fan, trail).
 
-Usage: python tools/f1tenth_sim_gif.py <lap.npz> <Spielberg_centerline.csv> <out.gif> [dark|light] ["label"]
-"""
+Usage: python tools/f1tenth_sim_gif.py <lap.npz> <Spielberg_centerline.csv> <out.gif> [dark|light] ["label"]"""
 import sys
 from pathlib import Path
 import numpy as np
@@ -13,10 +12,10 @@ LABEL = sys.argv[5] if len(sys.argv) > 5 else "Pure Pursuit baseline · Spielber
 d = np.load(NPZ)
 poses, scans, speeds = d["poses"], d["scans"], d["speeds"]
 
-T = {"dark": dict(bg=(25, 23, 36), surface=(38, 35, 58), edge=(82, 79, 103), text=(224, 222, 244), muted=(144, 140, 170),
-                  car=(196, 167, 231), trail=(235, 111, 146), lidar=(156, 207, 216)),
-     "light": dict(bg=(250, 244, 237), surface=(242, 233, 225), edge=(206, 202, 205), text=(87, 82, 121), muted=(121, 117, 147),
-                   car=(122, 92, 196), trail=(180, 99, 122), lidar=(40, 105, 131))}[THEME]
+T = {"dark": dict(bg=(25, 23, 36), surface=(33, 56, 73), edge=(49, 116, 143), text=(224, 222, 244), muted=(144, 140, 170),
+                  car=(246, 193, 119), trail=(235, 111, 146), lidar=(156, 207, 216)),
+     "light": dict(bg=(250, 244, 237), surface=(217, 229, 226), edge=(86, 148, 159), text=(87, 82, 121), muted=(121, 117, 147),
+                   car=(234, 157, 52), trail=(180, 99, 122), lidar=(40, 105, 131))}[THEME]
 
 W, H, SS = 800, 500, 2          # output size, supersampling
 c = np.loadtxt(CENTERLINE, delimiter=",", comments="#")
@@ -95,6 +94,9 @@ sample = [frames[i] for i in np.linspace(0, len(frames) - 1, 12).astype(int)]
 sheet = Image.new("RGB", (W * 4, H * 3))
 for i, f in enumerate(sample):
     sheet.paste(f, ((i % 4) * W, (i // 4) * H))
+sw = ImageDraw.Draw(sheet)
+for i, col in enumerate(T.values()):            # guarantee every theme colour is in the palette
+    sw.rectangle([i * 60, 0, i * 60 + 59, 59], fill=col)
 pal = sheet.quantize(colors=128, method=Image.Quantize.MEDIANCUT)
 q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in frames]
 durs = [40] * (len(q) - 1) + [1200]

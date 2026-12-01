@@ -103,16 +103,24 @@
 
     <section class="wrap section prose">
       <h2>Training</h2>
-      <figure class="chart chart-plot">
-        <img src="assets/f1tenth/td3-episode-length.png" width="1400" height="845" loading="lazy"
-             alt="TD3 training plot of episode length against training step: episodes stay around 100 steps until step 300, rise sharply after step 330, and mostly reach the 4,000-step cap from around step 600">
-        <figcaption>TD3 episode length during training (exported from TensorBoard).</figcaption>
-      </figure>
       <p>
-        For the first ~300 training steps the agent crashed within about 100 steps of every episode.
-        Then it learned to stay on track, and from around step 600 most episodes ran to the full 4,000-step cap.
-        SAC converged faster and more smoothly; TD3 reached similar final performance with slightly higher variance.
+        Both agents trained for about 3 million steps on the three-circuit curriculum.
+        Early on, TD3 crashed within 45–100 steps of every episode; after about 300 episodes it learned to stay on track, and most later episodes ran to the full 4,000-step cap.
+        Four signals from TensorBoard show how each agent got there:
       </p>
+      <figure class="chart">
+        <img class="img-dark" src="assets/f1tenth/training-dark.svg" width="760" height="592" loading="lazy"
+             alt="Four training charts comparing TD3 and SAC over about 3 million steps. Reward per step rises to about 0.72 for both. Critic TD error falls from early peaks to about 0.2. Critic Q-value estimates settle near 68. Speed exploration falls from about 2 to 3 metres per second to about 0.7.">
+        <img class="img-light" src="assets/f1tenth/training-light.svg" width="760" height="592" loading="lazy"
+             alt="Four training charts comparing TD3 and SAC over about 3 million steps. Reward per step rises to about 0.72 for both. Critic TD error falls from early peaks to about 0.2. Critic Q-value estimates settle near 68. Speed exploration falls from about 2 to 3 metres per second to about 0.7.">
+        <figcaption>Recovered from the TensorBoard exports in the repo. Each curve is the 50-point moving average; bands show the raw spread.</figcaption>
+      </figure>
+      <ul class="points">
+        <li><strong>Reward:</strong> both agents converge to about 0.72 reward per step, so the final policies are equally good at making progress around the track.</li>
+        <li><strong>Critic accuracy:</strong> TD error falls from early peaks of 0.99 (TD3) and 0.84 (SAC) to about 0.18 for both, and critic gradient norms shrink from peaks of 233 and 354 to 11 and 19. The value functions stabilised rather than diverging.</li>
+        <li><strong>Value estimates:</strong> SAC's Q-values climb much faster at the start, then both settle near 68, matching the report's finding that SAC converged faster and more smoothly.</li>
+        <li><strong>Exploration:</strong> the spread of commanded speeds shrinks from about 3 m/s to about 0.7 m/s, while the mean speed ends at 7.9 m/s against the 8 m/s cap. Both agents learned to drive near the limit and committed to it.</li>
+      </ul>
     </section>
 
     <section class="wrap section prose">
