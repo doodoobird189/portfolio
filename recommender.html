@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hybrid Movie Recommender · Ethan Joule</title>
   <meta name="description" content="Case study: a hybrid ALS and tag-genome movie recommender trained on 32M MovieLens ratings, evaluated on a temporal split against strong baselines.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23004680'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'>EJ</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23191724'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23c4a7e7' text-anchor='middle'>EJ</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -17,7 +17,7 @@
 <body>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="index.html">Ethan Joule</a>
+      <a class="brand" href="index.html"><span class="brand-tilde">~/</span>ethan-joule</a>
       <nav class="nav-links">
         <a href="index.html#projects">← All projects</a>
       </nav>
@@ -28,10 +28,12 @@
     </div>
   </header>
 
+  <div class="glows" aria-hidden="true"><span class="glow glow-iris"></span><span class="glow glow-rose"></span></div>
+
   <main class="case">
     <section class="wrap hero case-hero">
       <p class="eyebrow">Case study · Recommender systems</p>
-      <h1>Hybrid Movie Recommender</h1>
+      <h1 class="name">Hybrid Movie Recommender</h1>
       <p class="lead">
         A recommender that blends collaborative filtering with content features, trained on 32 million MovieLens ratings.
         Anyone can pick a few films and get instant recommendations, each with a reason, without an account or retraining.
@@ -83,7 +85,7 @@
       <figure class="chart">
         <img class="img-light" src="assets/recommender/models-light.svg" width="760" height="380" loading="lazy"
              alt="Bar chart of NDCG@10 on the temporal split: served hybrid 0.230, popularity last 12 months 0.212, ALS only 0.207, content only 0.160, popularity all-time 0.126">
-        <img class="img-dark" src="assets/recommender/models-dark.svg" width="760" height="380" loading="lazy" alt="">
+        <img class="img-dark" src="assets/recommender/models-dark.svg" width="760" height="380" loading="lazy" altalt="Bar chart of NDCG@10 on the temporal split: served hybrid 0.230, popularity last 12 months 0.212, ALS only 0.207, content only 0.160, popularity all-time 0.126">
       </figure>
       <p>
         The served hybrid comes out on top, but the margin is smaller than it first looks.
@@ -93,7 +95,7 @@
       <figure class="chart">
         <img class="img-light" src="assets/recommender/blend-light.svg" width="760" height="380" loading="lazy"
              alt="Line chart of NDCG@10 against CF blend weight: the temporal split peaks at cf = 0.25 (0.230) and falls to 0.207 for ALS only, while the random split rises steadily to 0.314 for ALS only">
-        <img class="img-dark" src="assets/recommender/blend-dark.svg" width="760" height="380" loading="lazy" alt="">
+        <img class="img-dark" src="assets/recommender/blend-dark.svg" width="760" height="380" loading="lazy" altalt="Line chart of NDCG@10 against CF blend weight: the temporal split peaks at cf = 0.25 (0.230) and falls to 0.207 for ALS only, while the random split rises steadily to 0.314 for ALS only">
       </figure>
       <p>
         The evaluation protocol decides the winner.

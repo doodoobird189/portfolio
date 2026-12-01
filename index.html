@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,10 @@
   <meta name="description" content="Ethan Joule is a Machine Learning Engineer building production LLM and RAG systems, with work in reinforcement learning and recommender systems.">
   <meta property="og:title" content="Ethan Joule — Machine Learning Engineer">
   <meta property="og:description" content="Production LLM and RAG systems, reinforcement learning, recommender systems.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23004680'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'>EJ</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23191724'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23c4a7e7' text-anchor='middle'>EJ</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -19,7 +19,7 @@
 <body>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top">Ethan Joule</a>
+      <a class="brand" href="#top"><span class="brand-tilde">~/</span>ethan-joule</a>
       <nav class="nav-links">
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
@@ -33,20 +33,39 @@
     </div>
   </header>
 
+  <div class="glows" aria-hidden="true"><span class="glow glow-iris"></span><span class="glow glow-rose"></span></div>
+
   <main id="top">
     <!-- HERO -->
     <section class="hero wrap">
-      <p class="eyebrow">Johannesburg / Cape Town · South Africa</p>
-      <h1>Ethan Joule</h1>
-      <p class="lead">
-        Machine Learning Engineer at Diamond Information Systems, where I build the retrieval-augmented generation (RAG) service behind Muzi, an education platform for South African schools.
-        BEng in Electrical and Electronic Engineering (Data Engineering specialisation) from Stellenbosch University, with project work in reinforcement learning and recommender systems.
-      </p>
-      <div class="cta">
-        <a class="btn primary" href="EthanJoule_CV.pdf" target="_blank" rel="noopener">Download CV</a>
-        <a class="btn" href="https://github.com/doodoobird189" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/ethan-joule-ab2b71194/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="mailto:ethanjohnjoule@gmail.com">Email</a>
+      <div class="term">
+        <div class="term-bar" aria-hidden="true">
+          <span class="dot dot-love"></span><span class="dot dot-gold"></span><span class="dot dot-foam"></span>
+          <span class="term-title">~/ethan-joule — zsh</span>
+        </div>
+        <div class="term-body">
+          <p class="cmd"><span class="prompt">$</span> whoami</p>
+          <h1 class="name">Ethan Joule</h1>
+          <p class="role">Machine Learning Engineer · Johannesburg / Cape Town</p>
+
+          <p class="cmd"><span class="prompt">$</span> cat about.txt</p>
+          <ul class="about">
+            <li class="m-iris">Building production RAG systems at Diamond Information Systems</li>
+            <li class="m-foam">BEng Electrical &amp; Electronic Engineering (Data Engineering), Stellenbosch University</li>
+            <li class="m-rose">Into reinforcement learning, recommender systems and LLM agents</li>
+            <li class="m-gold">Open to Machine Learning Engineer roles</li>
+          </ul>
+
+          <p class="cmd"><span class="prompt">$</span> ls links/</p>
+          <div class="ls">
+            <a class="ls-item primary" href="EthanJoule_CV.pdf" target="_blank" rel="noopener">cv.pdf</a>
+            <a class="ls-item" href="https://github.com/doodoobird189" target="_blank" rel="noopener">github/</a>
+            <a class="ls-item" href="https://www.linkedin.com/in/ethan-joule-ab2b71194/" target="_blank" rel="noopener">linkedin/</a>
+            <a class="ls-item" href="mailto:ethanjohnjoule@gmail.com">email</a>
+          </div>
+
+          <p class="cmd last"><span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></p>
+        </div>
       </div>
 
       <dl class="stats">
@@ -99,7 +118,7 @@
     <section id="projects" class="wrap section">
       <h2>Projects</h2>
       <div class="cards">
-        <article class="card">
+        <article class="card hue-love">
           <!-- F1TENTH media slot: once you have race footage, save it as assets/f1tenth/race.mp4
                (and a still frame as assets/f1tenth/poster.jpg), then uncomment this block.
           <div class="card-media">
@@ -114,7 +133,7 @@
           <div class="links"><a href="https://github.com/doodoobird189/F1Tenth" target="_blank" rel="noopener">Code →</a></div>
         </article>
 
-        <article class="card">
+        <article class="card hue-foam">
           <a class="card-media" href="recommender.html" aria-label="Read the recommender case study">
             <img src="assets/recommender/screenshot.png" alt="" loading="lazy">
           </a>
@@ -130,7 +149,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card hue-iris">
           <p class="card-kicker">LLM agents</p>
           <h3>Multi-Agent AI Research Assistant</h3>
           <p>A multi-agent LLM system that plans a research question, searches the web in parallel, fact-checks every claim and writes a cited report.</p>

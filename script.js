@@ -3,8 +3,7 @@
   var toggle = document.getElementById('themeToggle');
 
   function isDark() {
-    if (root.dataset.theme) return root.dataset.theme === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return root.dataset.theme !== 'light';
   }
 
   toggle.addEventListener('click', function () {
