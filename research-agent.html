@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Agent Research Assistant · Ethan Joule</title>
+  <meta name="description" content="Case study: a CrewAI multi-agent pipeline that plans, researches in parallel, checks every source link in code, fact-checks every claim and writes cited reports.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23191724'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23c4a7e7' text-anchor='middle'>EJ</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html"><span class="brand-tilde">~/</span>ethan-joule</a>
+      <nav class="nav-links">
+        <a href="index.html#projects">← All projects</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="glows" aria-hidden="true"><span class="glow glow-iris"></span><span class="glow glow-rose"></span></div>
+
+  <main class="case">
+    <section class="wrap hero case-hero">
+      <p class="eyebrow">Case study · LLM agents</p>
+      <h1 class="name">Multi-Agent Research Assistant</h1>
+      <p class="lead">
+        Ask a research question and get back a Markdown report in which every claim has been checked against independent sources and traced to a URL.
+        Four specialised agents plan, research in parallel, fact-check and write, with typed handoffs between them.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/doodoobird189/research-agent" target="_blank" rel="noopener">Code on GitHub</a>
+        <a class="btn" href="https://github.com/doodoobird189/research-agent/blob/main/examples/fusion-energy/report.md" target="_blank" rel="noopener">Read an example report</a>
+      </div>
+
+      <dl class="stats">
+        <div><dt>14–19</dt><dd>findings per question, up from 4–5 with a single researcher</dd></div>
+        <div><dt>9–12</dt><dd>distinct source domains per report</dd></div>
+        <div><dt>106</dt><dd>independent sources consulted by the fact checker across three runs</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>The problem</h2>
+      <p>
+        LLM-written research reports fail in two familiar ways: they cite sources that don't exist, and the details that matter most get lost along the way.
+        When agents pass prose to each other, each one rewrites and compresses what it receives, and exact figures, dates and URLs are the first to go.
+        I wanted a pipeline where every statement in the final report can be traced back to its evidence.
+      </p>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>How it works</h2>
+      <p>
+        The pipeline is a CrewAI Flow. Each stage is a small single-agent crew, and the Flow passes validated Pydantic models between them.
+      </p>
+      <figure class="diagram">
+        <svg viewBox="0 0 920 330" role="img" aria-labelledby="dg-t dg-d">
+          <title id="dg-t">Research pipeline</title>
+          <desc id="dg-d">A question goes to the Planner, which splits it into objectives. One Researcher per objective runs in parallel. A plain-Python link check drops findings with dead source URLs and numbers the rest F1 to Fn. The Fact Checker returns verdicts by finding ID, and the Report Writer combines findings and verdicts into report.md. Researchers and the Fact Checker use web search and scraping.</desc>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/>
+            </marker>
+          </defs>
+
+          <!-- edges -->
+          <g class="d-edge" marker-end="url(#arr)">
+            <path d="M100,150 H128"/>
+            <path d="M250,150 C270,150 270,62 288,62"/>
+            <path d="M250,150 H288"/>
+            <path d="M250,150 C270,150 270,238 288,238"/>
+            <path d="M420,62 C440,62 440,150 458,150"/>
+            <path d="M420,150 H458"/>
+            <path d="M420,238 C440,238 440,150 458,150"/>
+            <path d="M580,150 H618"/>
+            <path d="M740,150 H778"/>
+            <path d="M520,115 C560,40 790,40 838,113"/>
+          </g>
+          <text class="d-edge-label" x="680" y="52" text-anchor="middle">findings F1…Fn</text>
+          <path class="d-leader" d="M760,152 V200"/>
+          <text class="d-edge-label" x="760" y="214" text-anchor="middle">verdicts by ID</text>
+
+          <g class="d-tool-edge">
+            <path d="M600,282 C470,282 440,282 420,262"/>
+            <path d="M680,268 V188"/>
+          </g>
+
+          <!-- nodes -->
+          <g class="d-node d-q"><rect x="10" y="125" width="90" height="50" rx="25"/>
+            <text x="55" y="155" text-anchor="middle" class="d-label">Question</text></g>
+
+          <g class="d-node d-iris"><rect x="130" y="112" width="120" height="76" rx="10"/>
+            <text x="190" y="146" text-anchor="middle" class="d-label">Planner</text>
+            <text x="190" y="166" text-anchor="middle" class="d-sub">ResearchPlan</text></g>
+
+          <g class="d-node d-foam"><rect x="290" y="34" width="130" height="56" rx="10"/>
+            <text x="355" y="58" text-anchor="middle" class="d-label">Researcher</text>
+            <text x="355" y="77" text-anchor="middle" class="d-sub">objective 1</text></g>
+          <g class="d-node d-foam"><rect x="290" y="122" width="130" height="56" rx="10"/>
+            <text x="355" y="146" text-anchor="middle" class="d-label">Researcher</text>
+            <text x="355" y="165" text-anchor="middle" class="d-sub">objective 2</text></g>
+          <g class="d-node d-foam"><rect x="290" y="210" width="130" height="56" rx="10"/>
+            <text x="355" y="234" text-anchor="middle" class="d-label">Researcher</text>
+            <text x="355" y="253" text-anchor="middle" class="d-sub">objective n</text></g>
+          <text class="d-edge-label" x="355" y="20" text-anchor="middle">in parallel</text>
+
+          <g class="d-node d-gold d-code"><rect x="460" y="115" width="120" height="70" rx="10"/>
+            <text x="520" y="146" text-anchor="middle" class="d-label">Link check</text>
+            <text x="520" y="165" text-anchor="middle" class="d-sub">plain Python</text></g>
+
+          <g class="d-node d-love"><rect x="620" y="112" width="120" height="76" rx="10"/>
+            <text x="680" y="146" text-anchor="middle" class="d-label">Fact Checker</text>
+            <text x="680" y="166" text-anchor="middle" class="d-sub">FactCheckReport</text></g>
+
+          <g class="d-node d-rose"><rect x="780" y="112" width="130" height="76" rx="10"/>
+            <text x="845" y="146" text-anchor="middle" class="d-label">Report Writer</text>
+            <text x="845" y="166" text-anchor="middle" class="d-sub">report.md</text></g>
+
+          <g class="d-node d-tool"><rect x="600" y="268" width="160" height="40" rx="8"/>
+            <text x="680" y="293" text-anchor="middle" class="d-sub">web search + scraping</text></g>
+        </svg>
+      </figure>
+      <ul class="points">
+        <li><strong>Planner</strong> breaks the question into distinct, searchable objectives.</li>
+        <li><strong>Researchers</strong>, one per objective, collect evidence as individual findings, each with a claim, verbatim quote, source URL and date.</li>
+        <li><strong>Link check</strong> is plain code, not an agent. It requests every source URL and drops findings whose page doesn't exist.</li>
+        <li><strong>Fact Checker</strong> checks every finding against independent sources and gives it one of five verdicts.</li>
+        <li><strong>Report Writer</strong> builds the report from supported claims, applies corrections, drops contradicted claims and labels unverifiable ones.</li>
+      </ul>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>Design decisions</h2>
+      <ul class="points">
+        <li><strong>Typed handoffs instead of prose.</strong> Each stage outputs a validated Pydantic model. <code>source_url</code> is a required field, so it can't be dropped, while free-text fields keep the nuance.</li>
+        <li><strong>The fact checker references findings, it doesn't repeat them.</strong> If it copied findings into its output, quotes would get paraphrased and URLs mistyped. It returns verdicts keyed by ID (<code>F1</code>, <code>F2</code>, …), leaving the original evidence untouched.</li>
+        <li><strong>Verdicts are an enum.</strong> Free-text verdicts come back as "mostly true" or "likely accurate", which code can't filter on. Five fixed verdicts let the writer branch reliably.</li>
+        <li><strong>One researcher per objective.</strong> The first version had a single researcher cover everything. It produced 4–5 findings per question, often from one website, and left whole parts of the question unanswered.</li>
+        <li><strong>Fabricated URLs are caught in code, not by another LLM.</strong> In testing, a researcher invented a source on a domain that doesn't exist, and the fact checker, itself an LLM, marked it "supported". A deterministic check now sits between research and fact-checking:</li>
+      </ul>
+      <pre class="code" aria-label="Python source of the link_exists function"><code><span class="tk-kw">async def</span> <span class="tk-fn">link_exists</span>(client: httpx.AsyncClient, url: <span class="tk-ty">str</span>) -&gt; <span class="tk-ty">bool</span>:
+    <span class="tk-str">"""False if the URL is malformed, its site doesn't respond, or the page is missing.
+
+    Other errors (403, 429, 5xx) count as existing: many real sites block bots.
+    """</span>
+    <span class="tk-kw">try</span>:
+        response = <span class="tk-kw">await</span> client.<span class="tk-fn">get</span>(url, follow_redirects=<span class="tk-num">True</span>, timeout=<span class="tk-num">20</span>)
+    <span class="tk-kw">except</span> httpx.HTTPError, httpx.InvalidURL:
+        <span class="tk-kw">return</span> <span class="tk-num">False</span>
+    <span class="tk-kw">return</span> response.status_code <span class="tk-kw">not in</span> (<span class="tk-num">404</span>, <span class="tk-num">410</span>)</code></pre>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>Results</h2>
+      <p>Three complete runs with <code>gpt-4o</code>. Each run saves the report next to the structured findings and verdicts behind it, so any statement can be traced to its evidence.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>Question</th><th class="num">Findings</th><th class="num">Source domains</th><th class="num">Sources checked</th><th>Verdicts</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://github.com/doodoobird189/research-agent/tree/main/examples/fusion-energy" target="_blank" rel="noopener">Commercial fusion power</a>: approaches, leaders, realistic timelines</td>
+              <td class="num">19</td><td class="num">9</td><td class="num">40</td>
+              <td>18 supported, 1 partially</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/doodoobird189/research-agent/tree/main/examples/humanoid-robotics" target="_blank" rel="noopener">Humanoid robotics</a>: companies, technologies, challenges</td>
+              <td class="num">17</td><td class="num">12</td><td class="num">35</td>
+              <td>16 supported, 1 partially</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/doodoobird189/research-agent/tree/main/examples/solid-state-batteries" target="_blank" rel="noopener">Solid-state batteries vs lithium-ion</a> for EVs</td>
+              <td class="num">14</td><td class="num">10</td><td class="num">31</td>
+              <td>12 supported, 2 partially, 1 contradiction flagged</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Each statement in a report carries its finding ID and source. An excerpt from the fusion report:</p>
+      <blockquote class="excerpt">
+        <strong>Helion Energy</strong> anticipates reactor startup in 2028 and full power by 2029 or 2030, a timeline viewed with optimism due to technological advancements but also skepticism given historical challenges in the sector (F9, <a href="https://world-nuclear.org/information-library/current-and-future-generation/nuclear-fusion-power" target="_blank" rel="noopener">World Nuclear Association</a>).
+      </blockquote>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>What I learned</h2>
+      <ul class="points">
+        <li><strong>An LLM checking an LLM isn't verification.</strong> The fact checker happily "supported" a source that didn't exist. Anything that can be checked deterministically should be checked in code.</li>
+        <li><strong>Splitting the work beat a bigger prompt.</strong> Giving each objective its own researcher and search budget roughly tripled the findings per question and widened the range of sources.</li>
+        <li><strong>Removing an agent can be the right call.</strong> The original design had an Analyst agent, but with mostly qualitative findings it just re-summarised what the writer already summarises. I dropped it to cut cost without losing anything.</li>
+      </ul>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>Limitations</h2>
+      <p>
+        The fact checker is still an LLM, and across the three runs it marked 46 of 50 findings as supported, so its verdicts are better read as a filter than a guarantee.
+        The link check confirms a page exists, not that it says what the finding claims.
+        Each run makes many LLM calls and web searches, so cost and runtime grow with the breadth of the question.
+      </p>
+      <ul class="tags">
+        <li>Python</li><li>CrewAI</li><li>Pydantic</li><li>OpenAI</li><li>Serper</li><li>httpx</li><li>Typer</li><li>uv</li><li>Ruff</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© <span id="year">2026</span> Ethan Joule · <a href="index.html">Back to portfolio</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
