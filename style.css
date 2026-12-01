@@ -230,7 +230,7 @@ main { counter-reset: sec; }
 }
 
 /* Project cards */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .card {
   --hue: var(--iris);
   position: relative;
@@ -321,7 +321,7 @@ main { counter-reset: sec; }
 /* Pipeline diagram (inline SVG, themed by CSS variables) */
 .diagram { margin: 26px 0; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
 .diagram svg { display: block; width: 100%; height: auto; font-family: Inter, sans-serif; }
-.d-node rect { fill: var(--overlay); stroke: var(--hue, var(--border-strong)); stroke-width: 1.6; }
+.d-node rect, .d-node circle { fill: var(--overlay); stroke: var(--hue, var(--border-strong)); stroke-width: 1.6; }
 .d-iris { --hue: var(--iris); }
 .d-foam { --hue: var(--foam); }
 .d-gold { --hue: var(--gold); }
@@ -393,6 +393,16 @@ figure figcaption { margin-top: 10px; font: 12.5px "JetBrains Mono", monospace; 
 .pdf-frame iframe { display: block; width: 100%; height: 820px; border: 0; }
 .card-media.media-plot { background: #ffffff; }
 .card-media.media-plot img { object-fit: contain; object-position: center; padding: 6px; }
+
+/* Wumpus: animations */
+.shot-anim img { max-width: 576px; margin: 0 auto; box-shadow: var(--shadow); }
+.shot-anim figcaption { text-align: center; max-width: 576px; margin-left: auto; margin-right: auto; }
+.chart-anim img { max-width: 480px; background: #ffffff; }
+.card-media.media-anim { background: #191724; }
+.card-media.media-anim img { object-fit: contain; object-position: center; }
+.card.hue-gold { --hue: var(--gold); }
+.card-media.media-diagram { display: grid; place-items: center; padding: 14px 10px; background: var(--bg); }
+.card-media.media-diagram svg { width: 100%; height: 100%; font-family: Inter, sans-serif; }
 
 /* Responsive */
 @media (max-width: 860px) {

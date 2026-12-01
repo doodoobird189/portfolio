@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find the Wumpus · Ethan Joule</title>
+  <meta name="description" content="Case study: tracking a hidden object through noisy, cluttered detections with a Hidden Markov Model, exact junction-tree inference and EM parameter learning.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23191724'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23c4a7e7' text-anchor='middle'>EJ</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html"><span class="brand-tilde">~/</span>ethan-joule</a>
+      <nav class="nav-links">
+        <a href="index.html#projects">← All projects</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="glows" aria-hidden="true"><span class="glow glow-iris"></span><span class="glow glow-rose"></span></div>
+
+  <main class="case">
+    <section class="wrap hero case-hero">
+      <p class="eyebrow">Case study · Probabilistic graphical models</p>
+      <h1 class="name">Find the Wumpus</h1>
+      <p class="lead">
+        Tracking a creature that is never seen directly, through a grid full of false alarms.
+        I modelled it as a Hidden Markov Model, ran exact inference with the junction tree algorithm, and learned unknown sensor parameters with EM.
+        Built for the Data Engineering 424 mini project at Stellenbosch University.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="assets/wumpus/EthanJoule_Wumpus_Report.pdf" target="_blank" rel="noopener">Read the report (PDF)</a>
+        <a class="btn" href="https://github.com/doodoobird189/wumpus-tracker" target="_blank" rel="noopener">Code on GitHub</a>
+      </div>
+
+      <figure class="shot shot-anim">
+        <img src="assets/wumpus/tracker-dataset2.gif" width="576" height="666"
+             alt="Animation of 20 time steps on a 20 by 20 grid. Each frame shows around 40 pink false-alarm detections, the wumpus's true position as a blue dot, and the tracker's estimate as a gold square, which sits on the true position in 17 of the 20 frames.">
+        <figcaption>My tracker on dataset 2: a 20×20 grid with roughly 40 detections per frame, almost all of them clutter. Estimates from belief propagation over all 20 frames.</figcaption>
+      </figure>
+
+      <dl class="stats">
+        <div><dt>94%</dt><dd>of 200 steps tracked exactly, with unknown sensor parameters and blocked cells</dd></div>
+        <div><dt>100%</dt><dd>of steps tracked exactly on dataset 1, the full 10-step trajectory</dd></div>
+        <div><dt>&lt; 0.25</dt><dd>cells mean error with smoothing, on every dataset</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>The problem</h2>
+      <p>
+        A wumpus wanders a grid, moving up, down, left or right at random, and staying put if it walks into a wall or a blocked cell.
+        Its position is never observed. Instead, every cell fires a detection each time step: the wumpus's cell with probability p<sub>w</sub>, and every other cell with a small clutter probability p<sub>c</sub>.
+        The task is to recover the full trajectory from these detections alone. It's the same structure as tracking with radar or an object detector: missed detections, false alarms, and a target that never announces itself.
+      </p>
+      <figure class="chart chart-anim">
+        <img src="assets/wumpus/course-dataset1.gif" width="640" height="480" loading="lazy"
+             alt="Course-provided animation of dataset 1 on a 5 by 5 grid: red cells are detections and a blue circle is the wumpus's true position.">
+        <figcaption>Dataset 1 as provided by the course: red cells are detections, blue is the hidden wumpus.</figcaption>
+      </figure>
+      <p>Five datasets got progressively harder: bigger grids, unknown sensor parameters, and blocked cells whose positions are unknown.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Dataset</th><th class="num">Grid</th><th class="num">Steps</th><th>Sensor parameters</th><th>Blocked cells</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="num">5×5</td><td class="num">10</td><td>p<sub>w</sub> 0.95, p<sub>c</sub> 0.05</td><td>none</td></tr>
+            <tr><td>2</td><td class="num">20×20</td><td class="num">20</td><td>p<sub>w</sub> 0.90, p<sub>c</sub> 0.10</td><td>none</td></tr>
+            <tr><td>3</td><td class="num">10×20</td><td class="num">20</td><td>unknown</td><td>none</td></tr>
+            <tr><td>4</td><td class="num">4×4</td><td class="num">100</td><td>p<sub>w</sub> 0.95, p<sub>c</sub> 0.05</td><td>unknown, 25% prior</td></tr>
+            <tr><td>5</td><td class="num">7×7</td><td class="num">200</td><td>unknown</td><td>unknown, 10% prior</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>The model</h2>
+      <p>The wumpus world is a Hidden Markov Model: one hidden position per time step, linked in a chain, each with a single evidence factor built from that step's detection grid.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 200" role="img" aria-labelledby="hmm-t hmm-d">
+          <title id="hmm-t">Hidden Markov Model chain</title>
+          <desc id="hmm-d">Hidden positions X0, X1, X2 up to X(T-1) form a chain linked by transition factors. Each hidden position has one evidence factor phi computed from that time step's detection grid.</desc>
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/>
+            </marker>
+          </defs>
+          <g class="d-edge" marker-end="url(#arr2)">
+            <path d="M118,70 H182"/><path d="M268,70 H332"/><path d="M418,70 H470"/><path d="M560,70 H612"/>
+          </g>
+          <text class="d-edge-label" x="150" y="40" text-anchor="middle">P(X₁|X₀)</text>
+          <text class="d-edge-label" x="300" y="40" text-anchor="middle">P(X₂|X₁)</text>
+          <text x="515" y="76" text-anchor="middle" class="d-label">…</text>
+          <g class="d-node d-iris"><circle cx="75" cy="70" r="42"/><text x="75" y="76" text-anchor="middle" class="d-label">X₀</text></g>
+          <g class="d-node d-iris"><circle cx="225" cy="70" r="42"/><text x="225" y="76" text-anchor="middle" class="d-label">X₁</text></g>
+          <g class="d-node d-iris"><circle cx="375" cy="70" r="42"/><text x="375" y="76" text-anchor="middle" class="d-label">X₂</text></g>
+          <g class="d-node d-iris"><circle cx="655" cy="70" r="42"/><text x="655" y="76" text-anchor="middle" class="d-label">X<tspan font-size="11" dy="4">T−1</tspan></text></g>
+          <g class="d-leader-g">
+            <path class="d-leader" d="M75,112 V138"/><path class="d-leader" d="M225,112 V138"/><path class="d-leader" d="M375,112 V138"/><path class="d-leader" d="M655,112 V138"/>
+          </g>
+          <g class="d-node d-love"><rect x="45" y="138" width="60" height="36" rx="6"/><text x="75" y="161" text-anchor="middle" class="d-sub">φ₀</text></g>
+          <g class="d-node d-love"><rect x="195" y="138" width="60" height="36" rx="6"/><text x="225" y="161" text-anchor="middle" class="d-sub">φ₁</text></g>
+          <g class="d-node d-love"><rect x="345" y="138" width="60" height="36" rx="6"/><text x="375" y="161" text-anchor="middle" class="d-sub">φ₂</text></g>
+          <g class="d-node d-love"><rect x="625" y="138" width="60" height="36" rx="6"/><text x="655" y="161" text-anchor="middle" class="d-sub">φ<tspan font-size="9" dy="3">T−1</tspan></text></g>
+          <text class="d-edge-label" x="515" y="160" text-anchor="middle">evidence from each</text>
+          <text class="d-edge-label" x="515" y="174" text-anchor="middle">step's detection grid</text>
+        </svg>
+      </figure>
+      <ul class="points">
+        <li><strong>One variable per step.</strong> X<sub>t</sub> is the wumpus's cell, flattened to a single index, so the graph is just a chain.</li>
+        <li><strong>Observations collapsed into evidence.</strong> The detections are always observed, so instead of hundreds of detection variables per step, each grid becomes one factor φ<sub>t</sub>(X<sub>t</sub>): the likelihood of the whole grid if the wumpus were in each cell.</li>
+        <li><strong>Blocked cells marginalised out analytically.</strong> Rather than adding a variable for every cell's unknown occupancy, I folded the blocked-cell prior p<sub>b</sub> into the transition probabilities. Each neighbour is reached with probability ¼(1 − p<sub>b</sub>), and the leftover probability keeps the wumpus in place. Inference stays exact and small.</li>
+        <li><strong>Uniform prior</strong> over the starting cell: nothing is known about where the wumpus begins.</li>
+      </ul>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>Inference and learning</h2>
+      <p>Because the chain is a tree, the junction tree algorithm gives exact answers. I implemented and compared three estimators in C++ with Stellenbosch's emdw PGM library:</p>
+      <ul class="points">
+        <li><strong>Forward filtering:</strong> uses only past and current detections, so it could run in real time.</li>
+        <li><strong>Belief propagation (smoothing):</strong> uses every frame, past and future, to estimate each position.</li>
+        <li><strong>MAP estimate:</strong> the most probable cell from the smoothed beliefs at each step, which here always matched belief propagation.</li>
+      </ul>
+      <p>
+        For datasets 3 and 5 the sensor parameters were unknown, so I learned them with expectation–maximisation: run belief propagation, update p<sub>w</sub> and p<sub>c</sub> in closed form, repeat.
+        Starting from p<sub>w</sub> = 0.7 and p<sub>c</sub> = 0.3, EM converged in 10 iterations on dataset 3 (p̂<sub>w</sub> = 0.815, p̂<sub>c</sub> = 0.076) and in 7 on dataset 5 (p̂<sub>w</sub> = 0.909, p̂<sub>c</sub> = 0.026).
+      </p>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>Results</h2>
+      <figure class="chart">
+        <img class="img-dark" src="assets/wumpus/accuracy-dark.svg" width="760" height="400" loading="lazy"
+             alt="Bar chart of tracking accuracy per dataset. Smoothing versus forward filtering: dataset 1, 100% vs 70%; dataset 2, 85% vs 55%; dataset 3, 80% vs 65%; dataset 4, 91% vs 92%; dataset 5, 94% vs 85.5%.">
+        <img class="img-light" src="assets/wumpus/accuracy-light.svg" width="760" height="400" loading="lazy"
+             alt="Bar chart of tracking accuracy per dataset. Smoothing versus forward filtering: dataset 1, 100% vs 70%; dataset 2, 85% vs 55%; dataset 3, 80% vs 65%; dataset 4, 91% vs 92%; dataset 5, 94% vs 85.5%.">
+      </figure>
+      <p>
+        Using future frames pays off most on short sequences: up to 30 percentage points more accuracy on datasets 1–3.
+        On dataset 4's 100-step sequence, the filter has enough history to match smoothing (92% vs 91%).
+        Even when smoothing misses, it's close: its mean error stays under 0.25 cells on every dataset, against up to 3.5 cells for filtering.
+      </p>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>Trade-offs</h2>
+      <ul class="points">
+        <li><strong>No map of blocked cells.</strong> Marginalising the blocked-cell prior keeps inference exact and tractable, but it means the tracker can't say which cells are blocked. Inferring the map would mean expanding the state to cover every occupancy pattern.</li>
+        <li><strong>Per-step estimates, not one best path.</strong> The MAP estimate takes the most probable cell at each step. The single most probable trajectory (Viterbi) could differ when the beliefs have several peaks.</li>
+        <li><strong>Can't be run outside the university.</strong> The C++ code depends on emdw, a library only available to enrolled students, so the repo documents the design and includes every output and plot.</li>
+      </ul>
+      <ul class="tags">
+        <li>C++</li><li>Python</li><li>emdw</li><li>Hidden Markov Models</li><li>Junction tree</li><li>Belief propagation</li><li>EM</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© <span id="year">2026</span> Ethan Joule · <a href="index.html">Back to portfolio</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

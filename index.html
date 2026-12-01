@@ -168,7 +168,89 @@
           </div>
         </article>
 
+        <article class="card hue-gold">
+          <a class="card-media media-anim" href="wumpus.html" aria-label="Read the wumpus tracking case study">
+            <img src="assets/wumpus/tracker-dataset2.gif" alt="" loading="lazy">
+          </a>
+          <p class="card-kicker">Probabilistic graphical models</p>
+          <h3><a class="card-title-link" href="wumpus.html">Find the Wumpus</a></h3>
+          <p>Tracks a hidden creature through a grid full of false alarms, using a Hidden Markov Model with exact junction-tree inference and EM to learn unknown sensor parameters.</p>
+          <p class="metric"><strong>94% of 200 steps tracked exactly</strong> with unknown parameters and blocked cells, and <strong>under 0.25 cells</strong> mean error on every dataset.</p>
+          <ul class="tags"><li>C++</li><li>Python</li><li>HMMs</li><li>Belief propagation</li><li>EM</li></ul>
+          <div class="links">
+            <a href="wumpus.html">Case study →</a>
+            <a href="assets/wumpus/EthanJoule_Wumpus_Report.pdf" target="_blank" rel="noopener">Report (PDF) →</a>
+            <a href="https://github.com/doodoobird189/wumpus-tracker" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </article>
+
         <article class="card hue-iris">
+          <a class="card-media media-diagram" href="research-agent.html" aria-label="Read the research agent case study">
+            <svg viewBox="0 0 920 330" aria-hidden="true">
+          
+          <defs>
+            <marker id="arr-card" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/>
+            </marker>
+          </defs>
+
+          <!-- edges -->
+          <g class="d-edge" marker-end="url(#arr-card)">
+            <path d="M100,150 H128"/>
+            <path d="M250,150 C270,150 270,62 288,62"/>
+            <path d="M250,150 H288"/>
+            <path d="M250,150 C270,150 270,238 288,238"/>
+            <path d="M420,62 C440,62 440,150 458,150"/>
+            <path d="M420,150 H458"/>
+            <path d="M420,238 C440,238 440,150 458,150"/>
+            <path d="M580,150 H618"/>
+            <path d="M740,150 H778"/>
+            <path d="M520,115 C560,40 790,40 838,113"/>
+          </g>
+          <text class="d-edge-label" x="680" y="52" text-anchor="middle">findings F1…Fn</text>
+          <path class="d-leader" d="M760,152 V200"/>
+          <text class="d-edge-label" x="760" y="214" text-anchor="middle">verdicts by ID</text>
+
+          <g class="d-tool-edge">
+            <path d="M600,282 C470,282 440,282 420,262"/>
+            <path d="M680,268 V188"/>
+          </g>
+
+          <!-- nodes -->
+          <g class="d-node d-q"><rect x="10" y="125" width="90" height="50" rx="25"/>
+            <text x="55" y="155" text-anchor="middle" class="d-label">Question</text></g>
+
+          <g class="d-node d-iris"><rect x="130" y="112" width="120" height="76" rx="10"/>
+            <text x="190" y="146" text-anchor="middle" class="d-label">Planner</text>
+            <text x="190" y="166" text-anchor="middle" class="d-sub">ResearchPlan</text></g>
+
+          <g class="d-node d-foam"><rect x="290" y="34" width="130" height="56" rx="10"/>
+            <text x="355" y="58" text-anchor="middle" class="d-label">Researcher</text>
+            <text x="355" y="77" text-anchor="middle" class="d-sub">objective 1</text></g>
+          <g class="d-node d-foam"><rect x="290" y="122" width="130" height="56" rx="10"/>
+            <text x="355" y="146" text-anchor="middle" class="d-label">Researcher</text>
+            <text x="355" y="165" text-anchor="middle" class="d-sub">objective 2</text></g>
+          <g class="d-node d-foam"><rect x="290" y="210" width="130" height="56" rx="10"/>
+            <text x="355" y="234" text-anchor="middle" class="d-label">Researcher</text>
+            <text x="355" y="253" text-anchor="middle" class="d-sub">objective n</text></g>
+          <text class="d-edge-label" x="355" y="20" text-anchor="middle">in parallel</text>
+
+          <g class="d-node d-gold d-code"><rect x="460" y="115" width="120" height="70" rx="10"/>
+            <text x="520" y="146" text-anchor="middle" class="d-label">Link check</text>
+            <text x="520" y="165" text-anchor="middle" class="d-sub">plain Python</text></g>
+
+          <g class="d-node d-love"><rect x="620" y="112" width="120" height="76" rx="10"/>
+            <text x="680" y="146" text-anchor="middle" class="d-label">Fact Checker</text>
+            <text x="680" y="166" text-anchor="middle" class="d-sub">FactCheckReport</text></g>
+
+          <g class="d-node d-rose"><rect x="780" y="112" width="130" height="76" rx="10"/>
+            <text x="845" y="146" text-anchor="middle" class="d-label">Report Writer</text>
+            <text x="845" y="166" text-anchor="middle" class="d-sub">report.md</text></g>
+
+          <g class="d-node d-tool"><rect x="600" y="268" width="160" height="40" rx="8"/>
+            <text x="680" y="293" text-anchor="middle" class="d-sub">web search + scraping</text></g>
+        </svg>
+          </a>
           <p class="card-kicker">LLM agents</p>
           <h3><a class="card-title-link" href="research-agent.html">Multi-Agent AI Research Assistant</a></h3>
           <p>A multi-agent LLM system that plans a research question, searches the web in parallel, fact-checks every claim and writes a cited report.</p>
@@ -186,7 +268,7 @@
     <section id="skills" class="wrap section">
       <h2>Skills</h2>
       <div class="skills">
-        <div><h3>Machine Learning</h3><p>PyTorch, TensorFlow, Scikit-learn, deep learning, reinforcement learning, recommender systems</p></div>
+        <div><h3>Machine Learning</h3><p>PyTorch, TensorFlow, Scikit-learn, deep learning, reinforcement learning, recommender systems, probabilistic graphical models</p></div>
         <div><h3>LLMs &amp; GenAI</h3><p>RAG, vector search, LLM evaluation, AI agents (CrewAI), prompt engineering, OpenAI API</p></div>
         <div><h3>Backend &amp; Data</h3><p>Python, SQL, FastAPI, Flask, Pydantic, Pandas, NumPy, REST APIs</p></div>
         <div><h3>MLOps &amp; Cloud</h3><p>Docker, GitHub Actions (CI/CD), pytest, Linux (Ubuntu), GCP, Hugging Face</p></div>
