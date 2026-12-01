@@ -100,6 +100,12 @@
       <h2>Projects</h2>
       <div class="cards">
         <article class="card">
+          <!-- F1TENTH media slot: once you have race footage, save it as assets/f1tenth/race.mp4
+               (and a still frame as assets/f1tenth/poster.jpg), then uncomment this block.
+          <div class="card-media">
+            <video src="assets/f1tenth/race.mp4" poster="assets/f1tenth/poster.jpg" autoplay muted loop playsinline></video>
+          </div>
+          -->
           <p class="card-kicker">Final-year engineering project</p>
           <h3>Autonomous Racing with Deep RL</h3>
           <p>Trained TD3 and SAC agents to race an autonomous F1TENTH car from LiDAR data, then benchmarked them against classical control methods.</p>
@@ -109,12 +115,16 @@
         </article>
 
         <article class="card">
+          <a class="card-media" href="recommender.html" aria-label="Read the recommender case study">
+            <img src="assets/recommender/screenshot.png" alt="" loading="lazy">
+          </a>
           <p class="card-kicker">Recommender systems</p>
-          <h3>Hybrid Movie Recommender</h3>
+          <h3><a class="card-title-link" href="recommender.html">Hybrid Movie Recommender</a></h3>
           <p>Combines collaborative filtering (matrix factorisation) with content-based similarity, so new users get instant, explained recommendations. Trained on 32 million MovieLens ratings.</p>
           <p class="metric"><strong>+11% NDCG</strong> over collaborative filtering alone, evaluated on a time-based split against popularity and content baselines.</p>
           <ul class="tags"><li>NumPy</li><li>SciPy</li><li>Flask</li><li>Docker</li><li>CI</li></ul>
           <div class="links">
+            <a href="recommender.html">Case study →</a>
             <a href="https://doodoobird189-movie-recommender.hf.space" target="_blank" rel="noopener">Live demo →</a>
             <a href="https://github.com/doodoobird189/recommender" target="_blank" rel="noopener">Code →</a>
           </div>
