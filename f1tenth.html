@@ -52,7 +52,7 @@
       <dl class="stats">
         <div><dt>1–6%</dt><dd>faster laps than the classical controllers on every track</dd></div>
         <div><dt>7.64 m/s</dt><dd>average speed against an 8 m/s limit, vs 7.14–7.57 m/s for classical</dd></div>
-        <div><dt>720</dt><dd>LiDAR beams feed the policy directly, which outputs steering and speed</dd></div>
+        <div><dt>720</dt><dd>LiDAR readings feed the policy directly, which outputs steering and speed</dd></div>
       </dl>
     </section>
 
@@ -92,7 +92,7 @@
     <section class="wrap section prose">
       <h2>Approach</h2>
       <ul class="points">
-        <li><strong>Observations:</strong> a 720-beam LiDAR scan plus vehicle dynamics (forward speed, yaw rate, heading relative to the track) and the last two actions, 728 inputs in total.</li>
+        <li><strong>Observations:</strong> a LiDAR scan (1,080 beams downsampled to 720) plus vehicle dynamics (forward speed, yaw rate, heading relative to the track) and the last two actions, 728 inputs in total.</li>
         <li><strong>Actions:</strong> continuous steering (±0.8 rad) and speed (1–8 m/s), squashed with tanh and scaled, identically for both algorithms.</li>
         <li><strong>Reward:</strong> dominated by distance travelled, with small terms for heading alignment and penalties for sideways drift and jerky control. A crash ends the episode with a penalty.</li>
         <li><strong>Curriculum:</strong> a mastery-based curriculum across three circuits, Brands Hatch (beginner), Spielberg (intermediate) and Nürburgring (advanced), unlocking harder tracks as performance improves.</li>
