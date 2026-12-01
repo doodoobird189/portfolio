@@ -34,11 +34,14 @@ Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé
 ├── script.js              # theme toggle, footer year
 ├── EthanJoule_CV.pdf      # downloadable CV
 ├── assets/
-│   ├── f1tenth/           # report PDF, plots, lap-time charts
+│   ├── f1tenth/           # report PDF, simulation GIFs, plots, lap-time charts
 │   ├── recommender/       # app screenshot, evaluation charts
 │   └── wumpus/            # report PDF, tracker animation, accuracy charts
 └── tools/
     ├── f1tenth_chart.py   # renders the F1TENTH lap-time charts (light and dark SVG)
+    ├── f1tenth_sim_run.py # runs the Pure Pursuit baseline headless in the F1TENTH simulator
+    ├── f1tenth_sim_gif.py # renders that lap as the Rosé Pine simulation GIF
+    ├── f1tenth_card.py    # (older) Rosé Pine redraw of the TD3 trajectory plot
     ├── wumpus_chart.py    # renders the wumpus accuracy charts
     └── wumpus_gif.py      # animates the tracker from the wumpus-tracker repo's outputs
 ```

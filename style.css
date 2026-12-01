@@ -401,6 +401,10 @@ figure figcaption { margin-top: 10px; font: 12.5px "JetBrains Mono", monospace; 
 .card-media.media-anim { background: #191724; }
 .card-media.media-anim img { object-fit: contain; object-position: center; }
 .card.hue-gold { --hue: var(--gold); }
+.card-media.media-sim { background: var(--bg); }
+.card-media.media-sim img { object-fit: contain; object-position: center; }
+.shot-sim img { max-width: 800px; margin: 0 auto; border-radius: 14px; }
+.shot-sim figcaption { text-align: center; max-width: 640px; margin-left: auto; margin-right: auto; }
 .card-media.media-diagram { display: grid; place-items: center; padding: 14px 10px; background: var(--bg); }
 .card-media.media-diagram svg { width: 100%; height: 100%; font-family: Inter, sans-serif; }
 
