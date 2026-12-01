@@ -372,6 +372,28 @@ table.data td:first-child { min-width: 260px; }
 }
 .excerpt strong { color: var(--text); }
 
+/* F1TENTH: plots exported on white, report card, PDF preview */
+.shot-plot img, .chart-plot img { background: #ffffff; padding: 12px; }
+.shot-plot img { max-width: 760px; margin: 0 auto; }
+.chart-plot img { max-width: 760px; }
+figure figcaption { margin-top: 10px; font: 12.5px "JetBrains Mono", monospace; color: var(--faint); }
+.shot-plot figcaption { text-align: center; }
+.report-card {
+  background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--love);
+  border-radius: 14px; padding: 26px 28px;
+}
+.report-kicker { font: 500 12px "JetBrains Mono", monospace; color: var(--love); text-transform: lowercase; }
+.report-card h3 { font-size: 22px; margin-top: 8px; }
+.report-facts { margin-top: 6px; font: 13px "JetBrains Mono", monospace; color: var(--muted); }
+.report-card .excerpt { margin-top: 18px; background: var(--bg); }
+.excerpt-src { display: block; margin-top: 8px; font: 12px "JetBrains Mono", monospace; color: var(--faint); }
+.report-covers { margin-top: 16px; color: var(--muted); max-width: 72ch; font-size: 15px; }
+.report-card .cta { margin-top: 20px; }
+.pdf-frame { margin-top: 20px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.pdf-frame iframe { display: block; width: 100%; height: 820px; border: 0; }
+.card-media.media-plot { background: #ffffff; }
+.card-media.media-plot img { object-fit: contain; object-position: center; padding: 6px; }
+
 /* Responsive */
 @media (max-width: 860px) {
   .cards, .skills { grid-template-columns: 1fr 1fr; }
@@ -391,6 +413,8 @@ table.data td:first-child { min-width: 260px; }
   .chart { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .diagram { overflow-x: auto; padding: 14px; }
   .diagram svg { width: 720px; max-width: none; }
+  .report-card { padding: 20px 18px; }
+  .pdf-frame iframe { height: 560px; }
   .chart img { width: 620px; max-width: none; }
 }
 

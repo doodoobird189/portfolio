@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autonomous Racing with Deep RL · Ethan Joule</title>
+  <meta name="description" content="Case study: off-policy deep reinforcement learning (TD3 and SAC) for end-to-end F1TENTH racing control from LiDAR, benchmarked against Pure Pursuit and Follow-the-Gap. Final-year engineering project, Stellenbosch University.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23191724'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23c4a7e7' text-anchor='middle'>EJ</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html"><span class="brand-tilde">~/</span>ethan-joule</a>
+      <nav class="nav-links">
+        <a href="index.html#projects">← All projects</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="glows" aria-hidden="true"><span class="glow glow-iris"></span><span class="glow glow-rose"></span></div>
+
+  <main class="case">
+    <section class="wrap hero case-hero">
+      <p class="eyebrow">Case study · Final-year engineering project</p>
+      <h1 class="name">Autonomous Racing with Deep RL</h1>
+      <p class="lead">
+        My final-year project at Stellenbosch University: training off-policy deep reinforcement learning agents (TD3 and SAC) to race an F1TENTH car end to end, from a raw LiDAR scan to steering and speed commands.
+        I benchmarked them against two well-tuned classical controllers on three circuits.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="assets/f1tenth/EthanJoule_F1TENTH_Report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a>
+        <a class="btn" href="https://github.com/doodoobird189/F1Tenth" target="_blank" rel="noopener">Code on GitHub</a>
+      </div>
+
+      <figure class="shot shot-plot">
+        <img src="assets/f1tenth/trajectory-spielberg-td3.png" width="1200" height="958"
+             alt="Plot of the TD3 agent's path around the Spielberg circuit, drawn inside the track boundaries alongside the centreline">
+        <figcaption>The TD3 agent's racing line around Spielberg, inside the track boundaries.</figcaption>
+      </figure>
+
+      <dl class="stats">
+        <div><dt>1–6%</dt><dd>faster laps than the classical controllers on every track</dd></div>
+        <div><dt>7.64 m/s</dt><dd>average speed against an 8 m/s limit, vs 7.14–7.57 m/s for classical</dd></div>
+        <div><dt>720</dt><dd>LiDAR beams feed the policy directly, which outputs steering and speed</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>The report</h2>
+      <div class="report-card">
+        <div class="report-meta">
+          <p class="report-kicker">Project (E) 448 · BEng Electrical and Electronic Engineering · October 2025</p>
+          <h3>Off-Policy Deep Reinforcement Learning for F1Tenth Racing Control</h3>
+          <p class="report-facts">106 pages · 9 MB PDF · Supervisor: Dr L. Zhang</p>
+        </div>
+        <blockquote class="excerpt">
+          This work investigates the application of off-policy deep reinforcement learning algorithms, specifically Twin Delayed Deep Deterministic Policy Gradient (TD3) and Soft Actor-Critic (SAC), for end-to-end control of F1TENTH vehicles. […]
+          Experimental results in simulation demonstrate that both TD3 and SAC slightly outperform classical baselines such as Follow-the-Gap and Pure Pursuit, achieving faster lap times and higher average speeds.
+          Among the learning-based methods, SAC exhibits slightly better sample efficiency and smoother convergence, while TD3 yielded better track performance.
+          <span class="excerpt-src">From the abstract</span>
+        </blockquote>
+        <p class="report-covers">Covers RL theory and related F1TENTH work, the simulation and vehicle model, state, action and reward design, the curriculum, network architecture, training dynamics, and trajectory, speed and steering analysis on all three circuits.</p>
+        <div class="cta">
+          <a class="btn primary" href="assets/f1tenth/EthanJoule_F1TENTH_Report.pdf" target="_blank" rel="noopener">Open the PDF</a>
+          <a class="btn" href="assets/f1tenth/EthanJoule_F1TENTH_Report.pdf" download>Download</a>
+          <button class="btn" id="loadPdf" type="button">Preview it here</button>
+        </div>
+        <div class="pdf-frame" id="pdfFrame" hidden></div>
+      </div>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>The problem</h2>
+      <p>
+        F1TENTH cars are 1:10-scale autonomous racers: fast, twitchy, and seeing the world only through an onboard LiDAR.
+        Classical controllers handle them well but rely on hand-tuning, a known centreline or racing line, and conservative margins.
+        I wanted to know whether an agent that learns purely from experience could drive faster, without being told where the racing line is.
+      </p>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>Approach</h2>
+      <ul class="points">
+        <li><strong>Observations:</strong> a 720-beam LiDAR scan plus vehicle dynamics (forward speed, yaw rate, heading relative to the track) and the last two actions, 728 inputs in total.</li>
+        <li><strong>Actions:</strong> continuous steering (±0.8 rad) and speed (1–8 m/s), squashed with tanh and scaled, identically for both algorithms.</li>
+        <li><strong>Reward:</strong> dominated by distance travelled, with small terms for heading alignment and penalties for sideways drift and jerky control. A crash ends the episode with a penalty.</li>
+        <li><strong>Curriculum:</strong> a mastery-based curriculum across three circuits, Brands Hatch (beginner), Spielberg (intermediate) and Nürburgring (advanced), unlocking harder tracks as performance improves.</li>
+        <li><strong>Network:</strong> a 4-layer 1D-convolutional encoder compresses the LiDAR scan to 512 features, a small MLP encodes dynamics and action history, and the two are fused before the actor and critic heads.</li>
+        <li><strong>Baselines:</strong> Pure Pursuit, tracking a reference path, and Follow-the-Gap, a reactive LiDAR controller, both tuned for high-speed driving.</li>
+      </ul>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>Training</h2>
+      <figure class="chart chart-plot">
+        <img src="assets/f1tenth/td3-episode-length.png" width="1400" height="845" loading="lazy"
+             alt="TD3 training plot of episode length against training step: episodes stay around 100 steps until step 300, rise sharply after step 330, and mostly reach the 4,000-step cap from around step 600">
+        <figcaption>TD3 episode length during training (exported from TensorBoard).</figcaption>
+      </figure>
+      <p>
+        For the first ~300 training steps the agent crashed within about 100 steps of every episode.
+        Then it learned to stay on track, and from around step 600 most episodes ran to the full 4,000-step cap.
+        SAC converged faster and more smoothly; TD3 reached similar final performance with slightly higher variance.
+      </p>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>Results</h2>
+      <figure class="chart">
+        <img class="img-dark" src="assets/f1tenth/lap-gap-dark.svg" width="760" height="330" loading="lazy"
+             alt="Bar chart of lap time gap to the fastest controller per track. Brands Hatch: SAC fastest at 47.84 s, TD3 +0.2%, Pure Pursuit +1.1%, Follow-the-Gap +4.4%. Spielberg: TD3 fastest at 46.12 s, SAC +0.4%, Pure Pursuit +0.9%, Follow-the-Gap +5.1%. Nürburgring: TD3 fastest at 59.98 s, SAC +0.8%, Pure Pursuit +2.1%, Follow-the-Gap +5.6%.">
+        <img class="img-light" src="assets/f1tenth/lap-gap-light.svg" width="760" height="330" loading="lazy"
+             alt="Bar chart of lap time gap to the fastest controller per track. Brands Hatch: SAC fastest at 47.84 s, TD3 +0.2%, Pure Pursuit +1.1%, Follow-the-Gap +4.4%. Spielberg: TD3 fastest at 46.12 s, SAC +0.4%, Pure Pursuit +0.9%, Follow-the-Gap +5.1%. Nürburgring: TD3 fastest at 59.98 s, SAC +0.8%, Pure Pursuit +2.1%, Follow-the-Gap +5.6%.">
+      </figure>
+      <p>
+        A deep RL agent set the fastest lap on every circuit: SAC on Brands Hatch, TD3 on Spielberg and Nürburgring.
+        The margin over Pure Pursuit is small, 0.9–2.1%, and larger over Follow-the-Gap, 4.4–5.6%.
+        Every controller completed every lap with zero collisions.
+      </p>
+      <p>
+        The trajectories show why. The RL agents take aggressive racing lines with late apexes and carry more speed through corners.
+        The classical controllers are smoother and more cautious, and the RL agents' weakness is visible too: they weave on the straights.
+      </p>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>Limitations</h2>
+      <ul class="points">
+        <li><strong>Simulation only.</strong> The stack targets ROS 2 for deployment, but these results are from the F1TENTH simulator, not the physical car.</li>
+        <li><strong>Evaluated on the training circuits.</strong> Generalisation to unseen tracks, obstacles, latency or sensor noise isn't tested yet.</li>
+        <li><strong>Small margins, single laps.</strong> Each figure is one deterministic evaluation lap, and the gap over Pure Pursuit is a few tenths of a second.</li>
+        <li><strong>Steering oscillation.</strong> The agents weave on straights. An action-rate penalty or smoothing filter should help without costing pace.</li>
+      </ul>
+      <ul class="tags">
+        <li>Python</li><li>PyTorch</li><li>TD3</li><li>SAC</li><li>Gymnasium</li><li>F1TENTH Gym</li><li>ROS 2</li><li>TensorBoard</li><li>Docker</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© <span id="year">2026</span> Ethan Joule · <a href="index.html">Back to portfolio</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('loadPdf');
+      btn.addEventListener('click', function () {
+        var box = document.getElementById('pdfFrame');
+        if (!box.firstChild) {
+          var f = document.createElement('iframe');
+          f.src = 'assets/f1tenth/EthanJoule_F1TENTH_Report.pdf#view=FitH';
+          f.title = 'F1TENTH project report';
+          box.appendChild(f);
+        }
+        box.hidden = !box.hidden;
+        btn.textContent = box.hidden ? 'Preview it here' : 'Hide preview';
+      });
+    })();
+  </script>
+</body>
+</html>

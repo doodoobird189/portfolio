@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="t d" font-family="'Space Grotesk', Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Deep RL is fastest on every track, by a small margin</title>
+<desc id="d">Lap time gap to the fastest controller per track. Brands Hatch: SAC fastest (47.84 s), TD3 +0.19%, Pure Pursuit +1.15%, Follow-the-Gap +4.37%. Spielberg: TD3 fastest (46.12 s), SAC +0.43%, Pure Pursuit +0.87%, Follow-the-Gap +5.12%. Nürburgring: TD3 fastest (59.98 s), SAC +0.77%, Pure Pursuit +2.12%, Follow-the-Gap +5.64%.</desc>
+<rect width="760" height="330" rx="12" fill="#1f1d2e"/>
+<text x="24" y="36" font-size="17" font-weight="600" fill="#e0def4">Deep RL is fastest on every track, by a small margin</text>
+<text x="24" y="58" font-size="13" fill="#908caa">Lap time gap to the fastest controller on each track, % (one evaluation lap each)</text>
+<rect x="24" y="72" width="12" height="12" rx="3" fill="#9f7ee0"/>
+<text x="42" y="82.5" font-size="12" fill="#e0def4">Deep RL</text>
+<rect x="113" y="72" width="12" height="12" rx="3" fill="#524f67"/>
+<text x="131" y="82.5" font-size="12" fill="#e0def4">Classical</text>
+<text x="136" y="146.5" font-size="13" text-anchor="end" fill="#e0def4">TD3</text>
+<text x="136" y="182.5" font-size="13" text-anchor="end" fill="#e0def4">SAC</text>
+<text x="136" y="218.5" font-size="13" text-anchor="end" fill="#e0def4">Pure Pursuit</text>
+<text x="136" y="254.5" font-size="13" text-anchor="end" fill="#e0def4">Follow-the-Gap</text>
+<text x="146.0" y="104" font-size="13" font-weight="600" fill="#e0def4">Brands Hatch</text>
+<text x="146.0" y="120" font-size="11" fill="#908caa">fastest 47.84 s</text>
+<line x1="146.0" y1="126" x2="146.0" y2="266" stroke="#524f67" stroke-width="1"/>
+<text x="146.0" y="284" font-size="11" fill="#908caa" text-anchor="middle">0%</text>
+<line x1="198.8" y1="126" x2="198.8" y2="266" stroke="#2a2740" stroke-width="1"/>
+<text x="198.8" y="284" font-size="11" fill="#908caa" text-anchor="middle">2%</text>
+<line x1="251.5" y1="126" x2="251.5" y2="266" stroke="#2a2740" stroke-width="1"/>
+<text x="251.5" y="284" font-size="11" fill="#908caa" text-anchor="middle">4%</text>
+<line x1="304.3" y1="126" x2="304.3" y2="266" stroke="#2a2740" stroke-width="1"/>
+<text x="304.3" y="284" font-size="11" fill="#908caa" text-anchor="middle">6%</text>
+<path d="M146.0,130.0 H147.0 Q151.0,130.0 151.0,134.0 V150.0 Q151.0,154.0 147.0,154.0 H146.0 Z" fill="#9f7ee0"><title>TD3, Brands Hatch: 47.93 s (+0.19%)</title></path>
+<text x="157.0" y="146.5" font-size="12" fill="#e0def4">+0.2%</text>
+<text x="154.0" y="182.5" font-size="12" font-weight="600" fill="#e0def4">fastest</text>
+<rect x="146.0" y="166" width="3" height="24" rx="1" fill="#9f7ee0"/>
+<path d="M146.0,202.0 H172.3 Q176.3,202.0 176.3,206.0 V222.0 Q176.3,226.0 172.3,226.0 H146.0 Z" fill="#524f67"><title>Pure Pursuit, Brands Hatch: 48.39 s (+1.15%)</title></path>
+<text x="182.3" y="218.5" font-size="12" fill="#e0def4">+1.1%</text>
+<path d="M146.0,238.0 H257.3 Q261.3,238.0 261.3,242.0 V258.0 Q261.3,262.0 257.3,262.0 H146.0 Z" fill="#524f67"><title>Follow-the-Gap, Brands Hatch: 49.93 s (+4.37%)</title></path>
+<text x="267.3" y="254.5" font-size="12" fill="#e0def4">+4.4%</text>
+<text x="352.66666666666663" y="104" font-size="13" font-weight="600" fill="#e0def4">Spielberg</text>
+<text x="352.66666666666663" y="120" font-size="11" fill="#908caa">fastest 46.12 s</text>
+<line x1="352.7" y1="126" x2="352.7" y2="266" stroke="#524f67" stroke-width="1"/>
+<text x="352.7" y="284" font-size="11" fill="#908caa" text-anchor="middle">0%</text>
+<line x1="405.4" y1="126" x2="405.4" y2="266" stroke="#2a2740" stroke-width="1"/>
+<text x="405.4" y="284" font-size="11" fill="#908caa" text-anchor="middle">2%</text>
+<line x1="458.2" y1="126" x2="458.2" y2="266" stroke="#2a2740" stroke-width="1"/>
+<text x="458.2" y="284" font-size="11" fill="#908caa" text-anchor="middle">4%</text>
+<line x1="511.0" y1="126" x2="511.0" y2="266" stroke="#2a2740" stroke-width="1"/>
+<text x="511.0" y="284" font-size="11" fill="#908caa" text-anchor="middle">6%</text>
+<text x="360.66666666666663" y="146.5" font-size="12" font-weight="600" fill="#e0def4">fastest</text>
+<rect x="352.66666666666663" y="130" width="3" height="24" rx="1" fill="#9f7ee0"/>
+<path d="M352.7,166.0 H360.1 Q364.1,166.0 364.1,170.0 V186.0 Q364.1,190.0 360.1,190.0 H352.7 Z" fill="#9f7ee0"><title>SAC, Spielberg: 46.32 s (+0.43%)</title></path>
+<text x="370.1" y="182.5" font-size="12" fill="#e0def4">+0.4%</text>
+<path d="M352.7,202.0 H371.5 Q375.5,202.0 375.5,206.0 V222.0 Q375.5,226.0 371.5,226.0 H352.7 Z" fill="#524f67"><title>Pure Pursuit, Spielberg: 46.52 s (+0.87%)</title></path>
+<text x="381.5" y="218.5" font-size="12" fill="#e0def4">+0.9%</text>
+<path d="M352.7,238.0 H483.7 Q487.7,238.0 487.7,242.0 V258.0 Q487.7,262.0 483.7,262.0 H352.7 Z" fill="#524f67"><title>Follow-the-Gap, Spielberg: 48.48 s (+5.12%)</title></path>
+<text x="493.7" y="254.5" font-size="12" fill="#e0def4">+5.1%</text>
+<text x="559.3333333333333" y="104" font-size="13" font-weight="600" fill="#e0def4">Nürburgring</text>
+<text x="559.3333333333333" y="120" font-size="11" fill="#908caa">fastest 59.98 s</text>
+<line x1="559.3" y1="126" x2="559.3" y2="266" stroke="#524f67" stroke-width="1"/>
+<text x="559.3" y="284" font-size="11" fill="#908caa" text-anchor="middle">0%</text>
+<line x1="612.1" y1="126" x2="612.1" y2="266" stroke="#2a2740" stroke-width="1"/>
+<text x="612.1" y="284" font-size="11" fill="#908caa" text-anchor="middle">2%</text>
+<line x1="664.9" y1="126" x2="664.9" y2="266" stroke="#2a2740" stroke-width="1"/>
+<text x="664.9" y="284" font-size="11" fill="#908caa" text-anchor="middle">4%</text>
+<line x1="717.6" y1="126" x2="717.6" y2="266" stroke="#2a2740" stroke-width="1"/>
+<text x="717.6" y="284" font-size="11" fill="#908caa" text-anchor="middle">6%</text>
+<text x="567.3333333333333" y="146.5" font-size="12" font-weight="600" fill="#e0def4">fastest</text>
+<rect x="559.3333333333333" y="130" width="3" height="24" rx="1" fill="#9f7ee0"/>
+<path d="M559.3,166.0 H575.6 Q579.6,166.0 579.6,170.0 V186.0 Q579.6,190.0 575.6,190.0 H559.3 Z" fill="#9f7ee0"><title>SAC, Nürburgring: 60.44 s (+0.77%)</title></path>
+<text x="585.6" y="182.5" font-size="12" fill="#e0def4">+0.8%</text>
+<path d="M559.3,202.0 H611.2 Q615.2,202.0 615.2,206.0 V222.0 Q615.2,226.0 611.2,226.0 H559.3 Z" fill="#524f67"><title>Pure Pursuit, Nürburgring: 61.25 s (+2.12%)</title></path>
+<text x="621.2" y="218.5" font-size="12" fill="#e0def4">+2.1%</text>
+<path d="M559.3,238.0 H704.0 Q708.0,238.0 708.0,242.0 V258.0 Q708.0,262.0 704.0,262.0 H559.3 Z" fill="#524f67"><title>Follow-the-Gap, Nürburgring: 63.36 s (+5.64%)</title></path>
+<text x="714.0" y="254.5" font-size="12" fill="#e0def4">+5.6%</text>
+</svg>

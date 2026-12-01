@@ -70,7 +70,7 @@
 
       <dl class="stats">
         <div><dt>Top-5</dt><dd>correct textbook page retrieved for every test query</dd></div>
-        <div><dt>8–15%</dt><dd>faster laps than classical control with deep RL</dd></div>
+        <div><dt>1–6%</dt><dd>faster laps than classical controllers with deep RL</dd></div>
         <div><dt>+11%</dt><dd>NDCG from a hybrid recommender on 32M ratings</dd></div>
       </dl>
     </section>
@@ -119,18 +119,21 @@
       <h2>Projects</h2>
       <div class="cards">
         <article class="card hue-love">
-          <!-- F1TENTH media slot: once you have race footage, save it as assets/f1tenth/race.mp4
-               (and a still frame as assets/f1tenth/poster.jpg), then uncomment this block.
-          <div class="card-media">
-            <video src="assets/f1tenth/race.mp4" poster="assets/f1tenth/poster.jpg" autoplay muted loop playsinline></video>
-          </div>
-          -->
+          <!-- When race footage exists, replace this image with:
+               <video src="assets/f1tenth/race.mp4" poster="assets/f1tenth/poster.jpg" autoplay muted loop playsinline></video> -->
+          <a class="card-media media-plot" href="f1tenth.html" aria-label="Read the F1TENTH case study">
+            <img src="assets/f1tenth/trajectory-spielberg-td3.png" alt="" loading="lazy">
+          </a>
           <p class="card-kicker">Final-year engineering project</p>
-          <h3>Autonomous Racing with Deep RL</h3>
+          <h3><a class="card-title-link" href="f1tenth.html">Autonomous Racing with Deep RL</a></h3>
           <p>Trained TD3 and SAC agents to race an autonomous F1TENTH car from LiDAR data, then benchmarked them against classical control methods.</p>
-          <p class="metric"><strong>8–15% faster laps</strong> than classical baselines, with up to a <strong>98% success rate</strong>, running in real time on ROS2.</p>
+          <p class="metric"><strong>Fastest lap on every track</strong>, 1–6% quicker than Pure Pursuit and Follow-the-Gap, with <strong>zero crashes</strong>.</p>
           <ul class="tags"><li>PyTorch</li><li>ROS2</li><li>Gymnasium</li><li>Docker</li></ul>
-          <div class="links"><a href="https://github.com/doodoobird189/F1Tenth" target="_blank" rel="noopener">Code →</a></div>
+          <div class="links">
+            <a href="f1tenth.html">Case study →</a>
+            <a href="assets/f1tenth/EthanJoule_F1TENTH_Report.pdf" target="_blank" rel="noopener">Report (PDF) →</a>
+            <a href="https://github.com/doodoobird189/F1Tenth" target="_blank" rel="noopener">Code →</a>
+          </div>
         </article>
 
         <article class="card hue-foam">
