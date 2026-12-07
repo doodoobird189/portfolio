@@ -74,7 +74,7 @@
       ['open <project>', 'read a case study, e.g. open f1tenth'],
       ['cv', 'open my CV (PDF)'],
       ['contact', 'email, LinkedIn, GitHub'],
-      ['experience', 'jump to a section (also skills, education)'],
+      ['education', 'jump to a section (also experience, skills)'],
       ['theme', 'switch light / dark'],
       ['clear', 'clear the terminal']
     ];
@@ -151,7 +151,7 @@
       while (out.children.length > 16) out.removeChild(out.firstChild);
       out.scrollTop = out.scrollHeight;
     }
-    var NAMES = ['help', 'whoami', 'projects', 'open ', 'cv', 'contact', 'experience', 'skills', 'education', 'theme', 'clear', 'github', 'linkedin', 'email'];
+    var NAMES = ['help', 'whoami', 'projects', 'open ', 'cv', 'contact', 'education', 'experience', 'skills', 'theme', 'clear', 'github', 'linkedin', 'email'];
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { run(input.value); input.value = ''; e.preventDefault(); }
       else if (e.key === 'ArrowUp') { if (hpos > 0) input.value = history[--hpos]; e.preventDefault(); }
