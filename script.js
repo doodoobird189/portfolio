@@ -15,6 +15,161 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
+  // ---- Hero terminal: typed intro (first visit per session) ----
+  function typeIntro() {
+    if (!root.classList.contains('typing')) return;
+    try { sessionStorage.setItem('typed', '1'); } catch (e) {}
+    var kids = Array.prototype.slice.call(document.querySelectorAll('.term-body > *'));
+    var i = 0;
+    function finish() {
+      root.classList.remove('typing');
+      kids.forEach(function (k) { k.classList.remove('shown'); });
+    }
+    function next() {
+      if (!root.classList.contains('typing')) return finish();
+      if (i >= kids.length) return finish();
+      var el = kids[i++];
+      var isCmd = el.classList.contains('cmd') && !el.classList.contains('last');
+      var tn = isCmd ? el.lastChild : null;
+      if (!tn || tn.nodeType !== 3) { el.classList.add('shown'); return setTimeout(next, 70); }
+      var full = tn.nodeValue, n = 1;
+      tn.nodeValue = ' ';
+      var cur = document.createElement('span');
+      cur.className = 'cursor';
+      el.appendChild(cur);
+      el.classList.add('shown');
+      (function step() {
+        if (n < full.length) { tn.nodeValue = full.slice(0, ++n); return setTimeout(step, 22); }
+        setTimeout(function () { el.removeChild(cur); next(); }, 90);
+      })();
+    }
+    setTimeout(next, 120);
+  }
+  typeIntro();
+
+  // ---- Hero terminal: interactive prompt ----
+  var input = document.getElementById('termInput');
+  var out = document.getElementById('termOut');
+  if (input && out) {
+    var CV = 'EthanJoule_CV.pdf';
+    var EMAIL = 'ethanjohnjoule@gmail.com';
+    var GITHUB = 'https://github.com/doodoobird189';
+    var LINKEDIN = 'https://www.linkedin.com/in/ethan-joule-ab2b71194/';
+    var PROJECTS = [
+      ['f1tenth', 'f1tenth.html', 'Autonomous racing with deep RL (TD3, SAC)'],
+      ['recommender', 'recommender.html', 'Hybrid movie recommender, live demo'],
+      ['research', 'research-agent.html', 'Multi-agent research assistant (CrewAI)'],
+      ['wumpus', 'wumpus.html', 'Tracking with HMMs and junction trees']
+    ];
+    function esc(t) { return t.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function row(k, d) { return '<span class="row"><span class="k">' + k + '</span><span class="d">' + d + '</span></span>'; }
+    function go(url, newTab) { if (newTab) window.open(url, '_blank', 'noopener'); else window.location.href = url; }
+    function jump(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }
+    function setTheme(t) { root.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} }
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var HELP = [
+      ['whoami', 'who I am'],
+      ['projects', 'list my projects'],
+      ['open <project>', 'read a case study, e.g. open f1tenth'],
+      ['cv', 'open my CV (PDF)'],
+      ['contact', 'email, LinkedIn, GitHub'],
+      ['experience', 'jump to a section (also skills, education)'],
+      ['theme', 'switch light / dark'],
+      ['clear', 'clear the terminal']
+    ];
+
+    var COMMANDS = {
+      help: function () {
+        return HELP.map(function (h) { return row(esc(h[0]), esc(h[1])); }).join('');
+      },
+      whoami: function () { return 'Ethan Joule. Machine Learning Engineer in Johannesburg / Cape Town,\nbuilding production RAG systems. Open to MLE roles.'; },
+      ls: function () { return '<span class="k">about.txt  cv.pdf  links/  projects/</span>'; },
+      'cat about.txt': function () {
+        return [].map.call(document.querySelectorAll('.about li'), function (li) { return '→ ' + esc(li.textContent); }).join('\n');
+      },
+      projects: function () {
+        return PROJECTS.map(function (p) { return row('<a href="' + p[1] + '">' + esc(p[0]) + '</a>', esc(p[2])); }).join('') +
+          '<span class="d">open &lt;name&gt; to read one</span>';
+      },
+      cv: function () { go(CV, true); return 'Opening <a href="' + CV + '" target="_blank" rel="noopener">cv.pdf</a>…'; },
+      contact: function () {
+        return row('email', '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a>') +
+          row('linkedin', '<a href="' + LINKEDIN + '" target="_blank" rel="noopener">ethan-joule</a>') +
+          row('github', '<a href="' + GITHUB + '" target="_blank" rel="noopener">doodoobird189</a>');
+      },
+      github: function () { go(GITHUB, true); return 'Opening GitHub…'; },
+      linkedin: function () { go(LINKEDIN, true); return 'Opening LinkedIn…'; },
+      email: function () { go('mailto:' + EMAIL); return 'Opening your mail app…'; },
+      theme: function (arg) {
+        var t = arg === 'light' || arg === 'dark' ? arg : (root.dataset.theme === 'light' ? 'dark' : 'light');
+        setTheme(t);
+        return 'Theme set to ' + t + '.';
+      },
+      clear: function () { out.innerHTML = ''; return null; },
+      sudo: function () { return '<span class="err">ethan is not in the sudoers file. This incident will be reported.</span>\n<span class="d">(try contact instead)</span>'; },
+      exit: function () { return 'There is no exit. Only <span class="k">contact</span>.'; },
+      rm: function () { return '<span class="err">Nice try.</span>'; }
+    };
+    ['experience', 'projects-section', 'skills', 'education'].forEach(function (id) {
+      if (id === 'projects-section') return;
+      COMMANDS[id] = function () { jump(id); return 'Scrolling to ' + id + '…'; };
+    });
+    COMMANDS.open = COMMANDS.cd = function (arg) {
+      if (!arg) return COMMANDS.projects();
+      arg = arg.replace(/\/$/, '').replace(/^projects\//, '');
+      if (arg === 'cv.pdf' || arg === 'cv') return COMMANDS.cv();
+      for (var k = 0; k < PROJECTS.length; k++) {
+        if (PROJECTS[k][0].indexOf(arg) === 0) { var url = PROJECTS[k][1]; setTimeout(function () { go(url); }, 250); return 'Opening ' + PROJECTS[k][0] + '…'; }
+      }
+      return '<span class="err">No such project: ' + esc(arg) + '</span>\n<span class="d">try projects</span>';
+    };
+    COMMANDS.cat = function (arg) {
+      if (arg === 'about.txt') return COMMANDS['cat about.txt']();
+      if (arg === 'cv.pdf') return COMMANDS.cv();
+      return '<span class="err">cat: ' + esc(arg || '') + ': No such file</span>';
+    };
+    COMMANDS.hire = function () { return 'Great idea. ' + COMMANDS.contact(); };
+
+    var history = [], hpos = 0;
+    function run(raw) {
+      var line = raw.trim();
+      if (!line) return;
+      history.push(line); hpos = history.length;
+      var parts = line.split(/\s+/), cmd = parts[0].toLowerCase(), arg = parts.slice(1).join(' ').toLowerCase();
+      var fn = COMMANDS[cmd];
+      var res = fn ? fn(arg) : '<span class="err">command not found: ' + esc(parts[0]) + '</span>\n<span class="d">type help to see what I can do</span>';
+      if (res === null) return;
+      var echo = document.createElement('div');
+      echo.className = 'echo';
+      echo.innerHTML = '<span class="prompt">$</span> ' + esc(line);
+      var body = document.createElement('div');
+      body.className = 'res';
+      body.innerHTML = res;
+      out.appendChild(echo);
+      out.appendChild(body);
+      while (out.children.length > 16) out.removeChild(out.firstChild);
+      out.scrollTop = out.scrollHeight;
+    }
+    var NAMES = ['help', 'whoami', 'projects', 'open ', 'cv', 'contact', 'experience', 'skills', 'education', 'theme', 'clear', 'github', 'linkedin', 'email'];
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { run(input.value); input.value = ''; e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { if (hpos > 0) input.value = history[--hpos]; e.preventDefault(); }
+      else if (e.key === 'ArrowDown') { hpos = Math.min(history.length, hpos + 1); input.value = history[hpos] || ''; e.preventDefault(); }
+      else if (e.key === 'Tab' && input.value) {
+        var v = input.value.toLowerCase(), hit;
+        if (v.indexOf('open ') === 0) {
+          var a = v.slice(5);
+          hit = PROJECTS.filter(function (p) { return p[0].indexOf(a) === 0; }).map(function (p) { return 'open ' + p[0]; });
+        } else {
+          hit = NAMES.filter(function (n) { return n.indexOf(v) === 0; });
+        }
+        if (hit.length === 1) { input.value = hit[0]; e.preventDefault(); }
+      }
+      else if (e.key === 'l' && e.ctrlKey) { out.innerHTML = ''; e.preventDefault(); }
+    });
+  }
+
   if (!('IntersectionObserver' in window)) return;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

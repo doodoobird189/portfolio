@@ -507,3 +507,37 @@ figure figcaption { margin-top: 10px; font: 12.5px "JetBrains Mono", monospace; 
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .reveal-on .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Hero terminal: typed intro and interactive prompt */
+.typing .term-body > * { visibility: hidden; }
+.typing .term-body > .shown { visibility: visible; }
+.term-line { display: flex; align-items: center; cursor: text; }
+.term-line .prompt { margin-right: 8px; }
+.term-line .cursor { flex: none; margin-right: 10px; }
+.term-line:focus-within .cursor { display: none; }
+.term-input {
+  flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent;
+  font: 14px "JetBrains Mono", monospace; color: var(--text); caret-color: var(--iris);
+}
+.term-input::placeholder { color: var(--faint); opacity: 1; }
+.term-out:empty { display: none; }
+.term-out {
+  margin-top: 22px; border-top: 1px dashed var(--border);
+  max-height: 320px; overflow-y: auto;
+  font: 14px/1.65 "JetBrains Mono", monospace; overscroll-behavior: contain;
+}
+.term-out .echo { color: var(--muted); }
+.term-out > :first-child { margin-top: 14px; }
+.term-out .echo:not(:first-child) { margin-top: 12px; }
+.term-out .res { color: var(--text); white-space: pre-wrap; margin-top: 2px; }
+.term-out .res .k { color: var(--foam); }
+.term-out .res .d { color: var(--muted); }
+.term-out .row { display: grid; grid-template-columns: 17ch 1fr; gap: 0 12px; white-space: normal; }
+.term-out .row .k a { color: var(--foam); }
+@media (max-width: 600px) {
+  .term-out { font-size: 13px; }
+  .term-out .row { grid-template-columns: 1fr; margin-bottom: 6px; }
+  .term-out .row .d { padding-left: 2ch; }
+}
+.term-out .err { color: var(--love); }
+.term-out a { color: var(--iris); }
