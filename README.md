@@ -12,7 +12,7 @@ short_description: Machine Learning Engineer portfolio
 
 My personal portfolio as a Machine Learning Engineer, served as a static Hugging Face Space.
 
-**Live site:** https://doodoobird189-portfolio.static.hf.space
+**Live site:** https://www.ethanjoule.com
 
 Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé Pine](https://rosepinetheme.com/): dark by default, with a light (Dawn) toggle.
 
