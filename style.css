@@ -469,3 +469,41 @@ figure figcaption { margin-top: 10px; font: 12.5px "JetBrains Mono", monospace; 
   .card, .ls-item { transition: none; }
   .card:hover, .ls-item:hover { transform: none; }
 }
+
+/* Page transitions between home and case studies (View Transitions; browsers without it load normally) */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: site-nav; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+
+/* Scroll reveal: only when JS has marked the page, so content never stays hidden without it */
+.reveal-on .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .2, 1); }
+.reveal-on .reveal.in { opacity: 1; transform: none; }
+
+/* Current section in the homepage nav */
+.nav-links a.active { color: var(--iris); }
+
+/* Case study contents sidebar (wide screens only, sits in the right gutter) */
+.toc { display: none; }
+@media (min-width: 1380px) {
+  .toc {
+    display: block; position: fixed; top: 120px; left: calc(50% + 505px); width: 175px; z-index: 5;
+    font: 13px/1.4 "JetBrains Mono", monospace;
+  }
+  .toc-title { color: var(--faint); text-transform: lowercase; margin-bottom: 10px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--border); counter-reset: toc; }
+  .toc li { counter-increment: toc; }
+  .toc a {
+    display: block; padding: 5px 0 5px 14px; margin-left: -1px;
+    color: var(--muted); border-left: 2px solid transparent;
+  }
+  .toc a::before { content: "0" counter(toc) " "; color: var(--faint); }
+  .toc a:hover { color: var(--text); text-decoration: none; }
+  .toc a.active { color: var(--iris); border-left-color: var(--iris); }
+  .toc a.active::before { color: var(--iris); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .reveal-on .reveal { opacity: 1; transform: none; transition: none; }
+}
