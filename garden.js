@@ -288,3 +288,98 @@
     }
   }
 })();
+
+// ---- Experience vine: a stem that replaces the timeline line and grows as you read ----
+(function () {
+  var sec = document.getElementById('experience');
+  if (!sec || !document.createElementNS) return;
+  var jobs = sec.querySelectorAll('.job');
+  if (jobs.length < 2) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var wide = window.matchMedia('(min-width: 861px)');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var svg = null, stem = null, leaves = [], y0 = 0, y1 = 1;
+
+  function el(tag, attrs) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  function f(v) { return v.toFixed(1); }
+
+  // An almond leaf from (x, y), pointing out to side s (+1 right, -1 left) and slightly up.
+  function leaf(x, y, s, len) {
+    var tx = x + s * len * 0.82, ty = y - len * 0.55;
+    var mx = (x + tx) / 2, my = (y + ty) / 2, w = len * 0.3;
+    return 'M' + f(x) + ' ' + f(y) +
+      ' Q' + f(mx - w * 0.55) + ' ' + f(my - w * s * 0.8) + ' ' + f(tx) + ' ' + f(ty) +
+      ' Q' + f(mx + w * 0.55) + ' ' + f(my + w * s * 0.8) + ' ' + f(x) + ' ' + f(y) +
+      ' M' + f(x) + ' ' + f(y) + ' L' + f(mx + (tx - mx) * 0.6) + ' ' + f(my + (ty - my) * 0.6);
+  }
+
+  function build() {
+    if (svg) { svg.remove(); svg = null; }
+    sec.classList.remove('has-vine');
+    if (!wide.matches) return;
+    var base = { width: sec.clientWidth };
+    var pts = [];
+    jobs.forEach(function (j) {
+      // Centre of the timeline dot (.job::before: left 172px, top 7px, 9px wide).
+      // offsetTop/Left ignore the scroll-reveal transform, so the layout position is exact.
+      pts.push({ x: j.offsetLeft + 176.5, y: j.offsetTop + 11.5 });
+    });
+    var last = pts[pts.length - 1];
+    var d = 'M' + f(pts[0].x) + ' ' + f(pts[0].y);
+    var leafSpecs = [];
+    for (var i = 0; i < pts.length - 1; i++) {
+      var a = pts[i], b = pts[i + 1], h = b.y - a.y, s = i % 2 ? -1 : 1, sway = 14;
+      d += ' C' + f(a.x + s * sway) + ' ' + f(a.y + h * 0.33) + ' ' + f(b.x - s * sway) + ' ' + f(a.y + h * 0.67) + ' ' + f(b.x) + ' ' + f(b.y);
+      // Two leaves per stretch, sitting on the curve (x offset of this cubic at t is
+      // 3t(1-t)(1-2t)·sway) and all pointing left, into the empty date column.
+      leafSpecs.push({ x: a.x + s * sway * 0.252, y: a.y + h * 0.3, s: -1, len: 30 });
+      leafSpecs.push({ x: a.x - s * sway * 0.252, y: a.y + h * 0.7, s: -1, len: 23 });
+    }
+    // A short tail below the last role that ends in a curl.
+    d += ' C' + f(last.x + 6) + ' ' + f(last.y + 40) + ' ' + f(last.x - 10) + ' ' + f(last.y + 70) + ' ' + f(last.x + 2) + ' ' + f(last.y + 92) +
+      ' c6 10 -2 18 -8 12 c-4 -4 0 -9 4 -6';
+    y0 = pts[0].y; y1 = last.y + 100;
+
+    svg = el('svg', { 'class': 'vine', 'aria-hidden': 'true', focusable: 'false',
+      width: f(base.width), height: f(y1 + 10), viewBox: '0 0 ' + f(base.width) + ' ' + f(y1 + 10) });
+    stem = el('path', { 'class': 'v-stem', pathLength: '1', d: d });
+    svg.appendChild(stem);
+    leaves = leafSpecs.map(function (L) {
+      var p = el('path', { 'class': 'v-leaf', pathLength: '1', d: leaf(L.x, L.y, L.s, L.len) });
+      p._at = (L.y - y0) / (y1 - y0);
+      svg.appendChild(p);
+      return p;
+    });
+    sec.insertBefore(svg, sec.firstChild);
+    sec.classList.add('has-vine');
+    if (still) { svg.classList.add('still'); return; }
+    grow();
+  }
+
+  // Draw the stem down to the line 70% of the way down the viewport.
+  var ticking = false;
+  function grow() {
+    ticking = false;
+    if (!svg || still) return;
+    var top = sec.getBoundingClientRect().top;
+    var p = (window.innerHeight * 0.7 - (top + y0)) / (y1 - y0);
+    p = Math.max(0, Math.min(1, p));
+    stem.style.strokeDashoffset = f(1 - p);
+    leaves.forEach(function (l) { l.classList.toggle('on', p > l._at + 0.02); });
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(grow); }
+  }, { passive: true });
+
+  var pending = 0;
+  function rebuild() { cancelAnimationFrame(pending); pending = requestAnimationFrame(build); }
+  if ('ResizeObserver' in window) new ResizeObserver(rebuild).observe(sec);
+  else window.addEventListener('resize', rebuild);
+  if (wide.addEventListener) wide.addEventListener('change', rebuild);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
+  build();
+})();

@@ -19,6 +19,7 @@ Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé
 - **Sky by the clock.** Rosé Pine Dawn by day, Moon at dusk and Main at night, from the visitor's local time. The theme button (or `theme` in the terminal) overrides it and is remembered.
 - **Hero terminal.** A typed intro, then a working prompt: `help`, `projects`, `open <project>`, `cv`, `neofetch`, `theme`, `season`, and a few hidden ones.
 - **Living background.** A flow-field painting behind the hero, a dot grid that lights up around the cursor, film grain, seasonal drifting petals (southern-hemisphere seasons) and a pine-forest horizon with stars, a moon, fireflies or a sun depending on the sky.
+- **Line art.** A rose beside the hero, a vine that grows down the experience timeline as you scroll, and a pine branch by the contact section, all drawn in stroke by stroke.
 - **Plates I–IV.** One generative artwork per project, drawn from that project's own data, shown on each case study and in a gallery on the home page.
 - **Motion-aware.** Reduced-motion settings are respected throughout: animations stop and the hero becomes a still painting.
 

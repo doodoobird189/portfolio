@@ -306,6 +306,17 @@ main { counter-reset: sec; }
   .job:last-child::after { display: none; }
 }
 
+/* Experience vine (garden.js) replaces the plain timeline line on desktop */
+#experience { position: relative; }
+#experience > *:not(.vine) { position: relative; }
+.vine { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; opacity: .7; }
+.vine path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.vine .v-stem { stroke: var(--pine); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+:root:not([data-theme="light"]) .vine .v-stem { stroke: #3e8fb0; }
+.vine .v-leaf { stroke: var(--foam); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s cubic-bezier(.45, .05, .25, 1); }
+.vine .v-leaf.on, .vine.still .v-leaf, .vine.still .v-stem { stroke-dashoffset: 0; }
+#experience.has-vine .job::after { display: none; }
+
 /* Project cards */
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .card {
