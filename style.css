@@ -113,7 +113,9 @@ main, footer { position: relative; z-index: 1; }
 }
 .name {
   font-size: clamp(38px, 6vw, 60px); font-weight: 700; letter-spacing: -.03em; line-height: 1.05;
-  background: linear-gradient(95deg, var(--iris) 0%, var(--rose) 50%, var(--gold) 100%);
+  background: linear-gradient(95deg, var(--iris) 0%, var(--rose) 25%, var(--gold) 50%, var(--rose) 75%, var(--iris) 100%);
+  background-size: 200% 100%;
+  animation: name-drift 14s linear infinite;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   padding-bottom: .08em;
   width: fit-content;
@@ -568,4 +570,38 @@ body::after {
 @media (max-width: 600px) {
   .term-out .nf { grid-template-columns: 1fr; gap: 10px; }
   .term-out .nf-info { white-space: pre-wrap; }
+}
+
+/* Name gradient drifts slowly (the pattern tiles, so the loop is seamless) */
+@keyframes name-drift { from { background-position: 0% 0; } to { background-position: -200% 0; } }
+
+/* Rose and pine line art */
+.hero, .contact { position: relative; }
+.art { position: absolute; display: none; pointer-events: none; opacity: .6; }
+.art path { fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.art .a-bloom { stroke: var(--rose); }
+.art .a-leaf, .art .a-needle { stroke: var(--foam); }
+.art .a-stem, .art .a-pine { stroke: var(--pine); }
+.art .a-cone { stroke: var(--gold); }
+:root:not([data-theme="light"]) .art .a-stem, :root:not([data-theme="light"]) .art .a-pine { stroke: #3e8fb0; }
+:root[data-theme="light"] .art { opacity: .75; }
+.art-rose { right: -200px; top: 56px; width: 150px; }
+.art-pine { right: 0; top: 104px; width: 260px; }
+@media (min-width: 1380px) { .art-rose { display: block; } }
+@media (min-width: 861px) { .art-pine { display: block; } }
+/* Drawn in by JS when visible; without JS (or with reduced motion) it simply shows */
+.art-ready .art path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.art-ready .art.drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset 2.4s cubic-bezier(.45, .05, .25, 1); }
+.art-ready .art.drawn path:nth-child(2) { transition-delay: .15s; }
+.art-ready .art.drawn path:nth-child(3) { transition-delay: .3s; }
+.art-ready .art.drawn path:nth-child(4) { transition-delay: .45s; }
+.art-ready .art.drawn path:nth-child(5) { transition-delay: .6s; }
+.art-ready .art.drawn path:nth-child(n+6) { transition-delay: .8s; }
+
+/* Matrix rain easter egg */
+.matrix { position: fixed; inset: 0; z-index: 50; pointer-events: auto; cursor: pointer; background: transparent; transition: opacity .8s ease; }
+.matrix.fade { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .name { animation: none; }
 }

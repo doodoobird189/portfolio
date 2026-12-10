@@ -159,6 +159,11 @@
         '<span class="d">--------------------</span>\n' + info.join('\n') +
         '\n\n<span class="nf-sws">' + sw + '</span></span></span>';
     };
+    COMMANDS.matrix = function () {
+      if (reduced) return 'Wake up, Neo… <span class="d">(animation skipped: reduced motion is on)</span>';
+      setTimeout(function () { if (window.__matrixRain) window.__matrixRain(); }, 150);
+      return 'Wake up, Neo… <span class="d">(click or press Esc to stop)</span>';
+    };
     COMMANDS.hire = function () { return 'Great idea. ' + COMMANDS.contact(); };
 
     var history = [], hpos = 0;
@@ -365,4 +370,96 @@
   new MutationObserver(function () { readTheme(); kick(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   readTheme();
   resize();
+})();
+
+// ---- Rose and pine line art: draw the strokes in when they come into view ----
+(function () {
+  var arts = document.querySelectorAll('.art');
+  if (!arts.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('art-ready');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      // Next frame, so the undrawn state paints first and the transition runs.
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('drawn'); }); });
+      io.unobserve(el);
+    });
+  }, { threshold: 0.25 });
+  arts.forEach(function (a) { io.observe(a); });
+})();
+
+// ---- Matrix rain in Rosé Pine: Konami code or the terminal's `matrix` command ----
+(function () {
+  var running = false;
+  function rain() {
+    if (running) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    running = true;
+    var root = document.documentElement;
+    var cs = getComputedStyle(root);
+    var light = root.dataset.theme === 'light';
+    var cols = ['--pine', '--foam', '--iris', '--rose'].map(function (v) { return cs.getPropertyValue(v).trim(); });
+    var head = cs.getPropertyValue('--text').trim();
+    var bg = light ? 'rgba(250, 244, 237, 0.16)' : 'rgba(25, 23, 36, 0.14)';
+    var c = document.createElement('canvas');
+    c.className = 'matrix';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    var ctx = c.getContext('2d');
+    if (!ctx) { c.parentNode.removeChild(c); running = false; return; }
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = window.innerWidth, H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var FS = 16, n = Math.ceil(W / FS);
+    var glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワ0123456789ROSÉPINE<>/$#';
+    var y = [], col = [];
+    for (var i = 0; i < n; i++) { y.push(Math.random() * -H / FS); col.push(cols[i % cols.length]); }
+    ctx.font = '600 ' + FS + 'px "JetBrains Mono", monospace';
+    var start = performance.now(), last = 0, stopAt = 6500, stopping = false, raf;
+    function frame(now) {
+      raf = requestAnimationFrame(frame);
+      if (now - last < 50) return;
+      last = now;
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+      for (var i = 0; i < n; i++) {
+        var ch = glyphs[(Math.random() * glyphs.length) | 0];
+        var py = y[i] * FS;
+        ctx.fillStyle = col[i];
+        ctx.fillText(ch, i * FS, py - FS);
+        ctx.fillStyle = head;
+        ctx.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * FS, py);
+        if (py > H && Math.random() > 0.975) y[i] = 0;
+        y[i] += 1;
+      }
+      if (now - start > stopAt) stop();
+    }
+    function stop() {
+      if (stopping) return;
+      stopping = true;
+      c.classList.add('fade');
+      setTimeout(function () {
+        cancelAnimationFrame(raf);
+        if (c.parentNode) c.parentNode.removeChild(c);
+        document.removeEventListener('keydown', onKey);
+        running = false;
+      }, 820);
+    }
+    function onKey(e) { if (e.key === 'Escape') stop(); }
+    c.addEventListener('click', stop);
+    document.addEventListener('keydown', onKey);
+    raf = requestAnimationFrame(frame);
+  }
+  window.__matrixRain = rain;
+
+  var seq = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  var pos = 0;
+  document.addEventListener('keydown', function (e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    pos = k === seq[pos] ? pos + 1 : (k === seq[0] ? 1 : 0);
+    if (pos === seq.length) { pos = 0; rain(); }
+  });
 })();
