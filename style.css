@@ -844,3 +844,20 @@ body::after {
 
 /* Text that sits over the painted hero gets a soft halo in the page colour */
 .hero .lead, .hero .eyebrow, .case-hero figcaption { text-shadow: 0 0 14px var(--bg), 0 0 4px var(--bg); }
+
+/* Education: specialisation and university up front, coursework grouped */
+.edu-org { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; }
+.edu-spec {
+  font: 600 13px "JetBrains Mono", monospace; color: var(--iris);
+  padding: 5px 10px; border-radius: 7px;
+  background: color-mix(in srgb, var(--iris) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--iris) 35%, transparent);
+}
+.edu-uni { font: 600 16px Inter, sans-serif; color: var(--text); }
+.edu-groups { display: grid; gap: 16px; margin-top: 20px; }
+.edu-group h4 { margin: 0; font: 600 12.5px "JetBrains Mono", monospace; text-transform: lowercase; letter-spacing: .02em; color: var(--muted); }
+.edu-group .tags { margin-top: 8px; }
+.edu-projects { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.edu-projects li { display: flex; flex-direction: column; gap: 2px; }
+.edu-projects span { font: 12.5px "JetBrains Mono", monospace; color: var(--muted); }
+.edu-projects a { font: 600 15px Inter, sans-serif; }
