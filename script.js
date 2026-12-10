@@ -86,6 +86,8 @@
       ['contact', 'email, LinkedIn, GitHub'],
       ['education', 'jump to a section (also experience, skills)'],
       ['theme', 'dawn, moon, main or auto (by your clock)'],
+      ['calm', 'pause or resume the animations'],
+      ['sound', 'ambient sound on / off'],
       ['neofetch', 'system info, Rosé Pine edition'],
       ['clear', 'clear the terminal']
     ];
@@ -126,7 +128,7 @@
       exit: function () { return 'There is no exit. Only <span class="k">contact</span>.'; },
       rm: function () { return '<span class="err">Nice try.</span>'; }
     };
-    ['experience', 'projects-section', 'skills', 'education'].forEach(function (id) {
+    ['experience', 'projects-section', 'skills', 'education', 'plates'].forEach(function (id) {
       if (id === 'projects-section') return;
       COMMANDS[id] = function () { jump(id); return 'Scrolling to ' + id + '…'; };
     });
@@ -165,6 +167,7 @@
         ['Focus', 'RAG · RL · recommender systems'],
         ['Languages', 'Python, SQL, C/C++, C#, TypeScript'],
         ['Degree', 'BEng E&E (Data Engineering)'],
+        ['Season', (root.dataset.season || 'spring') + ' (southern hemisphere)'],
         ['Theme', 'Rosé Pine [' + ({ light: 'dawn', moon: 'moon', dark: 'main' }[root.dataset.theme] || 'main') + ']' + (root.dataset.auto ? ' (auto)' : '')]
       ].map(function (r) { return '<span class="nf-k">' + esc(r[0]) + '</span>: ' + esc(r[1]); });
       var sw = ['love', 'gold', 'rose', 'pine', 'foam', 'iris'].map(function (c) { return '<span class="nf-sw" style="background:var(--' + c + ')"></span>'; }).join('');
@@ -174,9 +177,24 @@
         '\n\n<span class="nf-sws">' + sw + '</span></span></span>';
     };
     COMMANDS.matrix = function () {
-      if (reduced) return 'Wake up, Neo… <span class="d">(animation skipped: reduced motion is on)</span>';
+      if (reduced || root.dataset.calm) return 'Wake up, Neo… <span class="d">(animation skipped: ' + (root.dataset.calm ? 'calm mode' : 'reduced motion') + ' is on)</span>';
       setTimeout(function () { if (window.__matrixRain) window.__matrixRain(); }, 150);
       return 'Wake up, Neo… <span class="d">(click or press Esc to stop)</span>';
+    };
+    COMMANDS.calm = function (arg) {
+      var on = arg === 'on' ? true : arg === 'off' ? false : !root.dataset.calm;
+      if (window.__setCalm) window.__setCalm(on);
+      return on ? 'Calm mode on. Everything holds still.' : 'Calm mode off. The garden moves again.';
+    };
+    COMMANDS.sound = function (arg) {
+      var on = arg === 'on' ? true : arg === 'off' ? false : !root.dataset.sound;
+      if (window.__setSound) window.__setSound(on);
+      return on ? 'Ambient sound on. <span class="d">(' + ({ light: 'dawn', moon: 'dusk', dark: 'night' }[root.dataset.theme] || 'night') + ' garden)</span>' : 'Ambient sound off.';
+    };
+    COMMANDS.season = function () {
+      var s = root.dataset.season || 'spring';
+      var what = { spring: 'jacaranda blossoms and rose petals', summer: 'rose petals, and fireflies at dusk', autumn: 'falling leaves', winter: 'drifting pine needles' }[s];
+      return 'It is ' + s + ' in South Africa: ' + what + '.';
     };
     COMMANDS.hire = function () { return 'Great idea. ' + COMMANDS.contact(); };
 
@@ -200,8 +218,9 @@
       while (out.children.length > 16) out.removeChild(out.firstChild);
       out.scrollTop = out.scrollHeight;
     }
-    var NAMES = ['help', 'whoami', 'projects', 'open ', 'cv', 'contact', 'education', 'experience', 'skills', 'theme', 'neofetch', 'clear', 'github', 'linkedin', 'email'];
+    var NAMES = ['help', 'whoami', 'projects', 'open ', 'cv', 'contact', 'education', 'experience', 'skills', 'plates', 'theme', 'calm', 'sound', 'season', 'neofetch', 'clear', 'github', 'linkedin', 'email'];
     input.addEventListener('keydown', function (e) {
+      if (window.__keyClick && e.key.length === 1 || e.key === 'Enter' || e.key === 'Backspace') { if (window.__keyClick) window.__keyClick(e.key === 'Enter'); }
       if (e.key === 'Enter') { run(input.value); input.value = ''; e.preventDefault(); }
       else if (e.key === 'ArrowUp') { if (hpos > 0) input.value = history[--hpos]; e.preventDefault(); }
       else if (e.key === 'ArrowDown') { hpos = Math.min(history.length, hpos + 1); input.value = history[hpos] || ''; e.preventDefault(); }
@@ -374,6 +393,7 @@
 
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    if (root.dataset.calm) { target = 0; kick(); return; }
     if (sx < -999) { sx = e.clientX; sy = e.clientY; }
     px = e.clientX; py = e.clientY; target = 1; kick();
   }, { passive: true });
@@ -410,6 +430,7 @@
   function rain() {
     if (running) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.documentElement.dataset.calm) return;
     running = true;
     var root = document.documentElement;
     var cs = getComputedStyle(root);
