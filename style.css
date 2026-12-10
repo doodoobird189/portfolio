@@ -775,23 +775,8 @@ body::after {
   .plate .lap-head { display: none; }
 }
 
-/* ---------- Nav tools: calm mode, ambient sound, theme ---------- */
+/* ---------- Nav tools ---------- */
 .nav-tools { display: flex; gap: 8px; }
-.icon-btn { color: var(--muted); }
-.icon-btn[aria-pressed="true"] { color: var(--iris); border-color: color-mix(in srgb, var(--iris) 50%, var(--border)); }
-.icon-still, .icon-sound-on { display: none; }
-:root[data-calm] .icon-motion { display: none; }
-:root[data-calm] .icon-still { display: block; }
-:root[data-sound] .icon-sound-off { display: none; }
-:root[data-sound] .icon-sound-on { display: block; }
-
-/* Calm mode: everything holds still */
-:root[data-calm] .name, :root[data-calm] .cursor,
-:root[data-calm] .horizon .star.tw, :root[data-calm] .horizon .fly,
-:root[data-calm] .plate .stars .tw, :root[data-calm] .plate .r-petal, :root[data-calm] .plate .r-core-ring { animation: none; }
-:root[data-calm] .horizon .fly { opacity: .6; }
-:root[data-calm] .petal, :root[data-calm] .plate .lap-head, :root[data-calm] .dotfield { display: none; }
-:root[data-calm] body { transition: none; }
 
 /* Summer: fireflies come out at dusk too */
 :root[data-season="summer"][data-theme="moon"] .horizon .fly { display: inline; }
@@ -808,7 +793,6 @@ body::after {
 .plate-thumb .plate-title { font-size: 16px; }
 .plate-thumb .plate-cap { font: 12.5px "JetBrains Mono", monospace; color: var(--faint); }
 @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } }
-:root[data-calm] .gallery-item:hover .plate-frame { transform: none; }
 
 /* 404: a lone rose in the dark */
 .lost { min-height: 62vh; }

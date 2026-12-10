@@ -17,10 +17,10 @@ My personal portfolio as a Machine Learning Engineer, served as a static Hugging
 Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé Pine](https://rosepinetheme.com/), styled as a "night garden":
 
 - **Sky by the clock.** Rosé Pine Dawn by day, Moon at dusk and Main at night, from the visitor's local time. The theme button (or `theme` in the terminal) overrides it and is remembered.
-- **Hero terminal.** A typed intro, then a working prompt: `help`, `projects`, `open <project>`, `cv`, `neofetch`, `theme`, `calm`, `sound`, and a few hidden ones.
+- **Hero terminal.** A typed intro, then a working prompt: `help`, `projects`, `open <project>`, `cv`, `neofetch`, `theme`, `season`, and a few hidden ones.
 - **Living background.** A flow-field painting behind the hero, a dot grid that lights up around the cursor, film grain, seasonal drifting petals (southern-hemisphere seasons) and a pine-forest horizon with stars, a moon, fireflies or a sun depending on the sky.
 - **Plates I–IV.** One generative artwork per project, drawn from that project's own data, shown on each case study and in a gallery on the home page.
-- **Calm and sound.** A calm-mode button stills every animation; ambient sound (synthesised with Web Audio) is off unless the visitor turns it on. Reduced-motion settings are respected throughout.
+- **Motion-aware.** Reduced-motion settings are respected throughout: animations stop and the hero becomes a still painting.
 
 ## Pages
 
@@ -40,7 +40,7 @@ Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé
 ├── 404.html                  # not-found page (absolute paths, works at any depth)
 ├── style.css                 # Rosé Pine Dawn / Moon / Main, layout, garden and plate styles
 ├── script.js                 # theme, hero terminal, scroll reveal, contents sidebar, dot field, matrix rain
-├── garden.js                 # horizon, petals, flow field, plates loader, calm mode, ambient sound
+├── garden.js                 # horizon, petals, flow field, plates loader
 ├── EthanJoule_CV.pdf         # downloadable CV
 ├── assets/
 │   ├── og-image.png          # home link preview
