@@ -524,6 +524,7 @@ figure figcaption { margin-top: 10px; font: 12.5px "JetBrains Mono", monospace; 
 .term-out {
   margin-top: 22px; border-top: 1px dashed var(--border);
   max-height: 320px; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent;
   font: 14px/1.65 "JetBrains Mono", monospace; overscroll-behavior: contain;
 }
 .term-out .echo { color: var(--muted); }
@@ -541,3 +542,30 @@ figure figcaption { margin-top: 10px; font: 12.5px "JetBrains Mono", monospace; 
 }
 .term-out .err { color: var(--love); }
 .term-out a { color: var(--iris); }
+
+/* Interactive dot field (drawn over the CSS dot grid near the pointer) */
+.dotfield { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* Film grain over the background and glows, under the content */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .07; mix-blend-mode: overlay;
+}
+:root[data-theme="light"] body::after { opacity: .10; mix-blend-mode: multiply; }
+
+/* neofetch output */
+.term-out .nf { display: grid; grid-template-columns: auto 1fr; gap: 0 26px; align-items: start; white-space: normal; margin: 6px 0 4px; }
+.term-out .nf-art, .term-out .nf-info { white-space: pre; }
+.term-out .nf-l { color: var(--love); }
+.term-out .nf-r { color: var(--rose); }
+.term-out .nf-p { color: var(--pine); }
+.term-out .nf-f { color: var(--foam); }
+:root:not([data-theme="light"]) .term-out .nf-p { color: #3e8fb0; }
+.term-out .nf-k { color: var(--iris); font-weight: 600; }
+.term-out .nf-sws { display: inline-flex; gap: 0; }
+.term-out .nf-sw { display: inline-block; width: 22px; height: 14px; }
+@media (max-width: 600px) {
+  .term-out .nf { grid-template-columns: 1fr; gap: 10px; }
+  .term-out .nf-info { white-space: pre-wrap; }
+}

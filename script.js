@@ -76,6 +76,7 @@
       ['contact', 'email, LinkedIn, GitHub'],
       ['education', 'jump to a section (also experience, skills)'],
       ['theme', 'switch light / dark'],
+      ['neofetch', 'system info, Rosé Pine edition'],
       ['clear', 'clear the terminal']
     ];
 
@@ -129,6 +130,35 @@
       if (arg === 'cv.pdf') return COMMANDS.cv();
       return '<span class="err">cat: ' + esc(arg || '') + ': No such file</span>';
     };
+    COMMANDS.neofetch = function () {
+      var art = [
+        ['l', '      _.-._      '],
+        ['l', "    ,' ,-. `.    "],
+        ['r', '   ( (  @  ) )   '],
+        ['l', "    `.`-'-',     "],
+        ['r', "      `-.-'      "],
+        ['p', "   __   |   __   "],
+        ['f', "   \\ `-.|.-' /   "],
+        ['f', "    `-._|_.-'    "],
+        ['p', '        |        '],
+        ['p', '        |        ']
+      ].map(function (a) { return '<span class="nf-' + a[0] + '">' + esc(a[1]) + '</span>'; }).join('\n');
+      var info = [
+        ['OS', 'Ubuntu Linux'],
+        ['Host', 'Hugging Face Spaces'],
+        ['Role', 'Machine Learning Engineer'],
+        ['Location', 'Johannesburg / Cape Town'],
+        ['Focus', 'RAG · RL · recommender systems'],
+        ['Languages', 'Python, SQL, C/C++, C#, TypeScript'],
+        ['Degree', 'BEng E&E (Data Engineering)'],
+        ['Theme', 'Rosé Pine [' + (root.dataset.theme === 'light' ? 'dawn' : 'main') + ']']
+      ].map(function (r) { return '<span class="nf-k">' + esc(r[0]) + '</span>: ' + esc(r[1]); });
+      var sw = ['love', 'gold', 'rose', 'pine', 'foam', 'iris'].map(function (c) { return '<span class="nf-sw" style="background:var(--' + c + ')"></span>'; }).join('');
+      return '<span class="nf"><span class="nf-art">' + art + '</span><span class="nf-info">' +
+        '<span class="nf-k">ethan</span>@<span class="nf-k">ethanjoule.com</span>\n' +
+        '<span class="d">--------------------</span>\n' + info.join('\n') +
+        '\n\n<span class="nf-sws">' + sw + '</span></span></span>';
+    };
     COMMANDS.hire = function () { return 'Great idea. ' + COMMANDS.contact(); };
 
     var history = [], hpos = 0;
@@ -151,7 +181,7 @@
       while (out.children.length > 16) out.removeChild(out.firstChild);
       out.scrollTop = out.scrollHeight;
     }
-    var NAMES = ['help', 'whoami', 'projects', 'open ', 'cv', 'contact', 'education', 'experience', 'skills', 'theme', 'clear', 'github', 'linkedin', 'email'];
+    var NAMES = ['help', 'whoami', 'projects', 'open ', 'cv', 'contact', 'education', 'experience', 'skills', 'theme', 'neofetch', 'clear', 'github', 'linkedin', 'email'];
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { run(input.value); input.value = ''; e.preventDefault(); }
       else if (e.key === 'ArrowUp') { if (hpos > 0) input.value = history[--hpos]; e.preventDefault(); }
@@ -251,4 +281,88 @@
     requestAnimationFrame(function () { ticking = false; onScroll(); });
   }, { passive: true });
   onScroll();
+})();
+
+// ---- Interactive dot field: dots near the pointer light up (fine pointers, motion allowed) ----
+(function () {
+  var mq = window.matchMedia;
+  if (!mq || !mq('(pointer: fine)').matches || mq('(prefers-reduced-motion: reduce)').matches) return;
+  var root = document.documentElement;
+  var canvas = document.createElement('canvas');
+  canvas.className = 'dotfield';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(canvas, document.body.firstChild);
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  var GAP = 22, R = 150;
+  var W = 0, H = 0, dpr = 1;
+  var px = -9999, py = -9999;      // pointer (viewport)
+  var sx = px, sy = py;            // smoothed pointer
+  var energy = 0, target = 0;      // fades in on move, out on leave
+  var raf = 0, colA, colB, base;
+
+  function hexToRgb(h) {
+    h = h.trim().replace('#', '');
+    if (h.length === 3) h = h.replace(/./g, '$&$&');
+    var n = parseInt(h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function readTheme() {
+    var cs = getComputedStyle(root);
+    colA = hexToRgb(cs.getPropertyValue('--iris'));
+    colB = hexToRgb(cs.getPropertyValue('--love'));
+    base = root.dataset.theme === 'light' ? [121, 117, 147] : [110, 106, 134];
+  }
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    kick();
+  }
+  function draw() {
+    raf = 0;
+    sx += (px - sx) * 0.22; sy += (py - sy) * 0.22;
+    energy += (target - energy) * 0.12;
+    ctx.clearRect(0, 0, W, H);
+    if (energy > 0.01) {
+      // Dots sit at document (11 + 22i, 11 + 22j), matching the CSS background grid.
+      var oy = window.scrollY, ox = window.scrollX;
+      var i0 = Math.floor((sx + ox - R - 11) / GAP), i1 = Math.ceil((sx + ox + R - 11) / GAP);
+      var j0 = Math.floor((sy + oy - R - 11) / GAP), j1 = Math.ceil((sy + oy + R - 11) / GAP);
+      for (var i = i0; i <= i1; i++) {
+        for (var j = j0; j <= j1; j++) {
+          var x = 11 + i * GAP - ox, y = 11 + j * GAP - oy;
+          var dx = x - sx, dy = y - sy, d = Math.sqrt(dx * dx + dy * dy);
+          if (d > R) continue;
+          var t = 1 - d / R; t = Math.pow(t, 1.6) * energy;
+          var m = Math.min(1, Math.max(0, (x / W)));          // iris on the left, love on the right
+          var c0 = colA[0] + (colB[0] - colA[0]) * m, c1 = colA[1] + (colB[1] - colA[1]) * m, c2 = colA[2] + (colB[2] - colA[2]) * m;
+          var r = base[0] + (c0 - base[0]) * t, g = base[1] + (c1 - base[1]) * t, b = base[2] + (c2 - base[2]) * t;
+          ctx.fillStyle = 'rgba(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ',' + (0.2 + 0.75 * t).toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(x, y, 1 + 1.9 * t, 0, 6.2832);
+          ctx.fill();
+        }
+      }
+    }
+    var moving = Math.abs(px - sx) > 0.3 || Math.abs(py - sy) > 0.3 || Math.abs(target - energy) > 0.005;
+    if (moving) kick();
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(draw); }
+
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    if (sx < -999) { sx = e.clientX; sy = e.clientY; }
+    px = e.clientX; py = e.clientY; target = 1; kick();
+  }, { passive: true });
+  document.addEventListener('pointerleave', function () { target = 0; kick(); });
+  window.addEventListener('blur', function () { target = 0; kick(); });
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', resize);
+  new MutationObserver(function () { readTheme(); kick(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  readTheme();
+  resize();
 })();
