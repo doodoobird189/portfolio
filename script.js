@@ -166,6 +166,7 @@
         ['Languages', 'Python, SQL, C/C++, C#, TypeScript'],
         ['Degree', 'BEng E&E (Data Engineering)'],
         ['Season', (root.dataset.season || 'spring') + ' (southern hemisphere)'],
+        ['Moon', window.__moon ? window.__moon.name + ' (' + Math.round(window.__moon.lit * 100) + '% lit)' : 'behind the clouds'],
         ['Theme', 'Rosé Pine [' + ({ light: 'dawn', moon: 'moon', dark: 'main' }[root.dataset.theme] || 'main') + ']' + (root.dataset.auto ? ' (auto)' : '')]
       ].map(function (r) { return '<span class="nf-k">' + esc(r[0]) + '</span>: ' + esc(r[1]); });
       var sw = ['love', 'gold', 'rose', 'pine', 'foam', 'iris'].map(function (c) { return '<span class="nf-sw" style="background:var(--' + c + ')"></span>'; }).join('');
@@ -183,6 +184,10 @@
       var s = root.dataset.season || 'spring';
       var what = { spring: 'jacaranda blossoms and rose petals', summer: 'rose petals, and fireflies at dusk', autumn: 'falling leaves', winter: 'drifting pine needles' }[s];
       return 'It is ' + s + ' in South Africa: ' + what + '.';
+    };
+    COMMANDS.moon = function () {
+      var m = window.__moon;
+      return m ? 'Tonight: ' + m.name + ', ' + Math.round(m.lit * 100) + '% lit. <span class="d">(the one above the pines is the real one)</span>' : 'The moon is behind the clouds.';
     };
     COMMANDS.hire = function () { return 'Great idea. ' + COMMANDS.contact(); };
 
@@ -233,7 +238,7 @@
     var targets = document.querySelectorAll(
       '.section > h2, .job, .card, .skills, .contact > p, .contact .cta, ' +
       '.prose > p, .prose > ul, .prose > figure, .prose > .diagram, .prose > .table-wrap, .prose > pre, ' +
-      '.prose > .report-card, .prose > .demo, .prose > .chart'
+      '.prose > .report-card, .prose > .demo, .prose > .chart, .pull blockquote'
     );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -481,5 +486,14 @@
     var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     pos = k === seq[pos] ? pos + 1 : (k === seq[0] ? 1 : 0);
     if (pos === seq.length) { pos = 0; rain(); }
+  });
+})();
+
+// ---- Tab title while the visitor is away ----
+(function () {
+  var original = document.title;
+  var away = { light: '🌸 the garden is waiting', moon: '🌇 the garden is waiting', dark: '🌙 the garden is waiting' };
+  document.addEventListener('visibilitychange', function () {
+    document.title = document.hidden ? (away[document.documentElement.dataset.theme] || away.dark) : original;
   });
 })();

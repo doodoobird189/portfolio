@@ -81,7 +81,7 @@
       </dl>
     </section>
 
-    <section class="wrap section prose">
+    <section class="wrap section prose lede">
       <h2>The problem</h2>
       <p>
         Most recommender tutorials assume every user is already in the training data.
@@ -100,6 +100,9 @@
         <li><strong>Blending:</strong> each signal is rescaled so its top-10 mean is 1, then mixed with a single CF weight.</li>
       </ul>
     </section>
+    <aside class="wrap pull" aria-hidden="true">
+      <blockquote><p>A public demo has the opposite problem: every visitor is new, and nobody will wait for a model to retrain.</p></blockquote>
+    </aside>
 
     <section class="wrap section prose">
       <h2>Evaluation</h2>

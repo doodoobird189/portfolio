@@ -16,6 +16,7 @@
     footer.parentNode.insertBefore(hz, footer);
     hz.appendChild(ground);
     ground.appendChild(footer);
+    drawMoon(hz);
 
     if (!reduced) {
       var far = hz.querySelector('.hz-far'), mid = hz.querySelector('.hz-mid'), sky = hz.querySelector('.hz-sky');
@@ -53,6 +54,36 @@
       io.observe(fig);
     }).catch(function () {});
   });
+
+  // ---------- Shooting stars: night sky only, now and then ----------
+  if (!reduced && hz) {
+    var svgEl = hz.querySelector('.horizon-svg'), skyG = hz.querySelector('.hz-sky');
+    var NS = 'http://www.w3.org/2000/svg';
+    var defs = svgEl.querySelector('defs');
+    var lg = document.createElementNS(NS, 'linearGradient');
+    lg.setAttribute('id', 'shoot-grad');
+    lg.innerHTML = '<stop offset="0" stop-color="var(--text)" stop-opacity="0"/><stop offset="1" stop-color="var(--text)" stop-opacity=".95"/>';
+    defs.appendChild(lg);
+    var shoot = function () {
+      if (document.hidden || root.dataset.theme !== 'dark') return;
+      var r = hz.getBoundingClientRect();
+      if (r.top > window.innerHeight || r.bottom < 0) return;      // only while the sky is on screen
+      var g = document.createElementNS(NS, 'g');
+      var len = 70 + Math.random() * 70, ang = 18 + Math.random() * 22, dir = Math.random() < 0.5 ? 1 : -1;
+      var x = 250 + Math.random() * 1100, y = 20 + Math.random() * 70, a = dir > 0 ? ang : 180 - ang;
+      g.innerHTML = '<line x1="0" y1="0" x2="' + len.toFixed(0) + '" y2="0" stroke="url(#shoot-grad)" stroke-width="1.6" stroke-linecap="round"/>';
+      skyG.appendChild(g);
+      var rad = a * Math.PI / 180, travel = 160 + Math.random() * 120;
+      var tx = Math.cos(rad) * travel, ty = Math.sin(rad) * travel;
+      var anim = g.animate([
+        { transform: 'translate(' + x + 'px,' + y + 'px) rotate(' + a + 'deg)', opacity: 0 },
+        { transform: 'translate(' + (x + tx * 0.3) + 'px,' + (y + ty * 0.3) + 'px) rotate(' + a + 'deg)', opacity: 1, offset: 0.25 },
+        { transform: 'translate(' + (x + tx) + 'px,' + (y + ty) + 'px) rotate(' + a + 'deg)', opacity: 0 }
+      ], { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.6,.4,1)' });
+      anim.onfinish = function () { g.remove(); };
+    };
+    (function nextStar() { setTimeout(function () { shoot(); nextStar(); }, 14000 + Math.random() * 30000); })();
+  }
 
   if (reduced) return paintOnce();
 
@@ -204,6 +235,31 @@
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; update(); }).observe(canvas);
   }
   update();
+
+  // ---------- The real moon: tonight's phase, as seen from the southern hemisphere ----------
+  function moonPhase(date) {
+    var SYNODIC = 29.530588853, NEW = Date.UTC(2000, 0, 6, 18, 14) / 86400000;
+    var p = ((date.getTime() / 86400000 - NEW) / SYNODIC) % 1; if (p < 0) p += 1;
+    var lit = (1 - Math.cos(2 * Math.PI * p)) / 2;
+    var names = ['new moon', 'waxing crescent', 'first quarter', 'waxing gibbous', 'full moon', 'waning gibbous', 'last quarter', 'waning crescent'];
+    return { p: p, lit: lit, name: names[Math.floor((p * 8) + 0.5) % 8] };
+  }
+  if (!window.__moon) window.__moon = moonPhase(new Date());
+  function drawMoon(hz) {
+    var g = hz.querySelector('.hz-moon');
+    if (!g) return;
+    var m = window.__moon || (window.__moon = moonPhase(new Date())), cx = 1290, cy = 92, r = 26;
+    // Waxing is lit on the right in the north and on the left in the south.
+    var litRight = m.p >= 0.5;
+    var crescent = m.lit < 0.5;
+    var rx = (r * Math.abs(Math.cos(2 * Math.PI * m.p))).toFixed(2);
+    var outer = litRight ? 1 : 0, inner = litRight ? (crescent ? 0 : 1) : (crescent ? 1 : 0);
+    var d = 'M' + cx + ' ' + (cy - r) + ' A' + r + ' ' + r + ' 0 0 ' + outer + ' ' + cx + ' ' + (cy + r) +
+            ' A' + rx + ' ' + r + ' 0 0 ' + inner + ' ' + cx + ' ' + (cy - r) + ' Z';
+    g.innerHTML = '<circle class="moon-glow" cx="' + cx + '" cy="' + cy + '" r="' + (r * 2.4) + '"/>' +
+      '<circle class="moon-shade" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>' +
+      (m.lit > 0.02 ? '<path class="moon-disc" d="' + d + '"/>' : '');
+  }
 
   // Reduced motion: no petals or animation; paint the hero once as a still image.
   function paintOnce() {
