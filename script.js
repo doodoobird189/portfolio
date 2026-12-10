@@ -106,6 +106,7 @@
       cv: function () { go(CV, true); return 'Opening <a href="' + CV + '" target="_blank" rel="noopener">cv.pdf</a>…'; },
       contact: function () {
         return row('email', '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a>') +
+          row('phone', '<a href="tel:+27606058330">+27 60 605 8330</a>') +
           row('linkedin', '<a href="' + LINKEDIN + '" target="_blank" rel="noopener">ethan-joule</a>') +
           row('github', '<a href="' + GITHUB + '" target="_blank" rel="noopener">doodoobird189</a>');
       },
