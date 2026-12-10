@@ -807,7 +807,7 @@ body::after {
 .lost .name { margin-top: 26px; font-size: clamp(34px, 5vw, 52px); }
 .lost .role { color: var(--muted); }
 
-/* Case studies: illuminated drop cap and pull quotes */
+/* Case studies: illuminated drop cap and section ornaments */
 .prose.lede > p:first-of-type::first-letter {
   float: left; margin: .06em .12em 0 0;
   font: 700 4.1em/.78 "Space Grotesk", sans-serif;
