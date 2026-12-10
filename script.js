@@ -2,14 +2,25 @@
   var root = document.documentElement;
   var toggle = document.getElementById('themeToggle');
 
-  function isDark() {
-    return root.dataset.theme !== 'light';
+  // Three Rosé Pine variants: light = Dawn, moon = Moon, dark = Main.
+  var ORDER = ['light', 'moon', 'dark'];
+  function setThemeChoice(t) {
+    if (t === 'auto') {
+      try { localStorage.removeItem('theme'); } catch (e) {}
+      var h = new Date().getHours();
+      root.dataset.theme = h >= 6 && h < 16 ? 'light' : (h >= 16 && h < 20 ? 'moon' : 'dark');
+      root.dataset.auto = '1';
+      return;
+    }
+    root.dataset.theme = t;
+    delete root.dataset.auto;
+    try { localStorage.setItem('theme', t); } catch (e) {}
   }
+  window.__setTheme = setThemeChoice;
 
   toggle.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
+    var i = ORDER.indexOf(root.dataset.theme);
+    setThemeChoice(ORDER[(i + 1) % ORDER.length]);
   });
 
   var year = document.getElementById('year');
@@ -65,7 +76,6 @@
     function row(k, d) { return '<span class="row"><span class="k">' + k + '</span><span class="d">' + d + '</span></span>'; }
     function go(url, newTab) { if (newTab) window.open(url, '_blank', 'noopener'); else window.location.href = url; }
     function jump(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }
-    function setTheme(t) { root.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} }
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var HELP = [
@@ -75,7 +85,7 @@
       ['cv', 'open my CV (PDF)'],
       ['contact', 'email, LinkedIn, GitHub'],
       ['education', 'jump to a section (also experience, skills)'],
-      ['theme', 'switch light / dark'],
+      ['theme', 'dawn, moon, main or auto (by your clock)'],
       ['neofetch', 'system info, Rosé Pine edition'],
       ['clear', 'clear the terminal']
     ];
@@ -103,9 +113,13 @@
       linkedin: function () { go(LINKEDIN, true); return 'Opening LinkedIn…'; },
       email: function () { go('mailto:' + EMAIL); return 'Opening your mail app…'; },
       theme: function (arg) {
-        var t = arg === 'light' || arg === 'dark' ? arg : (root.dataset.theme === 'light' ? 'dark' : 'light');
-        setTheme(t);
-        return 'Theme set to ' + t + '.';
+        var map = { dawn: 'light', light: 'light', day: 'light', moon: 'moon', dusk: 'moon', main: 'dark', dark: 'dark', night: 'dark', auto: 'auto' };
+        var names = { light: 'Dawn', moon: 'Moon', dark: 'Main' };
+        var t = map[arg];
+        if (arg && !t) return '<span class="err">theme: unknown variant ' + esc(arg) + '</span>\n<span class="d">try dawn, moon, main or auto</span>';
+        if (!t) { var order = ['light', 'moon', 'dark']; t = order[(order.indexOf(root.dataset.theme) + 1) % 3]; }
+        window.__setTheme(t);
+        return t === 'auto' ? 'Following your clock: Rosé Pine ' + names[root.dataset.theme] + ' for now.' : 'Rosé Pine ' + names[t] + '.';
       },
       clear: function () { out.innerHTML = ''; return null; },
       sudo: function () { return '<span class="err">ethan is not in the sudoers file. This incident will be reported.</span>\n<span class="d">(try contact instead)</span>'; },
@@ -151,7 +165,7 @@
         ['Focus', 'RAG · RL · recommender systems'],
         ['Languages', 'Python, SQL, C/C++, C#, TypeScript'],
         ['Degree', 'BEng E&E (Data Engineering)'],
-        ['Theme', 'Rosé Pine [' + (root.dataset.theme === 'light' ? 'dawn' : 'main') + ']']
+        ['Theme', 'Rosé Pine [' + ({ light: 'dawn', moon: 'moon', dark: 'main' }[root.dataset.theme] || 'main') + ']' + (root.dataset.auto ? ' (auto)' : '')]
       ].map(function (r) { return '<span class="nf-k">' + esc(r[0]) + '</span>: ' + esc(r[1]); });
       var sw = ['love', 'gold', 'rose', 'pine', 'foam', 'iris'].map(function (c) { return '<span class="nf-sw" style="background:var(--' + c + ')"></span>'; }).join('');
       return '<span class="nf"><span class="nf-art">' + art + '</span><span class="nf-info">' +
