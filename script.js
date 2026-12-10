@@ -325,7 +325,7 @@
   var ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  var GAP = 22, R = 150;
+  var GAP = 22, R = 130;
   var W = 0, H = 0, dpr = 1;
   var px = -9999, py = -9999;      // pointer (viewport)
   var sx = px, sy = py;            // smoothed pointer
@@ -371,9 +371,9 @@
           var m = Math.min(1, Math.max(0, (x / W)));          // iris on the left, love on the right
           var c0 = colA[0] + (colB[0] - colA[0]) * m, c1 = colA[1] + (colB[1] - colA[1]) * m, c2 = colA[2] + (colB[2] - colA[2]) * m;
           var r = base[0] + (c0 - base[0]) * t, g = base[1] + (c1 - base[1]) * t, b = base[2] + (c2 - base[2]) * t;
-          ctx.fillStyle = 'rgba(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ',' + (0.2 + 0.75 * t).toFixed(3) + ')';
+          ctx.fillStyle = 'rgba(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ',' + (0.2 + 0.42 * t).toFixed(3) + ')';
           ctx.beginPath();
-          ctx.arc(x, y, 1 + 1.9 * t, 0, 6.2832);
+          ctx.arc(x, y, 1 + 1.1 * t, 0, 6.2832);
           ctx.fill();
         }
       }
@@ -386,7 +386,11 @@
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
     if (sx < -999) { sx = e.clientX; sy = e.clientY; }
-    px = e.clientX; py = e.clientY; target = 1; kick();
+    px = e.clientX; py = e.clientY;
+    // Over text, the glow steps back so it never competes with what you're reading.
+    var t = e.target;
+    var overText = t && t.closest && t.closest('p, li, h1, h2, h3, a, figcaption, td, th, blockquote, .toc, .term, .tags, .skills, .card, .plate-frame');
+    target = overText ? 0.3 : 1; kick();
   }, { passive: true });
   document.addEventListener('pointerleave', function () { target = 0; kick(); });
   window.addEventListener('blur', function () { target = 0; kick(); });
