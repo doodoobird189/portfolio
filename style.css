@@ -707,3 +707,70 @@ body::after {
   .horizon .fly { opacity: .6; }
   body { transition: none; }
 }
+
+/* ---------- Plates: generative artworks from each project's data ---------- */
+.plate { margin: 0; }
+.plate-frame {
+  position: relative; overflow: hidden; min-height: 160px;
+  border: 1px solid var(--border); border-radius: 18px; padding: clamp(10px, 2.4vw, 28px);
+  background:
+    radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--overlay) 55%, transparent), transparent 70%),
+    var(--surface);
+  box-shadow: var(--shadow);
+}
+.plate-svg { display: block; width: 100%; height: auto; }
+.plate figcaption { margin-top: 16px; max-width: 72ch; font: 14px/1.6 Inter, sans-serif; color: var(--muted); }
+.plate-no { display: inline-block; margin-right: 10px; font: 600 12px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--iris); }
+.plate-title { font: italic 600 18px "Space Grotesk", sans-serif; color: var(--text); }
+.plate-cap { display: block; margin-top: 6px; }
+
+/* palette classes used inside the SVGs */
+.plate .f-gold { fill: var(--gold); } .plate .f-rose { fill: var(--rose); } .plate .f-love { fill: var(--love); }
+.plate .f-iris { fill: var(--iris); } .plate .f-foam { fill: var(--foam); }
+.plate .s-gold { stroke: var(--gold); } .plate .s-rose { stroke: var(--rose); } .plate .s-love { stroke: var(--love); } .plate .s-iris { stroke: var(--iris); }
+
+/* I. long exposure: additive light at night, ink by day */
+.plate .exposure polyline { fill: none; stroke-width: 1.1; opacity: .30; stroke-linecap: round; mix-blend-mode: screen; }
+.plate .exposure-glow polyline { fill: none; stroke-width: 4; opacity: .16; filter: url(#glow); mix-blend-mode: screen; }
+:root[data-theme="light"] .plate .exposure polyline { mix-blend-mode: multiply; opacity: .34; }
+:root[data-theme="light"] .plate .exposure-glow polyline { mix-blend-mode: multiply; opacity: .10; }
+.plate .lap-core { fill: none; stroke: none; }
+.plate .lap-head { fill: var(--text); filter: drop-shadow(0 0 6px var(--gold)) drop-shadow(0 0 14px var(--love)); }
+
+/* II. constellations */
+.plate .const-lines line { stroke: var(--muted); stroke-width: .7; opacity: .35; }
+.plate .stars circle { opacity: .85; }
+.plate .stars .tw { animation: twinkle 4.5s ease-in-out infinite; }
+.plate .const-labels text { fill: var(--faint); font: 11px "JetBrains Mono", monospace; }
+
+/* III. watercolour */
+.plate .wash { mix-blend-mode: screen; }
+:root[data-theme="light"] .plate .wash { mix-blend-mode: multiply; }
+.plate .truth { fill: none; stroke: var(--gold); stroke-width: 3; stroke-dasharray: 1 9; stroke-linecap: round; }
+.plate .brush { fill: none; stroke: var(--foam); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: .92; }
+.plate .brush-end { fill: var(--foam); }
+
+/* IV. blooms */
+.plate .r-stem { fill: none; stroke: var(--muted); stroke-width: 1; opacity: .55; }
+.plate .r-src { stroke: var(--faint); stroke-width: .6; opacity: .55; }
+.plate .r-petal { opacity: .9; animation: petal-breathe 5s ease-in-out infinite; }
+.plate .r-obj { fill: var(--iris); }
+.plate .r-core { fill: var(--rose); }
+.plate .r-core-ring { fill: none; stroke: var(--rose); stroke-width: 1.2; opacity: .5; transform-box: fill-box; transform-origin: center; animation: core-pulse 3.2s ease-out infinite; }
+.plate .r-label { fill: var(--text); font: 600 16px "Space Grotesk", sans-serif; }
+.plate .r-sub { fill: var(--muted); font: 11.5px "JetBrains Mono", monospace; }
+@keyframes petal-breathe { 0%, 100% { opacity: .9; } 50% { opacity: .55; } }
+@keyframes core-pulse { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.6); opacity: 0; } }
+
+/* Draw-in of the brushstroke and the long exposure when the plate scrolls into view */
+.plate.ready .brush { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.plate.ready.drawn .brush { stroke-dashoffset: 0; transition: stroke-dashoffset 3.2s cubic-bezier(.45, .05, .25, 1) .3s; }
+.plate.ready .exposure, .plate.ready .exposure-glow, .plate.ready .wash, .plate.ready .stars, .plate.ready .bloom { opacity: 0; }
+.plate.ready.drawn .exposure, .plate.ready.drawn .exposure-glow, .plate.ready.drawn .wash, .plate.ready.drawn .stars, .plate.ready.drawn .bloom { opacity: 1; transition: opacity 2.2s ease; }
+.plate.ready.drawn .bloom:nth-child(2) { transition-delay: .4s; }
+.plate.ready.drawn .bloom:nth-child(3) { transition-delay: .8s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .plate .stars .tw, .plate .r-petal, .plate .r-core-ring { animation: none; }
+  .plate .lap-head { display: none; }
+}
