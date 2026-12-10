@@ -404,7 +404,7 @@
 
 // ---- Rose and pine line art: draw the strokes in when they come into view ----
 (function () {
-  var arts = document.querySelectorAll('.art, .orn');
+  var arts = document.querySelectorAll('.art');
   if (!arts.length || !('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('art-ready');

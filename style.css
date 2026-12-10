@@ -814,33 +814,13 @@ body::after {
 .lost .name { margin-top: 26px; font-size: clamp(34px, 5vw, 52px); }
 .lost .role { color: var(--muted); }
 
-/* Case studies: illuminated drop cap and section ornaments */
+/* Case studies: illuminated drop cap */
 .prose.lede > p:first-of-type::first-letter {
   float: left; margin: .06em .12em 0 0;
   font: 700 4.1em/.78 "Space Grotesk", sans-serif;
   background: linear-gradient(150deg, var(--iris), var(--rose) 55%, var(--gold));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.ornament { padding-top: 58px; text-align: center; }
-.orn { width: 160px; height: 40px; overflow: visible; }
-.orn path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.orn .o-pine { stroke: var(--pine); stroke-width: 1.5; }
-:root:not([data-theme="light"]) .orn .o-pine { stroke: #3e8fb0; }
-.orn .o-needle { stroke: var(--foam); stroke-width: 1.1; }
-.orn .o-line { stroke: var(--muted); stroke-width: 1; opacity: .7; }
-.orn .o-star { fill: var(--gold); }
-.orn .o-petal { fill: var(--rose); opacity: .85; }
-.orn .o-core { fill: var(--gold); }
-.orn .o-dot { fill: var(--gold); opacity: .8; }
-.orn .o-brush { stroke: var(--foam); stroke-width: 3.2; }
-.orn .o-end { fill: var(--foam); }
-/* Drawn in when reached (same mechanism as the rose and pine) */
-.art-ready .orn path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.art-ready .orn circle, .art-ready .orn ellipse { opacity: 0; }
-.art-ready .orn.drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s cubic-bezier(.45, .05, .25, 1); }
-.art-ready .orn.drawn path:nth-of-type(2) { transition-delay: .5s; }
-.art-ready .orn.drawn circle, .art-ready .orn.drawn ellipse { opacity: 1; transition: opacity .9s ease 1s; }
-.art-ready .orn.drawn .o-dot { opacity: .8; transition-delay: 0s; }
 
 /* Text that sits over the painted hero gets a soft halo in the page colour */
 .hero .lead, .hero .eyebrow, .case-hero figcaption { text-shadow: 0 0 14px var(--bg), 0 0 4px var(--bg); }
