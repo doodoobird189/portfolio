@@ -238,7 +238,7 @@
     var targets = document.querySelectorAll(
       '.section > h2, .job, .card, .skills, .contact > p, .contact .cta, ' +
       '.prose > p, .prose > ul, .prose > figure, .prose > .diagram, .prose > .table-wrap, .prose > pre, ' +
-      '.prose > .report-card, .prose > .demo, .prose > .chart, .pull blockquote'
+      '.prose > .report-card, .prose > .demo, .prose > .chart'
     );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -399,7 +399,7 @@
 
 // ---- Rose and pine line art: draw the strokes in when they come into view ----
 (function () {
-  var arts = document.querySelectorAll('.art');
+  var arts = document.querySelectorAll('.art, .orn');
   if (!arts.length || !('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('art-ready');

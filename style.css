@@ -814,10 +814,23 @@ body::after {
   background: linear-gradient(150deg, var(--iris), var(--rose) 55%, var(--gold));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.pull { padding-top: 64px; }
-.pull blockquote { margin: 0 auto; max-width: 42ch; text-align: center; position: relative; }
-.pull blockquote::before {
-  content: "“"; display: block; height: .5em; margin-bottom: .1em;
-  font: 700 84px/1 "Space Grotesk", sans-serif; color: var(--rose); opacity: .55;
-}
-.pull p { font: italic 600 clamp(22px, 2.8vw, 30px)/1.3 "Space Grotesk", sans-serif; letter-spacing: -.01em; color: var(--text); text-wrap: balance; }
+.ornament { padding-top: 58px; text-align: center; }
+.orn { width: 160px; height: 40px; overflow: visible; }
+.orn path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.orn .o-pine { stroke: var(--pine); stroke-width: 1.5; }
+:root:not([data-theme="light"]) .orn .o-pine { stroke: #3e8fb0; }
+.orn .o-needle { stroke: var(--foam); stroke-width: 1.1; }
+.orn .o-line { stroke: var(--muted); stroke-width: 1; opacity: .7; }
+.orn .o-star { fill: var(--gold); }
+.orn .o-petal { fill: var(--rose); opacity: .85; }
+.orn .o-core { fill: var(--gold); }
+.orn .o-dot { fill: var(--gold); opacity: .8; }
+.orn .o-brush { stroke: var(--foam); stroke-width: 3.2; }
+.orn .o-end { fill: var(--foam); }
+/* Drawn in when reached (same mechanism as the rose and pine) */
+.art-ready .orn path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.art-ready .orn circle, .art-ready .orn ellipse { opacity: 0; }
+.art-ready .orn.drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s cubic-bezier(.45, .05, .25, 1); }
+.art-ready .orn.drawn path:nth-of-type(2) { transition-delay: .5s; }
+.art-ready .orn.drawn circle, .art-ready .orn.drawn ellipse { opacity: 1; transition: opacity .9s ease 1s; }
+.art-ready .orn.drawn .o-dot { opacity: .8; transition-delay: 0s; }
