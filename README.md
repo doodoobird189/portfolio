@@ -28,7 +28,7 @@ Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé
 | File | Page |
 |---|---|
 | `index.html` | Home: terminal intro, education, experience, projects, plates gallery, skills, contact |
-| `f1tenth.html` | Case study: autonomous racing with deep RL, with the full project report |
+| `f1tenth.html` | Case study: deep RL vs classical control on unseen tracks (the rebuilt project), with the original thesis |
 | `recommender.html` | Case study: hybrid movie recommender |
 | `research-agent.html` | Case study: multi-agent research assistant |
 | `wumpus.html` | Case study: probabilistic object tracking with HMMs |
@@ -47,19 +47,21 @@ Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé
 │   ├── og-image.png          # home link preview
 │   ├── og-<project>.png      # case-study link previews, made from the plates
 │   ├── art/                  # plates I–IV (SVG, coloured by the page's theme when inlined)
-│   ├── f1tenth/              # report PDF, simulation GIFs, plots, lap-time and training charts
+│   ├── f1tenth/              # thesis PDF, simulation GIFs, completion chart, track maps
 │   ├── recommender/          # app screenshot, evaluation charts
 │   └── wumpus/               # report PDF, tracker animation, accuracy charts
 └── tools/
     ├── plates.py             # generates plates I–IV from the project repos' data
     ├── og_plates.py          # builds the case-study link-preview pages from the plates
     ├── og-image.html         # source of the home link preview
-    ├── f1tenth_chart.py      # F1TENTH lap-time charts (light and dark SVG)
-    ├── f1tenth_sim_run.py    # runs the Pure Pursuit baseline headless in the F1TENTH simulator
+    ├── f1tenth_chart.py      # F1TENTH completion-rate chart, read from the repo's episodes.jsonl
+    ├── f1tenth_tracks.py     # F1TENTH track gallery and Yas Marina crash map, from the repo's tracks and episodes
+    ├── f1tenth_replay_gif.py # two-car replay GIF from F1Tenth's scripts/record_laps.py replays
+    ├── f1tenth_lidar.py      # 'what the agent sees': one LiDAR frame, raw and pooled
+    ├── f1tenth_telemetry.py  # speed trace and time gap for two replayed laps
+    ├── f1tenth_sim_run.py    # runs v1's Pure Pursuit headless (needs the repo's v1-thesis tag)
     ├── f1tenth_sim_gif.py    # renders that lap as the Rosé Pine simulation GIF
     ├── f1tenth_card.py       # (older) Rosé Pine redraw of the TD3 trajectory plot
-    ├── f1tenth_digitize.py   # recovers training curves from the F1Tenth TensorBoard exports
-    ├── f1tenth_training_chart.py # TD3 vs SAC training chart from those curves
     ├── wumpus_chart.py       # wumpus accuracy charts
     └── wumpus_gif.py         # animates the tracker from the wumpus-tracker repo's outputs
 ```

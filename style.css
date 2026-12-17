@@ -382,6 +382,7 @@ main { counter-reset: sec; }
 }
 .case-hero .stats { margin-top: 24px; }
 .prose > p { max-width: 68ch; margin-top: 14px; }
+.prose > h3 { font-size: 21px; font-weight: 600; margin-top: 40px; }   /* a sub-heading inside a case-study section */
 .prose > p:first-of-type { margin-top: 0; }
 .points { list-style: none; max-width: 72ch; margin: 0; padding: 0; }
 .points li { position: relative; padding-left: 22px; margin-top: 10px; }
@@ -469,6 +470,7 @@ figure figcaption { margin-top: 10px; font: 12.5px "JetBrains Mono", monospace; 
   background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--love);
   border-radius: 14px; padding: 26px 28px;
 }
+* + .report-card { margin-top: 24px; }   /* a card after text, not leading its section */
 .report-kicker { font: 500 12px "JetBrains Mono", monospace; color: var(--love); text-transform: lowercase; }
 .report-card h3 { font-size: 22px; margin-top: 8px; }
 .report-facts { margin-top: 6px; font: 13px "JetBrains Mono", monospace; color: var(--muted); }

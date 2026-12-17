@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Autonomous Racing with Deep RL · Ethan Joule</title>
-  <meta name="description" content="Case study: off-policy deep reinforcement learning (TD3 and SAC) for end-to-end F1TENTH racing control from LiDAR, benchmarked against Pure Pursuit and Follow-the-Gap. Final-year engineering project, Stellenbosch University.">
+  <meta name="description" content="Case study: TD3 and SAC race an F1TENTH car from LiDAR against tuned classical controllers on unseen tracks. An audited and rebuilt final-year project, with a negative result: the RL agents failed on corners tighter than any in training.">
   <link rel="canonical" href="https://www.ethanjoule.com/f1tenth.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ethan Joule">
   <meta property="og:url" content="https://www.ethanjoule.com/f1tenth.html">
   <meta property="og:title" content="Autonomous Racing with Deep RL · Ethan Joule">
-  <meta property="og:description" content="Case study: off-policy deep reinforcement learning (TD3 and SAC) for end-to-end F1TENTH racing control from LiDAR, benchmarked against Pure Pursuit and Follow-the-Gap. Final-year engineering project, Stellenbosch University.">
+  <meta property="og:description" content="Case study: TD3 and SAC race an F1TENTH car from LiDAR against tuned classical controllers on unseen tracks. An audited and rebuilt final-year project, with a negative result: the RL agents failed on corners tighter than any in training.">
   <meta property="og:image" content="https://www.ethanjoule.com/assets/og-f1tenth.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -58,47 +58,157 @@
 
   <main class="case">
     <section class="wrap hero case-hero">
-      <p class="eyebrow">Case study · Final-year engineering project</p>
+      <p class="eyebrow">Case study · Final-year project, audited and rebuilt</p>
       <h1 class="name" style="view-transition-name: t-f1tenth">Autonomous Racing with Deep RL</h1>
       <p class="lead">
-        My final-year project at Stellenbosch University: training off-policy deep reinforcement learning agents (TD3 and SAC) to race an F1TENTH car end to end, from a raw LiDAR scan to steering and speed commands.
-        I benchmarked them against two well-tuned classical controllers on three circuits.
+        Can a reinforcement-learning agent that sees only its LiDAR race faster and more reliably than classical controllers, on tracks it has never driven?
+        My final-year project at Stellenbosch University said yes. When I audited it, I found that result wasn't reliable, so I rebuilt the whole experiment to answer the question properly.
+        The honest answer is no: deep RL learned fast racing, but it didn't carry over to tighter corners than it had seen in training.
       </p>
       <div class="cta">
-        <a class="btn primary" href="assets/f1tenth/EthanJoule_F1TENTH_Report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a>
-        <a class="btn" href="https://github.com/doodoobird189/F1Tenth" target="_blank" rel="noopener">Code on GitHub</a>
+        <a class="btn primary" href="https://github.com/doodoobird189/F1Tenth" target="_blank" rel="noopener">Code and results on GitHub</a>
+        <a class="btn" href="#v1">What was wrong with v1</a>
       </div>
 
       <figure class="shot shot-sim">
-        <img class="img-dark" src="assets/f1tenth/sim-spielberg-dark.gif" width="800" height="500" alt="Animation of an F1TENTH car driving a full lap of the Spielberg circuit in simulation, with its LiDAR beams and trail">
-        <img class="img-light" src="assets/f1tenth/sim-spielberg-light.gif" width="800" height="500" alt="Animation of an F1TENTH car driving a full lap of the Spielberg circuit in simulation, with its LiDAR beams and trail">
-        <figcaption>The F1TENTH Gym simulator running a full lap of Spielberg with the Pure Pursuit baseline, at about 2.5× speed (46.4 s lap). This is the classical controller the RL agents were benchmarked against.</figcaption>
+        <img class="img-dark" src="assets/f1tenth/replay-yas-dark.gif" width="800" height="500" alt="Animation replaying one final-evaluation episode on Yas Marina: TD3 and Follow-the-Gap start from the same spot and run together at 8 metres per second down a straight. At the hairpin, Follow-the-Gap slows and gets round; TD3 arrives too fast and crashes into the wall after 12.3 seconds.">
+        <img class="img-light" src="assets/f1tenth/replay-yas-light.gif" width="800" height="500" alt="Animation replaying one final-evaluation episode on Yas Marina: TD3 and Follow-the-Gap start from the same spot and run together at 8 metres per second down a straight. At the hairpin, Follow-the-Gap slows and gets round; TD3 arrives too fast and crashes into the wall after 12.3 seconds.">
+        <figcaption>A replay of one episode from the final evaluation, at 2× speed: TD3 (seed 1) and the tuned Follow-the-Gap from the same start, with the same sensor noise. Both hold 8 m/s down the straight. Just before the hairpin, Follow-the-Gap has slowed to 5.0 m/s while TD3 is still doing 7.5 m/s. The faint rays are the 108 LiDAR sectors TD3 sees.</figcaption>
       </figure>
 
       <dl class="stats">
-        <div><dt>1–6%</dt><dd>faster laps than the classical controllers on every track</dd></div>
-        <div><dt>7.64 m/s</dt><dd>average speed against an 8 m/s limit, vs 7.14–7.57 m/s for classical</dd></div>
-        <div><dt>720</dt><dd>LiDAR readings feed the policy directly, which outputs steering and speed</dd></div>
+        <div><dt>100%</dt><dd>of laps completed by a tuned Follow-the-Gap on every unseen track. It was the best controller overall.</dd></div>
+        <div><dt>12–28%</dt><dd>of laps completed by the RL agents on Yas Marina, whose corners are tighter than any in training</dd></div>
+        <div><dt>0.3–1.7%</dt><dd>TD3's lap-time lead over Follow-the-Gap on the three test tracks that resemble training</dd></div>
       </dl>
     </section>
 
+    <section class="wrap section prose lede">
+      <h2>The question</h2>
+      <p>
+        F1TENTH cars are 1:10-scale autonomous racers: fast, twitchy, and seeing the world through an onboard LiDAR.
+        Classical controllers handle them well, but they rely on hand-tuning, and often on a map and a racing line.
+        An agent that learns purely from experience might drive faster. The question that matters is whether it still does on a track it has never seen.
+      </p>
+    </section>
+
     <section class="wrap section prose">
-      <h2>The report</h2>
+      <h2>The tracks</h2>
+      <p>
+        The tracks are real Formula 1 and DTM circuits, downscaled 1:10 for the F1TENTH car with a fixed 2.2 m track width.
+        The agents learn on 15 of them. Two more pick the best training checkpoint and tune the classical baselines.
+        The last four are never touched until a single final evaluation, so every result below comes from tracks the agents have never driven.
+      </p>
+      <figure class="chart">
+        <img class="img-dark" src="assets/f1tenth/tracks-dark.svg" width="760" height="740" loading="lazy"
+             alt="Outlines of all 21 tracks drawn to the same scale. Training, 15 tracks: Budapest, Catalunya, Hockenheim, IMS, Melbourne, Mexico City, Monza, Moscow Raceway, Oschersleben, Sakhir, São Paulo, Silverstone, Sochi, Spa and Zandvoort. Validation: Austin and Sepang. Test: Brands Hatch, Nürburgring, Spielberg and Yas Marina, which has a long narrow hairpin section.">
+        <img class="img-light" src="assets/f1tenth/tracks-light.svg" width="760" height="740" loading="lazy"
+             alt="Outlines of all 21 tracks drawn to the same scale. Training, 15 tracks: Budapest, Catalunya, Hockenheim, IMS, Melbourne, Mexico City, Monza, Moscow Raceway, Oschersleben, Sakhir, São Paulo, Silverstone, Sochi, Spa and Zandvoort. Validation: Austin and Sepang. Test: Brands Hatch, Nürburgring, Spielberg and Yas Marina, which has a long narrow hairpin section.">
+        <figcaption>Drawn from each track's centre line in <a href="https://github.com/f1tenth/f1tenth_racetracks" target="_blank" rel="noopener">f1tenth_racetracks</a>. Brands Hatch, Nürburgring and Spielberg are the three circuits the original thesis reported on, so v1 and v2 can be compared directly. Yas Marina was added because it has the tightest corners in the set.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>Results</h2>
+      <figure class="chart">
+        <img class="img-dark" src="assets/f1tenth/completion-dark.svg" width="760" height="300" loading="lazy"
+             alt="Bar chart of the share of laps completed on four unseen test tracks. Brands Hatch and Nürburgring: all four controllers 100%. Spielberg: TD3 96%, SAC 94%, Follow-the-Gap and Pure Pursuit 100%. Yas Marina: TD3 12%, SAC 28%, Follow-the-Gap and Pure Pursuit 100%.">
+        <img class="img-light" src="assets/f1tenth/completion-light.svg" width="760" height="300" loading="lazy"
+             alt="Bar chart of the share of laps completed on four unseen test tracks. Brands Hatch and Nürburgring: all four controllers 100%. Spielberg: TD3 96%, SAC 94%, Follow-the-Gap and Pure Pursuit 100%. Yas Marina: TD3 12%, SAC 28%, Follow-the-Gap and Pure Pursuit 100%.">
+      </figure>
+      <p>
+        On the three test tracks that resemble the training set, the RL agents complete 94–100% of laps and are genuinely quick.
+        TD3 posts the fastest mean lap on all three, 0.3–1.7% ahead of the tuned Follow-the-Gap, and both RL agents are 6–11% faster than Pure Pursuit.
+        On Yas Marina they fail: TD3 completes 12% of laps and SAC 28%, while both classical controllers complete every lap on every track.
+      </p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>Track</th><th class="num">TD3</th><th class="num">SAC</th><th class="num">Follow-the-Gap</th><th class="num">Pure Pursuit</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Brands Hatch</td><td class="num">45.14 s · 100%</td><td class="num">45.58 s · 100%</td><td class="num">45.40 s · 100%</td><td class="num">48.84 s · 100%</td></tr>
+            <tr><td>Nürburgring</td><td class="num">57.05 s · 100%</td><td class="num">57.36 s · 100%</td><td class="num">58.02 s · 100%</td><td class="num">64.19 s · 100%</td></tr>
+            <tr><td>Spielberg</td><td class="num">44.18 s · 96%</td><td class="num">44.37 s · 94%</td><td class="num">44.30 s · 100%</td><td class="num">47.32 s · 100%</td></tr>
+            <tr><td>Yas Marina</td><td class="num">52.33 s · 12%</td><td class="num">53.03 s · 28%</td><td class="num">54.24 s · 100%</td><td class="num">60.65 s · 100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Mean lap time over completed laps, and the share of laps completed. Lap times count completed laps only, which slightly flatters a controller that crashes on its hardest starts.
+        Averaged across tracks with a crash counted as zero speed, Follow-the-Gap leads with 7.66 m/s and 100% completion, against 6.02 m/s and 77% for TD3 and 6.25 m/s and 80% for SAC.
+      </p>
+      <h3>Where the RL lap time comes from</h3>
+      <p>
+        On the tracks where they finish, the RL agents are quick because they barely brake.
+        On this Nürburgring lap, TD3 never drops below 7.0 m/s after the start, while Follow-the-Gap brakes for every corner, down to 4.2 m/s.
+        TD3 gains a little at each one and finishes 0.84 s ahead.
+      </p>
+      <figure class="chart">
+        <img class="img-dark" src="assets/f1tenth/telemetry-dark.svg" width="760" height="470" loading="lazy" alt="Telemetry for one Nürburgring lap from the same start. Speed against distance: TD3 stays between 7 and 8 metres per second all the way round, while Follow-the-Gap brakes for each corner, down to about 4.2. The time gap grows at every corner, and TD3 finishes 0.84 seconds ahead, 57.24 against 58.08 seconds.">
+        <img class="img-light" src="assets/f1tenth/telemetry-light.svg" width="760" height="470" loading="lazy" alt="Telemetry for one Nürburgring lap from the same start. Speed against distance: TD3 stays between 7 and 8 metres per second all the way round, while Follow-the-Gap brakes for each corner, down to about 4.2. The time gap grows at every corner, and TD3 finishes 0.84 seconds ahead, 57.24 against 58.08 seconds.">
+        <figcaption>Replays of two final-evaluation laps from the same start. TD3's lap time on this track varies a lot by seed, from 56.2 to 59.2 s, so this is seed 1, whose average (57.25 s) is closest to TD3's overall average (57.05 s).</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>Why the RL agents failed on Yas Marina</h2>
+      <figure class="chart">
+        <img class="img-dark" src="assets/f1tenth/yas-crashes-dark.svg" width="760" height="640" loading="lazy" alt="Map of Yas Marina with every RL crash from the final evaluation. All 78 crashes fall at three corners: corner A, 31 crashes from 9 of the 10 trained agents; corner B, 19 crashes from 4 agents; corner C, 28 crashes from 8 agents. Follow-the-Gap and Pure Pursuit did not crash.">
+        <img class="img-light" src="assets/f1tenth/yas-crashes-light.svg" width="760" height="640" loading="lazy" alt="Map of Yas Marina with every RL crash from the final evaluation. All 78 crashes fall at three corners: corner A, 31 crashes from 9 of the 10 trained agents; corner B, 19 crashes from 4 agents; corner C, 28 crashes from 8 agents. Follow-the-Gap and Pure Pursuit did not crash.">
+      </figure>
+      <ul class="points">
+        <li><strong>Too fast into the corner.</strong> The habit that wins time elsewhere is what crashes it here. In the replay at the top of the page, TD3 reaches the hairpin at 7.5 m/s, where Follow-the-Gap has already slowed to 5.0 m/s.</li>
+        <li><strong>Same corners, nearly every agent.</strong> All 78 crashes happened at three corners, and 9 of the 10 trained agents crashed at the first one. They are Yas Marina's tightest, with centreline radii of about 0.92, 0.79 and 0.75 m. The tightest corner in all 15 training tracks is about 0.79 m.</li>
+        <li><strong>Validation couldn't catch it.</strong> The validation tracks' tightest corners are gentler (0.90 and 1.17 m), and every selected checkpoint completed all of its validation laps.</li>
+        <li><strong>The lesson:</strong> in this setup, deep RL learns fast racing behaviour but does not reliably extrapolate to corner geometry outside its training distribution. A validation set that covers the hardest geometry is the obvious next step.</li>
+      </ul>
+    </section>
+
+    <section class="wrap section prose">
+      <h2>Method</h2>
+      <figure class="chart">
+        <img class="img-dark" src="assets/f1tenth/lidar-dark.svg" width="760" height="440" loading="lazy" alt="Two panels showing one LiDAR frame from the car's point of view, 7 metres before the Yas Marina hairpin. Left: 1,080 raw beams over 270 degrees, reaching the walls of a narrow corridor. Right: the same scan pooled into 108 sectors, each the nearest reading, capped at 10 metres; this is all the policy sees of the track.">
+        <img class="img-light" src="assets/f1tenth/lidar-light.svg" width="760" height="440" loading="lazy" alt="Two panels showing one LiDAR frame from the car's point of view, 7 metres before the Yas Marina hairpin. Left: 1,080 raw beams over 270 degrees, reaching the walls of a narrow corridor. Right: the same scan pooled into 108 sectors, each the nearest reading, capped at 10 metres; this is all the policy sees of the track.">
+        <figcaption>Taken from TD3's crash lap, 7 m before the hairpin, still at 8.0 m/s. Anything beyond 10 m looks the same to the policy, so at 8 m/s a wall straight ahead gives at most 1.25 s of warning. Follow-the-Gap works from exactly this input and still brakes in time.</figcaption>
+      </figure>
+      <ul class="points">
+        <li><strong>Observation:</strong> a 1,080-beam LiDAR scan min-pooled to 108 sectors, plus speed, yaw rate and the last two actions. No map and no pose.</li>
+        <li><strong>Actions:</strong> steering within the vehicle's real ±0.419 rad limit and a target speed of 1–8 m/s, at 20 Hz.</li>
+        <li><strong>Reward:</strong> signed progress along the centre line, a small penalty on steering changes, and −10 for a crash. Time limits truncate the episode instead of terminating it, so the value estimate isn't cut off.</li>
+        <li><strong>Agents:</strong> TD3 and SAC from Stable-Baselines3 with identical networks and shared hyperparameters, 5 training seeds each.</li>
+        <li><strong>Baselines:</strong> Follow-the-Gap sees exactly the RL observation, so it is the like-for-like comparison. Pure Pursuit gets the true pose and a racing line, as a reference for map-based control. Both were tuned with equal 128-configuration budgets.</li>
+        <li><strong>Protocol:</strong> train on 15 tracks, tune baselines and select checkpoints on 2 validation tracks, and run the final evaluation once on 4 held-out test tracks. Every controller starts from the same 10 poses per track, so comparisons are paired. Results come with stratified bootstrap 95% confidence intervals and the probability of improvement.</li>
+      </ul>
+    </section>
+
+    <section class="wrap section prose" id="v1">
+      <h2>What was wrong with v1</h2>
+      <p>
+        The original thesis concluded that TD3 and SAC set the fastest lap on every circuit.
+        A later review of my own code found that this wasn't supported:
+      </p>
+      <ul class="points">
+        <li><strong>A mislabelled checkpoint.</strong> The evaluation compared two SAC checkpoints, one of them labelled "TD3".</li>
+        <li><strong>No statistics.</strong> Each number was a single deterministic lap from one training seed.</li>
+        <li><strong>No held-out data.</strong> The agents were tested on the tracks they were trained on.</li>
+        <li><strong>Reward and termination bugs.</strong> The reward paid for distance moved in any direction, and time limits were treated as terminal states.</li>
+        <li><strong>Deployment that didn't work.</strong> The ROS 2 code could not run.</li>
+      </ul>
+      <p>
+        v2 is a rewrite that fixes each of these structurally, with a test for every fix, about 150 tests in all.
+        Every design decision is written up, with the alternatives rejected.
+        One of those decisions corrects a statistic after the results came in. The pooled interquartile mean I had chosen in advance dropped the worst 25% of runs, which happened to be exactly the five Yas Marina runs, so the headline showed 98% completion for the RL agents.
+        I replaced it with the mean of per-track means and disclosed the change. The corrected headline is <em>less</em> favourable to RL.
+      </p>
       <div class="report-card">
         <div class="report-meta">
           <p class="report-kicker">Project (E) 448 · BEng Electrical and Electronic Engineering · October 2025</p>
-          <h3>Off-Policy Deep Reinforcement Learning for F1Tenth Racing Control</h3>
-          <p class="report-facts">106 pages · 9 MB PDF · Supervisor: Dr L. Zhang</p>
+          <h3>The original thesis: Off-Policy Deep Reinforcement Learning for F1Tenth Racing Control</h3>
+          <p class="report-facts">106 pages · 9 MB PDF · Supervisor: Dr L. Zhang · Its conclusions are superseded by the rebuild above.</p>
         </div>
-        <blockquote class="excerpt">
-          This work investigates the application of off-policy deep reinforcement learning algorithms, specifically Twin Delayed Deep Deterministic Policy Gradient (TD3) and Soft Actor-Critic (SAC), for end-to-end control of F1TENTH vehicles. […]
-          Experimental results in simulation demonstrate that both TD3 and SAC slightly outperform classical baselines such as Follow-the-Gap and Pure Pursuit, achieving faster lap times and higher average speeds.
-          Among the learning-based methods, SAC exhibits slightly better sample efficiency and smoother convergence, while TD3 yielded better track performance.
-          <span class="excerpt-src">From the abstract</span>
-        </blockquote>
-        <p class="report-covers">Covers RL theory and related F1TENTH work, the simulation and vehicle model, state, action and reward design, the curriculum, network architecture, training dynamics, and trajectory, speed and steering analysis on all three circuits.</p>
         <div class="cta">
-          <a class="btn primary" href="assets/f1tenth/EthanJoule_F1TENTH_Report.pdf" target="_blank" rel="noopener">Open the PDF</a>
+          <a class="btn" href="assets/f1tenth/EthanJoule_F1TENTH_Report.pdf" target="_blank" rel="noopener">Open the PDF</a>
           <a class="btn" href="assets/f1tenth/EthanJoule_F1TENTH_Report.pdf" download>Download</a>
           <button class="btn" id="loadPdf" type="button">Preview it here</button>
         </div>
@@ -106,78 +216,15 @@
       </div>
     </section>
 
-    <section class="wrap section prose lede">
-      <h2>The problem</h2>
-      <p>
-        F1TENTH cars are 1:10-scale autonomous racers: fast, twitchy, and seeing the world only through an onboard LiDAR.
-        Classical controllers handle them well but rely on hand-tuning, a known centreline or racing line, and conservative margins.
-        I wanted to know whether an agent that learns purely from experience could drive faster, without being told where the racing line is.
-      </p>
-    </section>
-
-    <section class="wrap section prose">
-      <h2>Approach</h2>
-      <ul class="points">
-        <li><strong>Observations:</strong> a LiDAR scan (1,080 beams downsampled to 720) plus vehicle dynamics (forward speed, yaw rate, heading relative to the track) and the last two actions, 728 inputs in total.</li>
-        <li><strong>Actions:</strong> continuous steering (±0.8 rad) and speed (1–8 m/s), squashed with tanh and scaled, identically for both algorithms.</li>
-        <li><strong>Reward:</strong> dominated by distance travelled, with small terms for heading alignment and penalties for sideways drift and jerky control. A crash ends the episode with a penalty.</li>
-        <li><strong>Curriculum:</strong> a mastery-based curriculum across three circuits, Brands Hatch (beginner), Spielberg (intermediate) and Nürburgring (advanced), unlocking harder tracks as performance improves.</li>
-        <li><strong>Network:</strong> a 4-layer 1D-convolutional encoder compresses the LiDAR scan to 512 features, a small MLP encodes dynamics and action history, and the two are fused before the actor and critic heads.</li>
-        <li><strong>Baselines:</strong> Pure Pursuit, tracking a reference path, and Follow-the-Gap, a reactive LiDAR controller, both tuned for high-speed driving.</li>
-      </ul>
-    </section>
-
-    <section class="wrap section prose">
-      <h2>Training</h2>
-      <p>
-        Both agents trained for about 3 million steps on the three-circuit curriculum.
-        Early on, TD3 crashed within 45–100 steps of every episode; after about 300 episodes it learned to stay on track, and most later episodes ran to the full 4,000-step cap.
-        Four signals from TensorBoard show how each agent got there:
-      </p>
-      <figure class="chart">
-        <img class="img-dark" src="assets/f1tenth/training-dark.svg" width="760" height="592" loading="lazy"
-             alt="Four training charts comparing TD3 and SAC over about 3 million steps. Reward per step rises to about 0.72 for both. Critic TD error falls from early peaks to about 0.2. Critic Q-value estimates settle near 68. Speed exploration falls from about 2 to 3 metres per second to about 0.7.">
-        <img class="img-light" src="assets/f1tenth/training-light.svg" width="760" height="592" loading="lazy"
-             alt="Four training charts comparing TD3 and SAC over about 3 million steps. Reward per step rises to about 0.72 for both. Critic TD error falls from early peaks to about 0.2. Critic Q-value estimates settle near 68. Speed exploration falls from about 2 to 3 metres per second to about 0.7.">
-        <figcaption>Recovered from the TensorBoard exports in the repo. Each curve is the 50-point moving average; bands show the raw spread.</figcaption>
-      </figure>
-      <ul class="points">
-        <li><strong>Reward:</strong> both agents converge to about 0.72 reward per step, so the final policies are equally good at making progress around the track.</li>
-        <li><strong>Critic accuracy:</strong> TD error falls from early peaks of 0.99 (TD3) and 0.84 (SAC) to about 0.18 for both, and critic gradient norms shrink from peaks of 233 and 354 to 11 and 19. The value functions stabilised rather than diverging.</li>
-        <li><strong>Value estimates:</strong> SAC's Q-values climb much faster at the start, then both settle near 68, matching the report's finding that SAC converged faster and more smoothly.</li>
-        <li><strong>Exploration:</strong> the spread of commanded speeds shrinks from about 3 m/s to about 0.7 m/s, while the mean speed ends at 7.9 m/s against the 8 m/s cap. Both agents learned to drive near the limit and committed to it.</li>
-      </ul>
-    </section>
-
-    <section class="wrap section prose">
-      <h2>Results</h2>
-      <figure class="chart">
-        <img class="img-dark" src="assets/f1tenth/lap-gap-dark.svg" width="760" height="330" loading="lazy"
-             alt="Bar chart of lap time gap to the fastest controller per track. Brands Hatch: SAC fastest at 47.84 s, TD3 +0.2%, Pure Pursuit +1.1%, Follow-the-Gap +4.4%. Spielberg: TD3 fastest at 46.12 s, SAC +0.4%, Pure Pursuit +0.9%, Follow-the-Gap +5.1%. Nürburgring: TD3 fastest at 59.98 s, SAC +0.8%, Pure Pursuit +2.1%, Follow-the-Gap +5.6%.">
-        <img class="img-light" src="assets/f1tenth/lap-gap-light.svg" width="760" height="330" loading="lazy"
-             alt="Bar chart of lap time gap to the fastest controller per track. Brands Hatch: SAC fastest at 47.84 s, TD3 +0.2%, Pure Pursuit +1.1%, Follow-the-Gap +4.4%. Spielberg: TD3 fastest at 46.12 s, SAC +0.4%, Pure Pursuit +0.9%, Follow-the-Gap +5.1%. Nürburgring: TD3 fastest at 59.98 s, SAC +0.8%, Pure Pursuit +2.1%, Follow-the-Gap +5.6%.">
-      </figure>
-      <p>
-        A deep RL agent set the fastest lap on every circuit: SAC on Brands Hatch, TD3 on Spielberg and Nürburgring.
-        The margin over Pure Pursuit is small, 0.9–2.1%, and larger over Follow-the-Gap, 4.4–5.6%.
-        Every controller completed every lap with zero collisions.
-      </p>
-      <p>
-        The trajectories show why. The RL agents take aggressive racing lines with late apexes and carry more speed through corners.
-        The classical controllers are smoother and more cautious, and the RL agents' weakness is visible too: they weave on the straights.
-      </p>
-    </section>
-
     <section class="wrap section prose">
       <h2>Limitations</h2>
       <ul class="points">
-        <li><strong>Simulation only.</strong> The stack targets ROS 2 for deployment, but these results are from the F1TENTH simulator, not the physical car.</li>
-        <li><strong>Evaluated on the training circuits.</strong> Generalisation to unseen tracks, obstacles, latency or sensor noise isn't tested yet.</li>
-        <li><strong>Small margins, single laps.</strong> Each figure is one deterministic evaluation lap, and the gap over Pure Pursuit is a few tenths of a second.</li>
-        <li><strong>Steering oscillation.</strong> The agents weave on straights. An action-rate penalty or smoothing filter should help without costing pace.</li>
+        <li><strong>One hard track.</strong> There are only 4 test tracks, and only Yas Marina is hard, so the conclusion about tight corners rests on a single track.</li>
+        <li><strong>Simulation only.</strong> One vehicle model, one speed controller, and a simulator that is deterministic apart from LiDAR noise. Hardware deployment is out of scope for now.</li>
+        <li><strong>Ten starts per track.</strong> Enough to separate 12% from 100%, but not to resolve small lap-time differences on the easier tracks.</li>
       </ul>
       <ul class="tags">
-        <li>Python</li><li>PyTorch</li><li>TD3</li><li>SAC</li><li>Gymnasium</li><li>F1TENTH Gym</li><li>ROS 2</li><li>TensorBoard</li><li>Docker</li>
+        <li>Python</li><li>PyTorch</li><li>Stable-Baselines3</li><li>TD3</li><li>SAC</li><li>Gymnasium</li><li>F1TENTH Gym</li><li>pytest</li><li>uv</li>
       </ul>
     </section>
     <section id="plate" class="wrap section plate-section">

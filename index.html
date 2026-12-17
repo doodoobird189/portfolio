@@ -195,17 +195,16 @@
           <!-- When race footage exists, replace this image with:
                <video src="assets/f1tenth/race.mp4" poster="assets/f1tenth/poster.jpg" autoplay muted loop playsinline></video> -->
           <a class="card-media media-sim" href="f1tenth.html" aria-label="Read the F1TENTH case study">
-            <img class="img-dark" src="assets/f1tenth/sim-spielberg-dark.gif" alt="" loading="lazy">
-            <img class="img-light" src="assets/f1tenth/sim-spielberg-light.gif" alt="" loading="lazy">
+            <img class="img-dark" src="assets/f1tenth/replay-yas-dark.gif" alt="" loading="lazy">
+            <img class="img-light" src="assets/f1tenth/replay-yas-light.gif" alt="" loading="lazy">
           </a>
-          <p class="card-kicker">Final-year engineering project</p>
+          <p class="card-kicker">Final-year project, audited and rebuilt</p>
           <h3 style="view-transition-name: t-f1tenth"><a class="card-title-link" href="f1tenth.html">Autonomous Racing with Deep RL</a></h3>
-          <p>Trained TD3 and SAC agents to race an autonomous F1TENTH car from LiDAR data, then benchmarked them against classical control methods.</p>
-          <p class="metric"><strong>Fastest lap on every track</strong>, 1–6% quicker than Pure Pursuit and Follow-the-Gap, with <strong>zero crashes</strong>.</p>
-          <ul class="tags"><li>PyTorch</li><li>ROS2</li><li>Gymnasium</li><li>Docker</li></ul>
+          <p>Audited my final-year project and rebuilt it as a proper benchmark: TD3 and SAC agents race an F1TENTH car from LiDAR against tuned classical controllers, on tracks they have never seen, over 5 seeds.</p>
+          <p class="metric">RL was <strong>up to 1.7% faster</strong> on familiar corners, but finished <strong>only 12–28% of laps</strong> on tighter ones. The classical controller won overall.</p>
+          <ul class="tags"><li>PyTorch</li><li>Stable-Baselines3</li><li>Gymnasium</li></ul>
           <div class="links">
             <a href="f1tenth.html">Case study →</a>
-            <a href="assets/f1tenth/EthanJoule_F1TENTH_Report.pdf" target="_blank" rel="noopener">Report (PDF) →</a>
             <a href="https://github.com/doodoobird189/F1Tenth" target="_blank" rel="noopener">Code →</a>
           </div>
         </article>
