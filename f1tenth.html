@@ -121,6 +121,11 @@
         TD3 posts the fastest mean lap on all three, 0.3–1.7% ahead of the tuned Follow-the-Gap, and both RL agents are 6–11% faster than Pure Pursuit.
         On Yas Marina they fail: TD3 completes 12% of laps and SAC 28%, while both classical controllers complete every lap on every track.
       </p>
+      <figure class="shot shot-sim">
+        <img class="img-dark" src="assets/f1tenth/lap-spielberg-dark.gif" width="800" height="450" loading="lazy" alt="Animation of TD3 and SAC driving a full lap of Spielberg together from the same start, at four times speed. They run almost on top of each other all the way round and finish 0.09 seconds apart: TD3 in 44.23 seconds, SAC in 44.32.">
+        <img class="img-light" src="assets/f1tenth/lap-spielberg-light.gif" width="800" height="450" loading="lazy" alt="Animation of TD3 and SAC driving a full lap of Spielberg together from the same start, at four times speed. They run almost on top of each other all the way round and finish 0.09 seconds apart: TD3 in 44.23 seconds, SAC in 44.32.">
+        <figcaption>A full lap of Spielberg, a test track neither agent trained on, at 4× speed. TD3 (44.23 s) and SAC (44.32 s) start together and are never more than 2.3 m apart: two different algorithms learned almost the same driving. Seed 1 of each, the seed whose average lap here is closest to its algorithm's average. Both are replays of episodes from the final evaluation.</figcaption>
+      </figure>
       <div class="table-wrap">
         <table class="data">
           <thead>
