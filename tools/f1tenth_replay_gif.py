@@ -22,17 +22,29 @@ ap.add_argument("--rl-label", default="TD3 · seed 1")
 ap.add_argument("--base-label", default="Follow-the-Gap (tuned)")
 ap.add_argument("--title", default="Yas Marina · same start, same sensor noise")
 ap.add_argument("--extra", type=float, default=2.5, help="seconds to keep going after the RL crash")
+ap.add_argument("--rotate", type=float, default=-90.0, help="degrees; -90 lays Yas Marina landscape")
+ap.add_argument("--crash-label", default="TD3 crashes at corner A")
 args = ap.parse_args()
 
-rl, bl = np.load(args.rl), np.load(args.baseline)
+rl, bl = dict(np.load(args.rl)), dict(np.load(args.baseline))
+ROT = np.radians(args.rotate)  # the simulator has no "north"; rotate so the track fits a 16:9 frame
+
+
+def rotate(x, y):
+    return x * np.cos(ROT) - y * np.sin(ROT), x * np.sin(ROT) + y * np.cos(ROT)
+
+
+for arr in (rl, bl):
+    arr["x"], arr["y"] = rotate(arr["x"], arr["y"])
+    arr["yaw"] = arr["yaw"] + ROT
 T = {"dark": dict(bg=(25, 23, 36), surface=(42, 39, 63), edge=(82, 79, 103), text=(224, 222, 244), muted=(144, 140, 170),
                   rl=(196, 167, 231), base=(156, 207, 216), crash=(235, 111, 146)),
      "light": dict(bg=(250, 244, 237), surface=(242, 233, 225), edge=(206, 202, 205), text=(87, 82, 121), muted=(121, 117, 147),
                    rl=(144, 122, 169), base=(40, 105, 131), crash=(180, 99, 122))}[args.theme]
 
-W, H, SS = 800, 500, 2
+W, H, SS = 800, 450, 2  # 16:9, the home-page card's aspect ratio
 c = np.loadtxt(args.centerline, delimiter=",", comments="#")
-xy, wr, wl = c[:, :2], c[:, 2], c[:, 3]
+xy, wr, wl = np.column_stack(rotate(c[:, 0], c[:, 1])), c[:, 2], c[:, 3]
 t = np.gradient(np.vstack([xy, xy[:1]]), axis=0)[:-1]; t /= np.linalg.norm(t, axis=1, keepdims=True)
 n = np.stack([-t[:, 1], t[:, 0]], 1)
 left, right = xy + n * wl[:, None], xy - n * wr[:, None]
@@ -40,16 +52,16 @@ left, right = xy + n * wl[:, None], xy - n * wr[:, None]
 crashed = str(rl["outcome"]) == "crashed"
 t_end = float(rl["t"][-1]) + (args.extra if crashed else 0.0)
 k_bl = int(np.searchsorted(bl["t"], t_end))
-# Camera: frame everything both cars cover in the clip, with a margin.
-pts = np.vstack([np.column_stack([rl["x"], rl["y"]]), np.column_stack([bl["x"][:k_bl + 1], bl["y"][:k_bl + 1]])])
-lo, hi = pts.min(0) - 7, pts.max(0) + 7
-top_pad = 50
-s = min(W / (hi[0] - lo[0]), (H - top_pad - 20) / (hi[1] - lo[1]))
+# Camera: the whole track, so nothing runs off the frame.
+pts = np.vstack([left, right])
+lo, hi = pts.min(0) - 3, pts.max(0) + 3
+top_pad, bottom_pad = 66, 26
+s = min((W - 32) / (hi[0] - lo[0]), (H - top_pad - bottom_pad) / (hi[1] - lo[1]))
 cx0, cy0 = (lo + hi) / 2
 
 
 def px(x, y):
-    return ((W / 2 + (x - cx0) * s) * SS, (top_pad + (H - top_pad - 20) / 2 - (y - cy0) * s) * SS)
+    return ((W / 2 + (x - cx0) * s) * SS, (top_pad + (H - top_pad - bottom_pad) / 2 - (y - cy0) * s) * SS)
 
 
 font_dir = Path.home() / ".local/share/fonts/JetBrainsMonoNerdFont"
@@ -60,7 +72,7 @@ def font(style, size):
     return ImageFont.truetype(str(f if f.exists() else "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"), size)
 
 
-f_lab, f_hud, f_small, f_big = font("SemiBold", 15 * SS), font("Regular", 13 * SS), font("Regular", 11 * SS), font("SemiBold", 14 * SS)
+f_lab, f_hud, f_small, f_big = font("SemiBold", 19 * SS), font("Regular", 16 * SS), font("Regular", 12 * SS), font("SemiBold", 17 * SS)
 
 base = Image.new("RGB", (W * SS, H * SS), T["bg"])
 bd = ImageDraw.Draw(base)
@@ -85,7 +97,7 @@ def car(im, x, y, th, col, glow_col):
     gd.ellipse([cx - 14 * SS, cy - 14 * SS, cx + 14 * SS, cy + 14 * SS], fill=glow_col + (glow_alpha,))
     im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(6 * SS)))
     d = ImageDraw.Draw(im)
-    L, Wd = 13 * SS, 7 * SS
+    L, Wd = 16 * SS, 9 * SS
     ca, sa = np.cos(th), np.sin(th)
     d.polygon([(cx + L * ca, cy - L * sa), (cx - 0.6 * L * ca - Wd * sa, cy + 0.6 * L * sa - Wd * ca),
                (cx - 0.6 * L * ca + Wd * sa, cy + 0.6 * L * sa + Wd * ca)], fill=col)
@@ -122,17 +134,21 @@ for k in range(0, k_bl + 1, STEP):
         for a in (45, 135):
             r = 9 * SS; ca, sa = np.cos(np.radians(a)), np.sin(np.radians(a))
             d.line([(cx - r * ca, cy - r * sa), (cx + r * ca, cy + r * sa)], fill=T["crash"], width=4 * SS)
-        d.text((cx + 14 * SS, cy - 8 * SS), f"TD3 crashed · {rl['t'][-1]:.1f} s", font=f_big, fill=T["crash"])
+        label = f"{args.crash_label} · {rl['t'][-1]:.1f} s"
+        tw = d.textlength(label, font=f_big)
+        tx = cx + 16 * SS if cx + 16 * SS + tw < (W - 12) * SS else cx - 16 * SS - tw
+        d.text((tx, cy - 10 * SS), label, font=f_big, fill=T["crash"])
     else:
         im = car(im, rl["x"][kr], rl["y"][kr], rl["yaw"][kr], T["rl"], T["rl"])
     d = ImageDraw.Draw(im)
     # Legend + HUD
-    ly = 40 * SS
+    lx, ly = 18 * SS, 40 * SS
     for lab, col, sp in ((args.rl_label, T["rl"], None if rl_done else rl["speed"][kr]), (args.base_label, T["base"], bl["speed"][min(k, len(bl["t"]) - 1)])):
-        d.ellipse([18 * SS, ly + 4 * SS, 28 * SS, ly + 14 * SS], fill=col)
-        d.text((36 * SS, ly), lab + ("" if sp is None else f"   {sp:4.1f} m/s"), font=f_hud, fill=T["text"])
-        ly += 20 * SS
-    d.text((W * SS - 18 * SS, 16 * SS), f"t {tk:5.1f} s · 2x", font=f_hud, fill=T["muted"], anchor="ra")
+        d.ellipse([lx, ly + 5 * SS, lx + 11 * SS, ly + 16 * SS], fill=col)
+        text = lab + (" · crashed" if sp is None else f"  {sp:3.1f} m/s")
+        d.text((lx + 18 * SS, ly), text, font=f_hud, fill=T["text"])
+        lx += 18 * SS + d.textlength(text, font=f_hud) + 28 * SS
+    d.text((W * SS - 18 * SS, 16 * SS), f"t {tk:4.1f} s · 2×", font=f_hud, fill=T["muted"], anchor="ra")
     frames.append(im.convert("RGB").resize((W, H), Image.LANCZOS))
 
 sample = [frames[i] for i in np.linspace(0, len(frames) - 1, 12).astype(int)]

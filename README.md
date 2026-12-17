@@ -59,6 +59,7 @@ Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé
     ├── f1tenth_replay_gif.py # two-car replay GIF from F1Tenth's scripts/record_laps.py replays
     ├── f1tenth_lidar.py      # 'what the agent sees': one LiDAR frame, raw and pooled
     ├── f1tenth_telemetry.py  # speed trace and time gap for two replayed laps
+    ├── f1tenth_network.py    # policy and critic architecture, from the trained runs' configs
     ├── f1tenth_sim_run.py    # runs v1's Pure Pursuit headless (needs the repo's v1-thesis tag)
     ├── f1tenth_sim_gif.py    # renders that lap as the Rosé Pine simulation GIF
     ├── f1tenth_card.py       # (older) Rosé Pine redraw of the TD3 trajectory plot
