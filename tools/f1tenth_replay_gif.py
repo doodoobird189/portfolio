@@ -37,7 +37,12 @@ args = ap.parse_args()
 T = {"dark": dict(bg=(25, 23, 36), surface=(42, 39, 63), edge=(82, 79, 103), text=(224, 222, 244), muted=(144, 140, 170),
                   rl=(196, 167, 231), base=(156, 207, 216), alt=(246, 193, 119), crash=(235, 111, 146)),
      "light": dict(bg=(250, 244, 237), surface=(242, 233, 225), edge=(206, 202, 205), text=(87, 82, 121), muted=(121, 117, 147),
-                   rl=(144, 122, 169), base=(40, 105, 131), alt=(234, 157, 52), crash=(180, 99, 122))}[args.theme]
+                   rl=(144, 122, 169), base=(40, 105, 131), alt=(234, 157, 52), crash=(180, 99, 122)),
+     # Kanagawa, for the GitHub profile: TD3 crystal blue, Follow-the-Gap carp gold, SAC sakura, crash seal red
+     "kanagawa-dark": dict(bg=(31, 31, 40), surface=(42, 42, 55), edge=(84, 84, 109), text=(220, 215, 186), muted=(114, 113, 105),
+                           rl=(126, 156, 216), base=(230, 195, 132), alt=(210, 126, 153), crash=(195, 64, 67)),
+     "kanagawa-light": dict(bg=(242, 236, 188), surface=(229, 221, 176), edge=(201, 195, 160), text=(67, 67, 108), muted=(113, 110, 97),
+                            rl=(77, 105, 155), base=(222, 152, 0), alt=(179, 91, 121), crash=(200, 64, 83))}[args.theme]
 W, H, SS = 800, 450, 2  # 16:9, the home-page card's aspect ratio
 DT = 0.05  # decision period of the recordings (20 Hz)
 
@@ -119,7 +124,7 @@ sector_angles = (-FOV / 2 + np.arange(NB) * FOV / (NB - 1)).reshape(blocks, -1).
 def draw_car(im, x, y, th, col):
     cx, cy = px(x, y)
     g = Image.new("RGBA", im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
-    glow_alpha = 120 if args.theme == "dark" else 45  # a strong glow reads as a smudge on a light page
+    glow_alpha = 45 if args.theme.endswith("light") else 120  # a strong glow reads as a smudge on a light page
     gd.ellipse([cx - 14 * SS, cy - 14 * SS, cx + 14 * SS, cy + 14 * SS], fill=col + (glow_alpha,))
     im = Image.alpha_composite(im, g.filter(ImageFilter.GaussianBlur(6 * SS)))
     d = ImageDraw.Draw(im)
