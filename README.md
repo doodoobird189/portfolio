@@ -20,14 +20,13 @@ Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé
 - **Hero terminal.** A typed intro, then a working prompt: `help`, `projects`, `open <project>`, `cv`, `neofetch`, `theme`, `season`, and a few hidden ones.
 - **Living background.** A flow-field painting behind the hero, a dot grid that lights up around the cursor, film grain, seasonal drifting petals (southern-hemisphere seasons) and a pine-forest horizon with stars, a moon, fireflies or a sun depending on the sky.
 - **Line art.** A rose beside the hero, a vine that grows down the experience timeline as you scroll, and a pine branch by the contact section, all drawn in stroke by stroke.
-- **Plates I–IV.** One generative artwork per project, drawn from that project's own data, shown on each case study and in a gallery on the home page.
 - **Motion-aware.** Reduced-motion settings are respected throughout: animations stop and the hero becomes a still painting.
 
 ## Pages
 
 | File | Page |
 |---|---|
-| `index.html` | Home: terminal intro, education, experience, projects, plates gallery, skills, contact |
+| `index.html` | Home: terminal intro, education, experience, projects, skills, contact |
 | `f1tenth.html` | Case study: deep RL vs classical control on unseen tracks (the rebuilt project), with the original thesis |
 | `recommender.html` | Case study: hybrid movie recommender |
 | `research-agent.html` | Case study: multi-agent research assistant |
@@ -39,20 +38,16 @@ Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé
 ```
 ├── index.html, *.html        # pages
 ├── 404.html                  # not-found page (absolute paths, works at any depth)
-├── style.css                 # Rosé Pine Dawn / Moon / Main, layout, garden and plate styles
+├── style.css                 # Rosé Pine Dawn / Moon / Main, layout and garden styles
 ├── script.js                 # theme, hero terminal, scroll reveal, contents sidebar, dot field, matrix rain
-├── garden.js                 # horizon, petals, flow field, plates loader
+├── garden.js                 # horizon, petals, flow field
 ├── EthanJoule_CV.pdf         # downloadable CV
 ├── assets/
 │   ├── og-image.png          # home link preview
-│   ├── og-<project>.png      # case-study link previews, made from the plates
-│   ├── art/                  # plates I–IV (SVG, coloured by the page's theme when inlined)
 │   ├── f1tenth/              # thesis PDF, simulation GIFs, completion chart, track maps
 │   ├── recommender/          # app screenshot, evaluation charts
 │   └── wumpus/               # report PDF, tracker animation, accuracy charts
 └── tools/
-    ├── plates.py             # generates plates I–IV from the project repos' data
-    ├── og_plates.py          # builds the case-study link-preview pages from the plates
     ├── og-image.html         # source of the home link preview
     ├── f1tenth_chart.py      # F1TENTH completion-rate chart, read from the repo's episodes.jsonl
     ├── f1tenth_tracks.py     # F1TENTH track gallery and Yas Marina crash map, from the repo's tracks and episodes

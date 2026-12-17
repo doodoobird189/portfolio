@@ -84,7 +84,7 @@
       ['open <project>', 'read a case study, e.g. open f1tenth'],
       ['cv', 'open my CV (PDF)'],
       ['contact', 'email, LinkedIn, GitHub'],
-      ['education', 'jump to a section (also experience, plates, skills)'],
+      ['education', 'jump to a section (also experience, skills)'],
       ['theme', 'dawn, moon, main or auto (by your clock)'],
       ['neofetch', 'system info, Rosé Pine edition'],
       ['clear', 'clear the terminal']
@@ -127,7 +127,7 @@
       exit: function () { return 'There is no exit. Only <span class="k">contact</span>.'; },
       rm: function () { return '<span class="err">Nice try.</span>'; }
     };
-    ['experience', 'projects-section', 'skills', 'education', 'plates'].forEach(function (id) {
+    ['experience', 'projects-section', 'skills', 'education'].forEach(function (id) {
       if (id === 'projects-section') return;
       COMMANDS[id] = function () { jump(id); return 'Scrolling to ' + id + '…'; };
     });
@@ -212,7 +212,7 @@
       while (out.children.length > 16) out.removeChild(out.firstChild);
       out.scrollTop = out.scrollHeight;
     }
-    var NAMES = ['help', 'whoami', 'projects', 'open ', 'cv', 'contact', 'education', 'experience', 'skills', 'plates', 'theme', 'season', 'neofetch', 'clear', 'github', 'linkedin', 'email'];
+    var NAMES = ['help', 'whoami', 'projects', 'open ', 'cv', 'contact', 'education', 'experience', 'skills', 'theme', 'season', 'neofetch', 'clear', 'github', 'linkedin', 'email'];
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { run(input.value); input.value = ''; e.preventDefault(); }
       else if (e.key === 'ArrowUp') { if (hpos > 0) input.value = history[--hpos]; e.preventDefault(); }
@@ -390,7 +390,7 @@
     px = e.clientX; py = e.clientY;
     // Over text, the glow steps back so it never competes with what you're reading.
     var t = e.target;
-    var overText = t && t.closest && t.closest('p, li, h1, h2, h3, a, figcaption, td, th, blockquote, .toc, .term, .tags, .skills, .card, .plate-frame');
+    var overText = t && t.closest && t.closest('p, li, h1, h2, h3, a, figcaption, td, th, blockquote, .toc, .term, .tags, .skills, .card');
     target = overText ? 0.3 : 1; kick();
   }, { passive: true });
   document.addEventListener('pointerleave', function () { target = 0; kick(); });

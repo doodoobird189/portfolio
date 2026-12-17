@@ -36,25 +36,6 @@
     }
   }
 
-  // ---------- Plates: inline each artwork so it takes the page's Rosé Pine colours ----------
-  document.querySelectorAll('.plate[data-art]').forEach(function (fig) {
-    var frame = fig.querySelector('.plate-frame');
-    fetch(fig.getAttribute('data-art')).then(function (r) { return r.ok ? r.text() : ''; }).then(function (svg) {
-      if (!svg) return;
-      frame.innerHTML = svg;
-      var brush = frame.querySelector('.brush');
-      if (brush) brush.setAttribute('pathLength', '1');
-      if (reduced || !('IntersectionObserver' in window)) return;
-      fig.classList.add('ready');
-      var io = new IntersectionObserver(function (e) {
-        if (!e[0].isIntersecting) return;
-        requestAnimationFrame(function () { requestAnimationFrame(function () { fig.classList.add('drawn'); }); });
-        io.disconnect();
-      }, { threshold: 0.3 });
-      io.observe(fig);
-    }).catch(function () {});
-  });
-
   // ---------- Shooting stars: night sky only, now and then ----------
   if (!reduced && hz) {
     var svgEl = hz.querySelector('.horizon-svg'), skyG = hz.querySelector('.hz-sky');
