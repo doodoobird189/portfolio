@@ -26,6 +26,15 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
+  // ---- Mobile nav: fade the edge only when the links overflow ----
+  var navLinks = document.querySelector('.nav-links');
+  function markNavOverflow() {
+    if (navLinks) navLinks.classList.toggle('is-scrollable', navLinks.scrollWidth > navLinks.clientWidth + 1);
+  }
+  markNavOverflow();
+  window.addEventListener('resize', markNavOverflow, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(markNavOverflow);
+
   // ---- Downloads ----
   // The host redirects files to a CDN on another origin, and browsers ignore the download
   // attribute across origins (the PDF would just open). So fetch the file and save it from a

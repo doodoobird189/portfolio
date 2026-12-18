@@ -61,7 +61,7 @@
       <p class="eyebrow">Case study · LLM agents</p>
       <h1 class="name" style="view-transition-name: t-research">Multi-Agent Research Assistant</h1>
       <p class="lead">
-        Ask a research question and get back a Markdown report in which every claim has been checked against independent sources and traced to a URL.
+        Ask a research question and get back a Markdown report in which every claim is traced to a source URL and reviewed by a fact-checking agent.
         Four specialised agents plan, research in parallel, fact-check and write, with typed handoffs between them.
       </p>
       <div class="cta">
@@ -182,7 +182,7 @@
     """</span>
     <span class="tk-kw">try</span>:
         response = <span class="tk-kw">await</span> client.<span class="tk-fn">get</span>(url, follow_redirects=<span class="tk-num">True</span>, timeout=<span class="tk-num">20</span>)
-    <span class="tk-kw">except</span> httpx.HTTPError, httpx.InvalidURL:
+    <span class="tk-kw">except</span> (httpx.HTTPError, httpx.InvalidURL):
         <span class="tk-kw">return</span> <span class="tk-num">False</span>
     <span class="tk-kw">return</span> response.status_code <span class="tk-kw">not in</span> (<span class="tk-num">404</span>, <span class="tk-num">410</span>)</code></pre>
     </section>
@@ -209,7 +209,7 @@
             <tr>
               <td><a href="https://github.com/doodoobird189/research-agent/tree/main/examples/solid-state-batteries" target="_blank" rel="noopener">Solid-state batteries vs lithium-ion</a> for EVs</td>
               <td class="num">14</td><td class="num">10</td><td class="num">31</td>
-              <td>12 supported, 2 partially, 1 contradiction flagged</td>
+              <td>12 supported, 2 partially; 1 contradiction between findings flagged</td>
             </tr>
           </tbody>
         </table>

@@ -155,11 +155,10 @@
 
     <section class="wrap section prose">
       <h2>Inference and learning</h2>
-      <p>Because the chain is a tree, the junction tree algorithm gives exact answers. I implemented and compared three estimators in C++ with Stellenbosch's emdw PGM library:</p>
+      <p>Because the chain is a tree, the junction tree algorithm gives exact answers; on a chain like this it is the forward–backward algorithm. I implemented and compared two estimators in C++ with Stellenbosch's emdw PGM library, each reporting the most probable cell at every step:</p>
       <ul class="points">
         <li><strong>Forward filtering:</strong> uses only past and current detections, so it could run in real time.</li>
         <li><strong>Belief propagation (smoothing):</strong> uses every frame, past and future, to estimate each position.</li>
-        <li><strong>MAP estimate:</strong> the most probable cell from the smoothed beliefs at each step, which here always matched belief propagation.</li>
       </ul>
       <p>
         For datasets 3 and 5 the sensor parameters were unknown, so I learned them with expectation–maximisation: run belief propagation, update p<sub>w</sub> and p<sub>c</sub> in closed form, repeat.
@@ -186,7 +185,7 @@
       <h2>Trade-offs</h2>
       <ul class="points">
         <li><strong>No map of blocked cells.</strong> Marginalising the blocked-cell prior keeps inference exact and tractable, but it means the tracker can't say which cells are blocked. Inferring the map would mean expanding the state to cover every occupancy pattern.</li>
-        <li><strong>Per-step estimates, not one best path.</strong> The MAP estimate takes the most probable cell at each step. The single most probable trajectory (Viterbi) could differ when the beliefs have several peaks.</li>
+        <li><strong>Per-step estimates, not one best path.</strong> The tracker takes the most probable cell at each step. The single most probable trajectory (Viterbi, or max-product) could differ when the beliefs have several peaks.</li>
         <li><strong>Can't be run outside the university.</strong> The C++ code depends on emdw, a library only available to enrolled students, so the repo documents the design and includes every output and plot.</li>
       </ul>
       <ul class="tags">

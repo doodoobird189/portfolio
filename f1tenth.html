@@ -164,7 +164,7 @@
       </figure>
       <ul class="points">
         <li><strong>Too fast into the corner.</strong> The habit that wins time elsewhere is what crashes it here. In the replay at the top of the page, TD3 reaches the hairpin at 7.5 m/s, where Follow-the-Gap has already slowed to 5.0 m/s.</li>
-        <li><strong>Same corners, nearly every agent.</strong> All 78 crashes happened at three corners, and 9 of the 10 trained agents crashed at the first one. They are Yas Marina's tightest, with centreline radii of about 0.92, 0.79 and 0.75 m. The tightest corner in all 15 training tracks is about 0.79 m.</li>
+        <li><strong>Same corners, nearly every agent.</strong> All 78 crashes happened at three corners (the other 2 failed laps were timeouts), and 9 of the 10 trained agents crashed at the first one. They are Yas Marina's tightest, with centreline radii of about 0.92, 0.79 and 0.75 m. The tightest corner in all 15 training tracks is about 0.79 m.</li>
         <li><strong>Validation couldn't catch it.</strong> The validation tracks' tightest corners are gentler (0.90 and 1.17 m), and every selected checkpoint completed all of its validation laps.</li>
         <li><strong>The lesson:</strong> in this setup, deep RL learns fast racing behaviour but does not reliably extrapolate to corner geometry outside its training distribution. A validation set that covers the hardest geometry is the obvious next step.</li>
       </ul>

@@ -516,14 +516,17 @@ figure figcaption { margin-top: 10px; font: 12.5px "JetBrains Mono", monospace; 
   .nav-inner { flex-wrap: wrap; height: auto; padding-top: 10px; row-gap: 2px; }
   .nav-tools { margin-left: auto; }
   .nav-links {
-    order: 3; width: 100%; margin: 0; gap: 20px;
+    order: 3; width: 100%; margin: 0; gap: 12px;
     overflow-x: auto; white-space: nowrap; padding: 6px 0 10px;
     scrollbar-width: none;
+  }
+  /* Fade the edge only when the links really overflow (set by script.js), as a hint to scroll */
+  .nav-links.is-scrollable {
     -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
             mask-image: linear-gradient(90deg, #000 88%, transparent);
   }
   .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a { font-size: 13px; }
+  .nav-links a { font-size: 12px; }
   .skill-row { grid-template-columns: 1fr; gap: 10px; }
   .skills { padding: 4px 18px; }
   .hero { padding-top: 32px; }

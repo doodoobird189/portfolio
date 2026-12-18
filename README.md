@@ -44,7 +44,7 @@ Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé
 ├── EthanJoule_CV.pdf         # downloadable CV
 ├── assets/
 │   ├── og-image.png          # home link preview
-│   ├── f1tenth/              # thesis PDF, simulation GIFs, completion chart, track maps
+│   ├── f1tenth/              # thesis PDF, replay GIFs, charts, track maps
 │   ├── recommender/          # app screenshot, evaluation charts
 │   └── wumpus/               # report PDF, tracker animation, accuracy charts
 └── tools/
@@ -56,7 +56,7 @@ Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé
     ├── f1tenth_telemetry.py  # speed trace and time gap for two replayed laps
     ├── f1tenth_network.py    # policy and critic architecture, from the trained runs' configs
     ├── f1tenth_sim_run.py    # runs v1's Pure Pursuit headless (needs the repo's v1-thesis tag)
-    ├── f1tenth_sim_gif.py    # renders that lap as the Rosé Pine simulation GIF
+    ├── f1tenth_sim_gif.py    # renders that lap as a GIF (v1; no longer used on the site)
     ├── f1tenth_card.py       # (older) Rosé Pine redraw of the TD3 trajectory plot
     ├── wumpus_chart.py       # wumpus accuracy charts
     └── wumpus_gif.py         # animates the tracker from the wumpus-tracker repo's outputs
