@@ -2,8 +2,8 @@
 belief-propagation estimate, frame by frame, in the site's Rosé Pine palette.
 
 Usage:  python3 tools/wumpus_gif.py ~/projects/wumpus-tracker 2 [palette] [out.gif]
-        palette: rosepine (default) or rosepine-light, for the site's dark and light themes;
-                 kanagawa-dark or kanagawa-light, for the GitHub profile
+        palette: rosepine (default) or rosepine-light, for the site's dark and light themes
+                 (the GitHub profile uses the same ones)
 Writes: assets/wumpus/tracker-dataset{N}-dark.gif (or -light) unless out.gif is given
 """
 
@@ -22,8 +22,6 @@ OUT = Path(sys.argv[4]) if len(sys.argv) > 4 else (Path(__file__).resolve().pare
 PALETTES = {
     "rosepine": ("#191724", "#1f1d2e", "#2a2740", "#e0def4", "#908caa", "#eb6f92", "#9ccfd8", "#f6c177", "#c4a7e7"),
     "rosepine-light": ("#faf4ed", "#fffaf3", "#dfdad9", "#575279", "#797593", "#b4637a", "#56949f", "#ea9d34", "#907aa9"),
-    "kanagawa-dark": ("#16161D", "#1F1F28", "#2A2A37", "#DCD7BA", "#727169", "#C34043", "#7E9CD8", "#E6C384", "#98BB6C"),
-    "kanagawa-light": ("#E5DDB0", "#F2ECBC", "#D5CEA3", "#43436C", "#716E61", "#C84053", "#4D699B", "#DE9800", "#6F894E"),
 }
 BG, SURFACE, GRID, TEXT, MUTED, DETECT, TRUTH, EST, HIT = PALETTES[PALETTE]
 
