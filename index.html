@@ -48,9 +48,9 @@
     <div class="wrap nav-inner">
       <a class="brand" href="#top"><span class="brand-tilde">~/</span>ethan-joule</a>
       <nav class="nav-links">
-        <a href="#projects">Projects</a>
         <a href="#education">Education</a>
         <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -105,6 +105,89 @@
       </div>
     </section>
 
+    <!-- EDUCATION -->
+    <section id="education" class="wrap section">
+      <h2>Education</h2>
+      <article class="job edu">
+        <div class="job-head">
+          <div>
+            <h3>BEng in Electrical and Electronic Engineering</h3>
+            <p class="org edu-org"><em>Data Engineering specialisation</em> · <strong>Stellenbosch University</strong></p>
+          </div>
+          <span class="date">Completed 2026</span>
+        </div>
+        <p class="muted edu-course"><strong>Relevant coursework:</strong> Deep Learning, Probabilistic Graphical Models, Bayesian Inference, Time Series Analysis, Multivariate Statistics, Big Data Platforms, Distributed Systems, Databases &amp; Cloud Computing and Optimisation.</p>
+      </article>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="wrap section">
+      <h2>Experience</h2>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>Junior Machine Learning Engineer</h3>
+            <p class="org">Diamond Information Systems · Remote</p>
+          </div>
+          <span class="date">Jul 2026 – Present</span>
+        </div>
+        <ul>
+          <li>Building the RAG system behind an AI education platform in development for South African schools, which creates lesson plans, worksheets and exam practice for teachers and students.</li>
+          <li>Turning textbooks, curriculum documents and past exam papers into a searchable knowledge base, and tuning the search so the right textbook page is in the top five results for every test query.</li>
+          <li>Adding automated checks on the quality of AI answers, access control for exam answers, and cost tracking.</li>
+        </ul>
+        <ul class="tags">
+          <li>Python</li><li>FastAPI</li><li>OpenAI</li><li>Qdrant</li><li>LlamaParse</li><li>Docker</li><li>GitHub Actions</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>Software Developer Intern</h3>
+            <p class="org">Diamond Information Systems · Johannesburg</p>
+          </div>
+          <span class="date">Dec 2025 – Feb 2026</span>
+        </div>
+        <ul>
+          <li>Developed and maintained REST API endpoints in .NET (C#) backed by Microsoft SQL Server.</li>
+          <li>Debugged and tested APIs and collaborated through Git across backend and frontend codebases.</li>
+        </ul>
+        <ul class="tags"><li>C#</li><li>.NET</li><li>SQL Server</li><li>Git</li></ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>Teaching Assistant (Demi)</h3>
+            <p class="org">Stellenbosch University · Stellenbosch</p>
+          </div>
+          <span class="date">Aug 2025 – Nov 2025</span>
+        </div>
+        <ul>
+          <li>Ran tutorials and practicals for Computer Programming 143, a first-year BEng module in C and software design.</li>
+          <li>Marked practical tests and assignments, and helped students debug C programs and design algorithms.</li>
+        </ul>
+        <ul class="tags"><li>C</li><li>Tutoring</li><li>Assessment</li><li>Debugging</li></ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>Private Tutor: Mathematics and Physical Sciences</h3>
+            <p class="org">Self-employed · Online</p>
+          </div>
+          <span class="date">2023 – 2026</span>
+        </div>
+        <ul>
+          <li>Tutored Grade 7–12 learners online in Mathematics and Physical Sciences.</li>
+          <li>Worked freelance with no agency, taking on clients on and off over the period.</li>
+        </ul>
+        <ul class="tags"><li>Mathematics</li><li>Physical Sciences</li><li>Online teaching</li></ul>
+      </article>
+    </section>
+
     <!-- PROJECTS -->
     <section id="projects" class="wrap section">
       <h2>Projects</h2>
@@ -116,9 +199,9 @@
             <img class="img-dark" src="assets/f1tenth/replay-yas-dark.gif" alt="" loading="lazy">
             <img class="img-light" src="assets/f1tenth/replay-yas-light.gif" alt="" loading="lazy">
           </a>
-          <p class="card-kicker">Final-year project, audited and rebuilt</p>
+          <p class="card-kicker">Final-year engineering project</p>
           <h3 style="view-transition-name: t-f1tenth"><a class="card-title-link" href="f1tenth.html">Autonomous Racing with Deep RL</a></h3>
-          <p>Audited my final-year project and rebuilt it as a proper benchmark: TD3 and SAC agents race an F1TENTH car from LiDAR against tuned classical controllers, on tracks they have never seen, over 5 seeds.</p>
+          <p>Trained TD3 and SAC agents to race a simulated F1TENTH car, a 1:10-scale autonomous race car, from LiDAR alone, and compared them with two classical controllers on 4 tracks unseen in training, over 5 seeds.</p>
           <p class="metric">RL was <strong>up to 1.7% faster</strong> on familiar corners, but finished <strong>only 12–28% of laps</strong> on a track with tighter corners. The classical controller won overall.</p>
           <ul class="tags"><li>PyTorch</li><li>Stable-Baselines3</li><li>Gymnasium</li></ul>
           <div class="links">
@@ -238,89 +321,6 @@
           </div>
         </article>
       </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section id="education" class="wrap section">
-      <h2>Education</h2>
-      <article class="job edu">
-        <div class="job-head">
-          <div>
-            <h3>BEng in Electrical and Electronic Engineering</h3>
-            <p class="org edu-org"><em>Data Engineering specialisation</em> · <strong>Stellenbosch University</strong></p>
-          </div>
-          <span class="date">Completed 2026</span>
-        </div>
-        <p class="muted edu-course"><strong>Relevant coursework:</strong> Deep Learning, Probabilistic Graphical Models, Bayesian Inference, Time Series Analysis, Multivariate Statistics, Big Data Platforms, Distributed Systems, Databases &amp; Cloud Computing and Optimisation.</p>
-      </article>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="wrap section">
-      <h2>Experience</h2>
-
-      <article class="job">
-        <div class="job-head">
-          <div>
-            <h3>Junior Machine Learning Engineer</h3>
-            <p class="org">Diamond Information Systems · Remote</p>
-          </div>
-          <span class="date">Jul 2026 – Present</span>
-        </div>
-        <ul>
-          <li>Building the RAG system behind an AI education platform in development for South African schools, which creates lesson plans, worksheets and exam practice for teachers and students.</li>
-          <li>Turning textbooks, curriculum documents and past exam papers into a searchable knowledge base, and tuning the search so the right textbook page is in the top five results for every test query.</li>
-          <li>Adding automated checks on the quality of AI answers, access control for exam answers, and cost tracking.</li>
-        </ul>
-        <ul class="tags">
-          <li>Python</li><li>FastAPI</li><li>OpenAI</li><li>Qdrant</li><li>LlamaParse</li><li>Docker</li><li>GitHub Actions</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="job-head">
-          <div>
-            <h3>Software Developer Intern</h3>
-            <p class="org">Diamond Information Systems · Johannesburg</p>
-          </div>
-          <span class="date">Dec 2025 – Feb 2026</span>
-        </div>
-        <ul>
-          <li>Developed and maintained REST API endpoints in .NET (C#) backed by Microsoft SQL Server.</li>
-          <li>Debugged and tested APIs and collaborated through Git across backend and frontend codebases.</li>
-        </ul>
-        <ul class="tags"><li>C#</li><li>.NET</li><li>SQL Server</li><li>Git</li></ul>
-      </article>
-
-      <article class="job">
-        <div class="job-head">
-          <div>
-            <h3>Teaching Assistant (Demi)</h3>
-            <p class="org">Stellenbosch University · Stellenbosch</p>
-          </div>
-          <span class="date">Aug 2025 – Nov 2025</span>
-        </div>
-        <ul>
-          <li>Ran tutorials and practicals for Computer Programming 143, a first-year BEng module in C and software design.</li>
-          <li>Marked practical tests and assignments, and helped students debug C programs and design algorithms.</li>
-        </ul>
-        <ul class="tags"><li>C</li><li>Tutoring</li><li>Assessment</li><li>Debugging</li></ul>
-      </article>
-
-      <article class="job">
-        <div class="job-head">
-          <div>
-            <h3>Private Tutor: Mathematics and Physical Sciences</h3>
-            <p class="org">Self-employed · Online</p>
-          </div>
-          <span class="date">2023 – 2026</span>
-        </div>
-        <ul>
-          <li>Tutored Grade 7–12 learners online in Mathematics and Physical Sciences.</li>
-          <li>Worked freelance with no agency, taking on clients on and off over the period.</li>
-        </ul>
-        <ul class="tags"><li>Mathematics</li><li>Physical Sciences</li><li>Online teaching</li></ul>
-      </article>
     </section>
 
     <!-- SKILLS -->
