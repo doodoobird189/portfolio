@@ -26,6 +26,26 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
+  // ---- Downloads ----
+  // The host redirects files to a CDN on another origin, and browsers ignore the download
+  // attribute across origins (the PDF would just open). So fetch the file and save it from a
+  // same-origin blob. If that fails, open the file instead, so the click always does something.
+  function saveFile(url, name) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
+      var u = URL.createObjectURL(b), a = document.createElement('a');
+      a.href = u; a.download = name; a.dataset.blob = '1';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 10000);
+    }).catch(function () { if (!window.open(url, '_blank', 'noopener')) window.location.href = url; });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[download]');
+    if (!a || a.dataset.blob || !window.fetch || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var href = a.getAttribute('href');
+    saveFile(href, a.getAttribute('download') || href.split('/').pop());
+  });
+
   // ---- Hero terminal: typed intro (first visit per session) ----
   function typeIntro() {
     if (!root.classList.contains('typing')) return;
@@ -75,7 +95,7 @@
     function esc(t) { return t.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function row(k, d) { return '<span class="row"><span class="k">' + k + '</span><span class="d">' + d + '</span></span>'; }
     function go(url, newTab) { if (newTab) window.open(url, '_blank', 'noopener'); else window.location.href = url; }
-    function download(url, name) { var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+    function download(url, name) { saveFile(url, name); }
     function jump(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
