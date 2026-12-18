@@ -496,6 +496,7 @@ figure figcaption { margin-top: 10px; font: 12.5px "JetBrains Mono", monospace; 
 .shot-anim figcaption { text-align: center; max-width: 576px; margin-left: auto; margin-right: auto; }
 .chart-anim img { max-width: 480px; background: #ffffff; }
 .card-media.media-anim { background: #191724; }
+:root[data-theme="light"] .card-media.media-anim { background: #faf4ed; }   /* matches the light GIF's own background */
 .card-media.media-anim img { object-fit: contain; object-position: center; }
 .card.hue-gold { --hue: var(--gold); }
 .card-media.media-sim { background: var(--bg); }
