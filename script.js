@@ -75,6 +75,7 @@
     function esc(t) { return t.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function row(k, d) { return '<span class="row"><span class="k">' + k + '</span><span class="d">' + d + '</span></span>'; }
     function go(url, newTab) { if (newTab) window.open(url, '_blank', 'noopener'); else window.location.href = url; }
+    function download(url, name) { var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
     function jump(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -82,7 +83,7 @@
       ['whoami', 'who I am'],
       ['projects', 'list my projects'],
       ['open <project>', 'read a case study, e.g. open f1tenth'],
-      ['cv', 'open my CV (PDF)'],
+      ['cv', 'open my CV (PDF); cv -d downloads it'],
       ['contact', 'email, LinkedIn, GitHub'],
       ['education', 'jump to a section (also experience, skills)'],
       ['theme', 'dawn, moon, main or auto (by your clock)'],
@@ -103,7 +104,11 @@
         return PROJECTS.map(function (p) { return row('<a href="' + p[1] + '">' + esc(p[0]) + '</a>', esc(p[2])); }).join('') +
           '<span class="d">open &lt;name&gt; to read one</span>';
       },
-      cv: function () { go(CV, true); return 'Opening <a href="' + CV + '" target="_blank" rel="noopener">cv.pdf</a>…'; },
+      cv: function (arg) {
+        if (arg === '-d' || arg === '--download') { download(CV, 'EthanJoule_CV.pdf'); return 'Downloading <a href="' + CV + '" download="EthanJoule_CV.pdf">cv.pdf</a>…'; }
+        go(CV, true); return 'Opening <a href="' + CV + '" target="_blank" rel="noopener">cv.pdf</a>… <span class="d">(cv -d to download)</span>';
+      },
+      download: function () { return COMMANDS.cv('-d'); },
       contact: function () {
         return row('email', '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a>') +
           row('phone', '<a href="tel:+27606058330">+27 60 605 8330</a>') +
@@ -212,7 +217,7 @@
       while (out.children.length > 16) out.removeChild(out.firstChild);
       out.scrollTop = out.scrollHeight;
     }
-    var NAMES = ['help', 'whoami', 'projects', 'open ', 'cv', 'contact', 'education', 'experience', 'skills', 'theme', 'season', 'neofetch', 'clear', 'github', 'linkedin', 'email'];
+    var NAMES = ['help', 'whoami', 'projects', 'open ', 'cv', 'download', 'contact', 'education', 'experience', 'skills', 'theme', 'season', 'neofetch', 'clear', 'github', 'linkedin', 'email'];
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { run(input.value); input.value = ''; e.preventDefault(); }
       else if (e.key === 'ArrowUp') { if (hpos > 0) input.value = history[--hpos]; e.preventDefault(); }

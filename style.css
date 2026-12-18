@@ -217,6 +217,14 @@ main, footer { position: relative; z-index: 1; }
 .ls-item:hover { text-decoration: none; border-color: var(--foam); transform: translateY(-1px); }
 .ls-item.primary { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); }
 .ls-item.primary:hover { box-shadow: 0 0 24px color-mix(in srgb, var(--iris) 45%, transparent); }
+/* CV split button: open (left) and download (right), lifting together */
+.ls-split { display: inline-flex; transition: transform .15s; }
+.ls-split:hover { transform: translateY(-1px); }
+.ls-split .ls-item:hover { transform: none; }
+.ls-split .ls-item:first-child { border-radius: 8px 0 0 8px; }
+.ls-split .ls-dl { display: inline-flex; align-items: center; padding: 8px 11px; border-radius: 0 8px 8px 0;
+  border-left: 1px solid color-mix(in srgb, var(--btn-text) 30%, transparent); }
+.ls-dl svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .cursor {
   display: inline-block; width: .6em; height: 1.1em; vertical-align: -0.18em;
   background: var(--iris); animation: blink 1.1s steps(1) infinite;
@@ -536,8 +544,8 @@ figure figcaption { margin-top: 10px; font: 12.5px "JetBrains Mono", monospace; 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .cursor { animation: none; }
-  .card, .ls-item { transition: none; }
-  .card:hover, .ls-item:hover { transform: none; }
+  .card, .ls-item, .ls-split { transition: none; }
+  .card:hover, .ls-item:hover, .ls-split:hover { transform: none; }
 }
 
 /* Page transitions between home and case studies (View Transitions; browsers without it load normally) */
