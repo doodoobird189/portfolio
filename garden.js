@@ -288,6 +288,18 @@
   }
   function f(v) { return v.toFixed(1); }
 
+  // Where a job's timeline dot (its ::before) is centred, relative to the job, in px.
+  function dotCentre(j) {
+    var cs = getComputedStyle(j, '::before');
+    var px = function (k) { return parseFloat(cs[k]) || 0; };
+    var w = px('width'), h = px('height');
+    if (cs.boxSizing !== 'border-box') {
+      w += px('borderLeftWidth') + px('borderRightWidth') + px('paddingLeft') + px('paddingRight');
+      h += px('borderTopWidth') + px('borderBottomWidth') + px('paddingTop') + px('paddingBottom');
+    }
+    return { x: px('left') + w / 2, y: px('top') + h / 2 };
+  }
+
   // An almond leaf from (x, y), pointing out to side s (+1 right, -1 left) and slightly up.
   function leaf(x, y, s, len) {
     var tx = x + s * len * 0.82, ty = y - len * 0.55;
@@ -305,9 +317,10 @@
     var base = { width: sec.clientWidth };
     var pts = [];
     jobs.forEach(function (j) {
-      // Centre of the timeline dot (.job::before: left 172px, top 7px, 9px wide).
+      // Centre of the timeline dot (.job::before), read from the CSS so the stem follows any layout.
       // offsetTop/Left ignore the scroll-reveal transform, so the layout position is exact.
-      pts.push({ x: j.offsetLeft + 176.5, y: j.offsetTop + 11.5 });
+      var c = dotCentre(j);
+      pts.push({ x: j.offsetLeft + c.x, y: j.offsetTop + c.y });
     });
     var last = pts[pts.length - 1];
     var d = 'M' + f(pts[0].x) + ' ' + f(pts[0].y);
