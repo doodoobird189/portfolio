@@ -17,16 +17,16 @@ My personal portfolio as a Machine Learning Engineer, served as a static Hugging
 Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé Pine](https://rosepinetheme.com/), styled as a "night garden":
 
 - **Sky by the clock.** Rosé Pine Dawn by day, Moon at dusk and Main at night, from the visitor's local time. The theme button (or `theme` in the terminal) overrides it and is remembered.
-- **Hero terminal.** A typed intro, then a working prompt: `help`, `projects`, `open <project>`, `cv`, `neofetch`, `theme`, `season`, and a few hidden ones.
-- **Living background.** A flow-field painting behind the hero, a dot grid that lights up around the cursor, film grain, seasonal drifting petals (southern-hemisphere seasons) and a pine-forest horizon with stars, a moon, fireflies or a sun depending on the sky.
-- **Line art.** A rose beside the hero, a vine that grows down the experience timeline as you scroll, and a pine branch by the contact section, all drawn in stroke by stroke.
+- **Terminal sidebar.** On the home page the terminal heads a side column (with skills, education and contact) beside experience and projects. A typed intro, then a working prompt: `help`, `projects`, `open <project>`, `cv`, `neofetch`, `theme`, `season`, and a few hidden ones.
+- **Living background.** A flow-field painting behind the top of the page, a dot grid that lights up around the cursor, film grain, seasonal drifting petals (southern-hemisphere seasons) and a pine-forest horizon with stars, a moon, fireflies or a sun depending on the sky.
+- **Line art.** A vine that grows down the experience timeline as you scroll, and a pine branch and a rose beneath the contact section, all drawn in stroke by stroke.
 - **Motion-aware.** Reduced-motion settings are respected throughout: animations stop and the hero becomes a still painting.
 
 ## Pages
 
 | File | Page |
 |---|---|
-| `index.html` | Home: terminal intro, education, experience, projects, skills, contact |
+| `index.html` | Home: terminal, skills, education and contact in a side column; experience and projects beside it |
 | `f1tenth.html` | Case study: deep RL vs classical control on unseen tracks (the rebuilt project), with the original thesis |
 | `recommender.html` | Case study: hybrid movie recommender |
 | `research-agent.html` | Case study: multi-agent research assistant |
@@ -39,8 +39,9 @@ Plain HTML, CSS and a little JavaScript, with no build step. The theme is [Rosé
 ├── index.html, *.html        # pages
 ├── 404.html                  # not-found page (absolute paths, works at any depth)
 ├── style.css                 # Rosé Pine Dawn / Moon / Main, layout and garden styles
+├── home.css                  # home page only: the two-column layout
 ├── script.js                 # theme, hero terminal, scroll reveal, contents sidebar, dot field, matrix rain
-├── garden.js                 # horizon, petals, flow field
+├── garden.js                 # horizon, petals, flow field, experience vine
 ├── EthanJoule_CV.pdf         # downloadable CV
 ├── assets/
 │   ├── og-image.png          # home link preview

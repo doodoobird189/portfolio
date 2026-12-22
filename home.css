@@ -1,0 +1,59 @@
+/* Home page only (index.html): the two-column layout.
+   Shared styles live in style.css; the case-study pages never load this file, so nothing here can change them.
+
+   Desktop: a side column (terminal, skills, education, contact) beside a main column (experience, projects).
+   Narrower screens: one column in reading order (terminal, experience, projects, skills, education, contact). */
+
+.home .wrap { max-width: 1360px; padding: 0 32px; }   /* nav, grid and footer widen together */
+
+/* Flow-field painting: a band behind the top of the page, under both columns */
+.home .hero { position: absolute; left: 0; right: 0; top: 0; height: 1000px; padding: 0; z-index: 0; }
+.home .flowfield {
+  /* Full strength behind the side column (its cards are opaque) and the margins; dimmed behind the main column's text */
+  --column: linear-gradient(90deg, #000 0, #000 calc(50% - 230px), rgba(0,0,0,.25) calc(50% - 130px), rgba(0,0,0,.25) calc(50% + 620px), #000 calc(50% + 700px), #000 100%);
+}
+
+.home .home-grid { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 56px; padding-top: 40px; }
+.col-side, .col-main { display: contents; }            /* one column: the sections themselves are the flex items */
+.intro { order: 1; }
+#experience { order: 2; }
+#projects { order: 3; }
+#skills { order: 4; }
+#education { order: 5; }
+#contact { order: 6; }
+
+/* Sections: no top padding or numbering inside the grid; the gap spaces them */
+.home-grid .section { padding-top: 0; }
+.home .section > h2 { margin-bottom: 22px; }
+.home .section > h2::before { display: none; }
+
+/* Education: one card, the timeline styling switched off */
+.home .job.edu {
+  padding: 20px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+}
+.home .job.edu::before, .home .job.edu::after { display: none; }
+.home .job.edu .job-head { flex-direction: column; gap: 4px; }
+.home .job.edu .date { position: static; width: auto; text-align: left; }
+
+/* Contact: the pine branch and the rose grow beneath it (the pine shows from 861px, as in style.css) */
+.home .contact-art { display: flex; align-items: flex-end; gap: 16px; margin-top: 24px; }
+.home .contact-art .art { position: static; }
+.home .contact-art .art-pine { width: 230px; }
+.home .contact-art .art-rose { display: block; width: 84px; margin-left: auto; }
+
+@media (min-width: 1180px) {
+  .home .home-grid { flex-direction: row; align-items: flex-start; gap: 56px; }
+  .col-side { display: flex; flex-direction: column; gap: 40px; flex: 0 0 420px; min-width: 0; }
+  .col-main { display: flex; flex-direction: column; gap: 64px; flex: 1 1 0; min-width: 0; }
+
+  /* Side column: a tighter terminal, and sections sized for a narrow column */
+  .col-side .term-body { padding: 24px 24px 26px; }
+  .col-side .name { font-size: clamp(40px, 3.6vw, 52px); }
+  .col-side .section > h2 { font-size: 24px; margin-bottom: 16px; }
+  .col-side .skills { padding: 4px 20px; }
+  .col-side .skill-row { grid-template-columns: 1fr; gap: 8px; padding: 14px 0; }
+  .col-side .contact p { font-size: 15.5px; }
+  /* neofetch: art above the info, as on phones, so it fits the narrow terminal */
+  .col-side .term-out .nf { grid-template-columns: 1fr; gap: 10px; }
+  .col-side .term-out .nf-info { white-space: pre-wrap; }
+}

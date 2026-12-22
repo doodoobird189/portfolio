@@ -297,7 +297,8 @@
   // Track which section is being read, for the nav (home) and contents sidebar (case studies).
   function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
 
-  var sections = Array.prototype.slice.call(document.querySelectorAll('main > section.section'));
+  // Any depth: the home page nests its sections in two columns.
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section.section'));
   var links = {};
 
   var navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
@@ -328,15 +329,17 @@
       links[k].forEach(function (a) { a.classList.toggle('active', k === id); });
     });
   }
+  // The section being read is the one whose top most recently passed the reading line. Compare
+  // positions, not document order: in two columns the order on the page and in the HTML differ.
   function onScroll() {
-    var line = window.innerHeight * 0.3, id = null;
+    var line = window.innerHeight * 0.3, id = null, best = -Infinity, lowest = null, lowestTop = -Infinity;
     sections.forEach(function (s) {
-      if (s.id && links[s.id] && s.getBoundingClientRect().top <= line) id = s.id;
+      if (!s.id || !links[s.id]) return;
+      var top = s.getBoundingClientRect().top;
+      if (top <= line && top > best) { best = top; id = s.id; }
+      if (top > lowestTop) { lowestTop = top; lowest = s.id; }
     });
-    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4 && sections.length) {
-      var last = sections[sections.length - 1];
-      if (last.id && links[last.id]) id = last.id;
-    }
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4 && lowest) id = lowest;
     setActive(id);
   }
   var ticking = false;
