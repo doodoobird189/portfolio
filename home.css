@@ -2,7 +2,7 @@
    Shared styles live in style.css; the case-study pages never load this file, so nothing here can change them.
 
    Desktop: a side column (terminal, skills, education, contact) beside a main column (experience, projects).
-   Narrower screens: one column in reading order (terminal, experience, projects, skills, education, contact). */
+   Narrower screens: one column in the same order as the nav (terminal, experience, skills, projects, education, contact). */
 
 .home .wrap { max-width: 1360px; padding: 0 32px; }   /* nav, grid and footer widen together */
 
@@ -17,8 +17,8 @@
 .col-side, .col-main { display: contents; }            /* one column: the sections themselves are the flex items */
 .intro { order: 1; }
 #experience { order: 2; }
-#projects { order: 3; }
-#skills { order: 4; }
+#skills { order: 3; }
+#projects { order: 4; }
 #education { order: 5; }
 #contact { order: 6; }
 
